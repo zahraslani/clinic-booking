@@ -1,75 +1,38 @@
-# React + TypeScript + Vite
+# سیستم نوبت‌دهی مطب
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+یک برنامه‌ی نوبت‌دهی آنلاین برای مطب‌ها، ساخته‌شده با React و TypeScript. بیمار مطب و پزشک را انتخاب می‌کند، روز و ساعت خالی را برمی‌گزیند و نوبت خود را با نام و شماره‌ی موبایلش ثبت می‌کند. ادمین نوبت‌ها را می‌بیند و پزشک جدید تعریف می‌کند.
 
-Currently, two official plugins are available:
+**نسخه‌ی آنلاین:** https://clinic-booking-tawny.vercel.app
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## امکانات
+- لیست مطب‌ها و پزشکان هر مطب
+- انتخاب روز و ساعت؛ ساعت‌های گرفته‌شده غیرفعال می‌شوند (جلوگیری از نوبت تکراری)
+- ثبت نوبت با نام و موبایل، همراه اعتبارسنجی (موبایل با ۰۹ شروع شود و ۱۱ رقم باشد)
+- پنل ادمین: لیست نوبت‌ها با فیلتر پزشک، لغو نوبت، و تعریف پزشک جدید (نام، تخصص، مطب، روزها و ساعت‌ها)
+- ذخیره‌ی داده‌ها در مرورگر (با `localStorage`)، پس با رفرش نمی‌پرند
+- رابط راست‌به‌چپ و واکنش‌گرا (موبایل و دسکتاپ)
 
-## React Compiler
+## تکنولوژی‌ها
+React 19، TypeScript، Vite، Tailwind CSS
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+## اجرا روی کامپیوتر
+```
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## ساختار
+- `src/types.ts` : نوع‌های `Clinic`، `Doctor` و `Appointment`
+- `src/data.ts` : داده‌ی نمونه‌ی خیالی مطب‌ها و پزشکان
+- `src/App.tsx` : state مشترک (پزشکان و نوبت‌ها) و انتخاب صفحه
+- `src/components/BookingPage.tsx` : صفحه‌ی نوبت‌گیری
+- `src/components/AdminPanel.tsx` : پنل ادمین
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## محدودیت‌ها
+چون پروژه فقط سمت کلاینت است:
+- داده‌ها در `localStorage` همان مرورگر می‌مانند، نه روی سرور؛ یعنی نوبت ثبت‌شده در یک دستگاه در دستگاه دیگر دیده نمی‌شود.
+- پنل ادمین ورود (login) و دسترسی جدا برای هر مطب ندارد. در نسخه‌ی واقعی با بک‌اند و احراز هویت اضافه می‌شود.
+- مطب‌ها، پزشکان و نام‌ها همگی **خیالی** هستند.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+## قدم‌های بعدی
+بک‌اند و دیتابیس، ورود و دسترسی جدا برای هر مطب، React Router و React Query، و تست‌های خودکار.
