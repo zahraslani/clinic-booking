@@ -10,20 +10,20 @@ type Props = {
 
 export default function BookingPage({clinics, doctors, appointments, onAddAppointment}: Props){
     const [clinicId, setClinicId] = useState<number | null>(null);
-    const [doctotId, setDoctorId] = useState<number | null>(null);
+    const [doctorId, setDoctorId] = useState<number | null>(null);
     const [day, setDay] = useState<string | null>(null);
     const [time, setTime] = useState<string | null>(null);
     const [patientName, setPatientName] = useState("");
     const [phone, setPhone] = useState("");
 
     const clinicDoctors = doctors.filter(d => d.clinicId === clinicId);
-    const doctor = doctors.find(d => d.id === doctotId);
+    const doctor = doctors.find(d => d.id === doctorId);
 
     const phoneValid = /^09\d{9}$/.test(phone);
     const nameValid = patientName.trim().length >= 3;
 
     function isTaken(t: string){
-        return appointments.some(a => a.doctorId === doctotId && a.day === day && a.time === t);
+        return appointments.some(a => a.doctorId === doctorId && a.day === day && a.time === t);
     }
 
     function handleSubmit(){
@@ -57,7 +57,7 @@ export default function BookingPage({clinics, doctors, appointments, onAddAppoin
                             setDay(null);
                             setTime(null);
                         }}
-                        className={'border rounded px-3 py-2 ${clinicId === c.id ? "bg-blue-500 text-white" : ""}'}>
+                        className={`border rounded px-3 py-2 ${clinicId === c.id ? "bg-blue-500 text-white" : ""}`}>
                             {c.name}
                         </button>
                     ))}
@@ -74,7 +74,7 @@ export default function BookingPage({clinics, doctors, appointments, onAddAppoin
                             setDay(null); 
                             setTime(null);
                         }} 
-                        className={'border rounded px-3 py-2 ${doctorId === d.id ? "bg-blue-500 text-white" : ""}'}>
+                        className={`border rounded px-3 py-2 ${doctorId === d.id ? "bg-blue-500 text-white" : ""}`}>
                             {d.name}
                         </button>
                     ))}
@@ -91,7 +91,7 @@ export default function BookingPage({clinics, doctors, appointments, onAddAppoin
                                 setDay(x); 
                                 setTime(null);
                             }} 
-                            className={'border rounded px-3 py-1 ${day === x ? "bg-blue-500 text-white":""}'}>
+                            className={`border rounded px-3 py-1 ${day === x ? "bg-blue-500 text-white":""}`}>
                                 {x}
                             </button>
                         ))}
@@ -107,7 +107,7 @@ export default function BookingPage({clinics, doctors, appointments, onAddAppoin
                             key={x} 
                             disabled={isTaken(x)} 
                             onClick={() => {setTime(x);}} 
-                            className={'border rounded px-3 py-1 disabled:opacity-30 disabled:line-through ${time === x ? "bg-blue-500 text-white":""}'}>
+                            className={`border rounded px-3 py-1 disabled:opacity-30 disabled:line-through ${time === x ? "bg-blue-500 text-white":""}`}>
                                 {x}
                             </button>
                         ))}
@@ -142,7 +142,7 @@ export default function BookingPage({clinics, doctors, appointments, onAddAppoin
                     </button>
                 </div>  
             )}
-            <div className="bg-blue-50  rounded-xl shadow p-4 mb-4">
+            <div className="bg-white rounded-xl shadow p-4 mb-4">
                 <h2 className="mb-2"> نوبت های ثبت شده</h2>
                 <ul>
                     {appointments.map(a => (
