@@ -17,12 +17,12 @@ export default function App() {
   }, [appointments]);
 
   const [doctors, setDoctors] = useState<Doctor[]>(() => {
-    const saved = localStorage.getItem("doctors-v2");
+    const saved = localStorage.getItem("doctors-v3");
     return saved ? JSON.parse(saved) : initialDoctors;
   });
 
   useEffect(() => {
-    localStorage.setItem("doctors-v2", JSON.stringify(doctors));
+    localStorage.setItem("doctors-v3", JSON.stringify(doctors));
   }, [doctors]);
 
   function addDoctor(newDoctor: Doctor){

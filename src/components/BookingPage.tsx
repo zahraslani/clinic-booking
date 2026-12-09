@@ -84,15 +84,15 @@ export default function BookingPage({clinics, doctors, appointments, onAddAppoin
                 <div className="bg-blue-50  rounded-xl shadow p-4 mb-4 ">
                     <h2 className="mb-2">روزها</h2>
                     <div className="flex flex-wrap gap-2">
-                        {doctor.days.map(x => (
+                        {doctor.schedule.map(s => (
                             <button 
-                            key={x} 
+                            key={s.day} 
                             onClick={() => {
-                                setDay(x); 
+                                setDay(s.day); 
                                 setTime(null);
                             }} 
-                            className={`border rounded px-3 py-1 ${day === x ? "bg-blue-500 text-white":""}`}>
-                                {x}
+                            className={`border rounded px-3 py-1 ${day === s.day ? "bg-blue-500 text-white":""}`}>
+                                {s.day}
                             </button>
                         ))}
                     </div>
@@ -102,7 +102,7 @@ export default function BookingPage({clinics, doctors, appointments, onAddAppoin
                 <div className="bg-blue-50  rounded-xl shadow p-4 mb-4">
                     <h2 className="mb-2">ساعت ها</h2>
                     <div className="flex flex-wrap gap-2">
-                        {doctor.times.map(x => (
+                        {(doctor.schedule.find(s => s.day === day)?.times ?? []).map(x => (
                             <button 
                             key={x} 
                             disabled={isTaken(x)} 

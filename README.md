@@ -1,35 +1,16 @@
-# سیستم نوبت‌دهی مطب
+# React + Vite
 
-یک برنامه‌ی نوبت‌دهی آنلاین برای مطب‌ها، ساخته‌شده با React و TypeScript. بیمار مطب و پزشک را انتخاب می‌کند، روز و ساعت خالی را برمی‌گزیند و نوبت خود را با نام و شماره‌ی موبایلش ثبت می‌کند. ادمین نوبت‌ها را می‌بیند و پزشک جدید تعریف می‌کند.
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-**نسخه‌ی آنلاین:** https://clinic-booking-tawny.vercel.app
+Currently, two official plugins are available:
 
-## امکانات
-- لیست مطب‌ها و پزشکان هر مطب
-- انتخاب روز و ساعت؛ ساعت‌های گرفته‌شده غیرفعال می‌شوند (جلوگیری از نوبت تکراری)
-- ثبت نوبت با نام و موبایل، همراه اعتبارسنجی (موبایل با ۰۹ شروع شود و ۱۱ رقم باشد)
-- پنل ادمین: لیست نوبت‌ها با فیلتر پزشک، لغو نوبت، و تعریف پزشک جدید (نام، تخصص، مطب، روزها و ساعت‌ها)
-- ذخیره‌ی داده‌ها در مرورگر (با `localStorage`)، پس با رفرش نمی‌پرند
-- رابط راست‌به‌چپ و واکنش‌گرا (موبایل و دسکتاپ)
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-## تکنولوژی‌ها
-React 19، TypeScript، Vite، Tailwind CSS
+## React Compiler
 
-## اجرا روی کامپیوتر
-```
-npm install
-npm run dev
-```
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-## ساختار
-- `src/types.ts` : نوع‌های `Clinic`، `Doctor` و `Appointment`
-- `src/data.ts` : داده‌ی نمونه‌ی خیالی مطب‌ها و پزشکان
-- `src/App.tsx` : state مشترک (پزشکان و نوبت‌ها) و انتخاب صفحه
-- `src/components/BookingPage.tsx` : صفحه‌ی نوبت‌گیری
-- `src/components/AdminPanel.tsx` : پنل ادمین
+## Expanding the ESLint configuration
 
-## محدودیت‌ها
-چون پروژه فقط سمت کلاینت است:
-- داده‌ها در `localStorage` همان مرورگر می‌مانند، نه روی سرور؛ یعنی نوبت ثبت‌شده در یک دستگاه در دستگاه دیگر دیده نمی‌شود.
-- پنل ادمین ورود (login) و دسترسی جدا برای هر مطب ندارد. در نسخه‌ی واقعی با بک‌اند و احراز هویت اضافه می‌شود.
-- مطب‌ها، پزشکان و نام‌ها همگی **خیالی** هستند.
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.

@@ -5,19 +5,23 @@ export type Clinic = {
 };
 
 export type Doctor = {
-    id: number;
-    clinicId: number;
-    name: string;
-    specialty: string;
-    days: string[];
-    times: string[];
+  id: number;
+  clinicId: number;
+  name: string;
+  specialty: string;
+  schedule: DaySchedule[];
+};
+
+export type DaySchedule = {
+  day: string;
+  times: string[];
 };
 
 export type Appointment = {
-    id: number;
-    doctorId: number;
-    day: string;
-    time: string;
-    patientName: string;
-    phone: string;
+  id: number;
+  doctorId: number;
+  day: string;
+  time: string;
+  patientName: string;
+  phone: string;
 };

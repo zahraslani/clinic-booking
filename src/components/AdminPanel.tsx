@@ -1,6 +1,5 @@
 import { useState } from "react";
-import type { Appointment, Clinic, Doctor } from "../types";
-
+import type { Clinic, Doctor, DaySchedule, Appointment } from "../types";
 
 const allDays = ["شنبه", "یکشنبه", "دوشنبه", "سه شنبه", "چهارشنبه", "پنجشنبه"]
 const allTimes = ["08:00", "08:30", "09:00", "09:30", "10:00", "10:30", "11:00", "11:30", "12:00","16:00", "16:30", "17:00", "17:30", "18:00", "18:30", "19:00", "19:30", "20:00"]
@@ -13,24 +12,36 @@ type Props = {
     onAddDoctor: (doctor: Doctor) => void;
 };
 
-export default function AdminPanel({appointments, doctors, clinics, onCancel, onAddDoctor}: Props){
+export default function AdminPanel({clinics, doctors, appointments, onCancel, onAddDoctor}: Props){
+
     const [filterDoctorId, setFilterDoctorId] = useState<number | null>(null);
 
     const [name, setName] = useState ("");
     const [specialty, setSpecialty] = useState("");
     const [clinicId, setClinicId] = useState(clinics[0].id);
-    const [days, setDays] = useState<string[]>([]);
-    const [times, setTimes] = useState<string[]>([]);
-
-    const visible = 
-    filterDoctorId === null
+    const [schedule, setSchedule] = useState<DaySchedule[]>([]);
+    
+    const visible = filterDoctorId === null
     ? appointments
     :appointments.filter(a => a.doctorId === filterDoctorId);
 
-    function toggle(list: string[], item:string){
-        return list.includes(item)
-        ? list.filter(x => x !== item)
-        : [...list, item];
+    function toggleDay(day: string) {
+        setSchedule(prev =>
+            prev.some(s => s.day === day)
+            ? prev.filter(s => s.day !== day)     
+            : [...prev, { day, times: [] }] 
+        );
+    }
+
+    function toggleTime(day: string, time: string) {
+        setSchedule(prev =>
+            prev.map(s => s.day === day ? 
+                { ...s, times: s.times.includes(time)
+                ? s.times.filter(t => t !== time)
+                : [...s.times, time].sort(),
+                }: s
+            )
+        );
     }
 
     function handelAddDoctor(){
@@ -39,13 +50,11 @@ export default function AdminPanel({appointments, doctors, clinics, onCancel, on
             clinicId,
             name,
             specialty,
-            days,
-            times: [...times].sort(),
+            schedule: schedule.map(s => ({ ...s, times: [...s.times] })),
         });
         setName("");
         setSpecialty("");
-        setDays([]);
-        setTimes([]);
+        setSchedule([]);
     }
 
     return(
@@ -96,35 +105,42 @@ export default function AdminPanel({appointments, doctors, clinics, onCancel, on
                     {clinics.map(c => 
                     <option key={c.id} value={c.id}>{c.name}</option>)}
                 </select>
-                <p className="mb-1">روزها:</p>
+                <p className="mb-1">روزها و ساعت‌ها:</p>
                 <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 mb-3">
                     {allDays.map(d => (
                         <label key={d} className="flex items-center gap-2 border rounded px-2 py-1">
                             <input 
                             type="checkbox" 
-                            checked={days.includes(d)} 
-                            onChange={() => setDays(toggle(days, d))}
+                            checked={schedule.some(s => s.day === d)} 
+                            onChange={() => toggleDay(d)}
                             />
                             {d}
                         </label>
                     ))}
                 </div>
-                <p className="mb-1">ساعت ها:</p>
-                <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 mb-3">
-                    {allTimes.map(t => (
-                        <label key={t} className="flex items-center gap-2 border rounded px-2 py-1">
-                            <input 
-                            type="checkbox" 
-                            checked={times.includes(t)} 
-                            onChange={() => setTimes(toggle(times, t))}
-                        />
-                        {t}
-                        </label>
-                    ))}
-                </div>
+                {schedule.map(s => (
+                    <div key={s.day} className="border rounded p-3 mb-3 bg-white">
+                        <p className="mb-2 font-medium">{s.day} — ساعت‌ها:</p>
+                        <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
+                            {allTimes.map(t => (
+                                <label key={t} className="flex items-center gap-2 border rounded px-2 py-1">
+                                    <input
+                                    type="checkbox"
+                                    checked={s.times.includes(t)}
+                                    onChange={() => toggleTime(s.day, t)}
+                                />
+                                {t}
+                                </label>
+                            ))}
+                        </div>
+                        {s.times.length === 0 && (
+                            <p className="text-red-600 text-sm mt-2">حداقل یک ساعت انتخاب کن.</p>
+                        )}
+                    </div>
+                ))}
                 <button 
                 onClick={handelAddDoctor} 
-                disabled={name === "" || specialty === "" || days.length === 0 || times.length === 0} 
+                disabled={name === "" || specialty === "" || schedule.length === 0 || schedule.some(s => s.times.length === 0)} 
                 className="bg-blue-500 text-white rounded px-3 py-2 disabled:opacity-40"
                 >
                     افزودن
