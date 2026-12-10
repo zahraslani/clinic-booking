@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { Clinic, Doctor, DaySchedule, Appointment } from "../types";
+import Button from "../components/button"
 
 const allDays = ["شنبه", "یکشنبه", "دوشنبه", "سه شنبه", "چهارشنبه", "پنجشنبه"]
 const allTimes = ["08:00", "08:30", "09:00", "09:30", "10:00", "10:30", "11:00", "11:30", "12:00","16:00", "16:30", "17:00", "17:30", "18:00", "18:30", "19:00", "19:30", "20:00"]
@@ -57,6 +58,12 @@ export default function AdminPanel({clinics, doctors, appointments, onCancel, on
         setSchedule([]);
     }
 
+    function handelCancel(id: number){
+        if (window.confirm("آیا از لغو این نوبت مطمئن هستید؟")){
+            onCancel(id);
+        }
+
+    }
     return(
         <>
             <div className="bg-blue-50 rounded-xl shadow p-4">
@@ -81,7 +88,8 @@ export default function AdminPanel({clinics, doctors, appointments, onCancel, on
                         <span>
                             {a.patientName} - {doctors.find(d => d.id === a.doctorId)?.name} - {a.day} - {a.time}
                         </span>
-                        <button onClick={() => onCancel(a.id)}>لغو</button>
+                        <Button text="لغو" onClick={() => handelCancel(a.id)} 
+                            className="hover:bg-red-500 hover:text-white hover:transition bg-red-200"></Button>
                     </div>
                 ))}
             </div>   
@@ -119,7 +127,7 @@ export default function AdminPanel({clinics, doctors, appointments, onCancel, on
                     ))}
                 </div>
                 {schedule.map(s => (
-                    <div key={s.day} className="border rounded p-3 mb-3 bg-white">
+                    <div key={s.day} className="border rounded p-3 mb-3 bg-blue-50">
                         <p className="mb-2 font-medium">{s.day} — ساعت‌ها:</p>
                         <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
                             {allTimes.map(t => (
@@ -138,13 +146,13 @@ export default function AdminPanel({clinics, doctors, appointments, onCancel, on
                         )}
                     </div>
                 ))}
-                <button 
+                <Button
+                text="افزودن" 
                 onClick={handelAddDoctor} 
                 disabled={name === "" || specialty === "" || schedule.length === 0 || schedule.some(s => s.times.length === 0)} 
-                className="bg-blue-500 text-white rounded px-3 py-2 disabled:opacity-40"
-                >
-                    افزودن
-                </button>
+                className="disabled:opacity-40"
+                > 
+                </Button>
             </div>
         </>
     );

@@ -3,8 +3,8 @@ import type { Clinic, Doctor } from "./types";
 export const clinics: Clinic[] = [
     {id: 1, name: "کلینیک به سیما", address:"قم، سالاریه"},
     {id: 2, name: "کلینیک بزرگمهر", address:"قم، بلوار امین"},
-    {id: 3, name: "مطب جهان بینی", address:"قم، بلوار جهان بینی"},
-    {id: 4, name: "مطب سلامت", address:"قم، بلوار امین"},
+    {id: 3, name: "کلینیک ایرانیان", address:"قم، بلوار جهان بینی"},
+    {id: 4, name: "کلینیک سلامت", address:"قم، بلوار امین"},
 ];
 
 export const doctors: Doctor[] = [

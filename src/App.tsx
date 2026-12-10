@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { clinics, doctors as initialDoctors } from "./data";
 import type { Appointment, Doctor } from "./types";
-import AdminPanel from "./components/AdminPanel";
-import BookingPage from "./components/BookingPage";
+import Button from "./components/button"
+import AdminPanel from "./pages/AdminPanel";
+import BookingPage from "./pages/BookingPage";
 
 export default function App() {
   const [page, setPage] = useState<"booking" | "admin">("booking");
@@ -41,16 +42,14 @@ export default function App() {
     <div className="min-h-screen bg-blue-200 p-5">
       <div className="mx-auto max-w-5xl flex flex-col md:flex-row gap-4">
         <nav className="md:w-44 shrink-0 bg-blue-50  rounded-xl shadow p-3 flex md:flex-col gap-2 md:self-start">
-          <button onClick={() =>setPage("booking")} 
-          className={'rounded px-3 py-2 text-right ${page === "booking" ? "bg-bluue-500 text-white" : "border"}'}
+          <Button text=" نوبت گیری" onClick={() =>setPage("booking")} 
+          className= {`${page === "booking" ? "bg-blue-200" : "bg-blue-50 "}`}
           >
-            نوبت گیری
-          </button>
-          <button onClick={() =>setPage("admin")} 
-          className={'rounded px-3 py-2 text-right ${page === "admin" ? "bg-bluue-500 text-white" : "border"}'}
+          </Button>
+          <Button text=" پنل ادمین" onClick={() =>setPage("admin")} 
+          className= {`${page === "admin" ? "bg-blue-200" : "bg-blue-50 "}`}
           >
-            پنل ادمین
-          </button>
+          </Button>
         </nav>
         <main className="flex-1 min-w-0">
           {page === "booking" &&(
