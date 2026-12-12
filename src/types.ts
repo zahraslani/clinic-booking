@@ -7,6 +7,7 @@ export type Clinic = {
 export type Doctor = {
   id: number;
   clinicId: number;
+  code: string;
   name: string;
   specialty: string;
   schedule: DaySchedule[];

@@ -11,6 +11,7 @@ export const doctors: Doctor[] = [
     {
         id: 1,
         clinicId: 4,
+        code: "2345",
         name: "دکتر مریم احمدی",
         specialty: "پوست و مو",
         schedule: [
@@ -22,6 +23,7 @@ export const doctors: Doctor[] = [
     {
         id: 2,
         clinicId: 1,
+        code: "2984",
         name: "دکتر ادنان",
         specialty: "پوست و مو",
         schedule: [
@@ -33,6 +35,7 @@ export const doctors: Doctor[] = [
     {
         id: 3,
         clinicId: 1,
+        code: "2984",
         name: "دکتر سعیدیان",
         specialty: "پوست و مو",
         schedule: [
@@ -47,6 +50,7 @@ export const doctors: Doctor[] = [
     {
         id: 4,
         clinicId: 3,
+        code: "2984",
         name: "دکتر حسین جهان بینی",
         specialty: "پوست و مو",
         schedule: [
@@ -58,6 +62,7 @@ export const doctors: Doctor[] = [
     {
         id: 5,
         clinicId: 2,
+        code: "2984",
         name: "دکتر بزرگی",
         specialty: "پوست و مو",
         schedule: [
