@@ -12,7 +12,7 @@ export const doctors: Doctor[] = [
         id: 1,
         clinicId: 4,
         code: "2345",
-        name: "دکتر مریم احمدی",
+        name: "زهرا عبدی",
         specialty: "پوست و مو",
         schedule: [
             { day: "شنبه", times: ["16:00", "16:30", "17:00", "17:30", "18:00", "18:30", "19:00", "19:30", "20:00"] },
@@ -24,7 +24,7 @@ export const doctors: Doctor[] = [
         id: 2,
         clinicId: 1,
         code: "2984",
-        name: "دکتر ادنان",
+        name: " علی مطهری",
         specialty: "پوست و مو",
         schedule: [
             { day: "شنبه", times: ["09:00", "09:30", "10:00", "10:30", "11:00", "11:30", "12:00"] },
@@ -36,7 +36,7 @@ export const doctors: Doctor[] = [
         id: 3,
         clinicId: 1,
         code: "2984",
-        name: "دکتر سعیدیان",
+        name: " سعید سعیدیان",
         specialty: "پوست و مو",
         schedule: [
             { day: "شنبه", times: ["09:00", "09:30", "10:00", "10:30", "11:00", "11:30", "12:00"] },
@@ -51,7 +51,7 @@ export const doctors: Doctor[] = [
         id: 4,
         clinicId: 3,
         code: "2984",
-        name: "دکتر حسین جهان بینی",
+        name: " حسین جهان بینی",
         specialty: "پوست و مو",
         schedule: [
             { day: "یکشنبه", times: ["09:00", "09:30", "10:00", "10:30", "11:00", "11:30", "12:00"] },
@@ -63,7 +63,7 @@ export const doctors: Doctor[] = [
         id: 5,
         clinicId: 2,
         code: "2984",
-        name: "دکتر بزرگی",
+        name: " مهراد بزرگی",
         specialty: "پوست و مو",
         schedule: [
             { day: "شنبه", times: ["09:00", "09:30", "10:00", "10:30", "11:00", "11:30", "12:00"] },
