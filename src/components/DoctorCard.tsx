@@ -22,7 +22,7 @@ export default function DoctorCard({ doctor, onBook }: Props) {
       </div>
       <Button
         text="رزرو نوبت"
-        className="bg-blue-500 text-white rounded-lg px-4 py-2 hover:bg-blue-600 transition"
+        className="ring-2 ring-blue-300 bg-white"
         onClick={onBook}
       />
     </div>

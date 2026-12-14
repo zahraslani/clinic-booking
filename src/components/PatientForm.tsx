@@ -1,0 +1,48 @@
+import Button from "./button";
+import Input from "./input";
+
+type Props = {
+  patientName: string;
+  phone: string;
+  onChangeName: (value: string) => void;
+  onChangePhone: (value: string) => void;
+  onSubmit: () => void;
+};
+
+export default function PatientForm({
+  patientName,
+  phone,
+  onChangeName,
+  onChangePhone,
+  onSubmit,
+}: Props) {
+  const phoneValid = /^09\d{9}$/.test(phone);
+  const nameValid = patientName.trim().length >= 3;
+
+  return (
+    <div className="bg-blue-50 rounded-xl shadow p-4 mb-4 flex flex-col gap-2 max-w-sm">
+      <h2 className="p-4 text-sm opacity-60 tracking-wide">اطلاعات شما</h2>
+      <Input
+        value={patientName}
+        onChange={(e) => onChangeName(e.target.value)}
+        placeholder="نام و نام خانوادگی"
+      />
+      <Input
+        value={phone}
+        onChange={(e) => onChangePhone(e.target.value)}
+        placeholder="شماره تلفن"
+      />
+      {phone !== "" && !phoneValid && (
+        <p className="text-red-500 text-sm">
+          شماره تماس باید با 09 شروع شود و 11 رقم باشد.
+        </p>
+      )}
+      <Button
+        text="ثبت نوبت"
+        onClick={onSubmit}
+        disabled={!nameValid || !phoneValid}
+        className="w-80 disabled:opacity-40 bg-blue-300 text-white hover:bg-blue-400"
+      />
+    </div>
+  );
+}

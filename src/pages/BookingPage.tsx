@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import type { Appointment, Clinic, Doctor } from "../types";
-import Button from "../components/button";
+import ClinicCard from "../components/ClinicCard";
 import DoctorCard from "../components/DoctorCard";
 import BookingModal from "../components/BookingModal";
+import AppointmentCard from "../components/AppointmentCard";
 
 type Props = {
   clinics: Clinic[];
@@ -23,31 +24,29 @@ export default function BookingPage({
   const clinicDoctors = doctors.filter((d) => d.clinicId === clinicId);
   const doctor = doctors.find((d) => d.id === doctorId);
 
+  const doctorById = useMemo(
+    () => new Map(doctors.map((d) => [d.id, d])),
+    [doctors],
+  );
+
   return (
     <>
       <div className="bg-blue-50 rounded-xl shadow p-4 mb-4">
-        <h1 className="p-1 text-2xl opacity-60 tracking-wide">نوبت دهی</h1>
-      </div>
-
-      <div className="bg-blue-50 rounded-xl shadow p-4 mb-4">
-        <h2 className="p-4 text-sm opacity-60 tracking-wide">مطب ها</h2>
+        <h2 className="p-4 text-sm opacity-60 tracking-wide">کلینیک ها</h2>
         <div className="flex flex-wrap gap-2 justify-center">
           {clinics.map((c) => (
-            <Button
+            <ClinicCard
               key={c.id}
-              text={c.name}
-              onClick={() => {
+              clinic={c}
+              isSelected={clinicId === c.id}
+              onBook={() => {
                 setClinicId(c.id);
                 setDoctorId(null);
               }}
-              className={
-                clinicId === c.id ? "bg-blue-300 text-white" : "bg-blue-50"
-              }
             />
           ))}
         </div>
       </div>
-
       <div className="bg-blue-50 rounded-xl shadow p-4 mb-4">
         <h2 className="p-4 text-sm opacity-60 tracking-wide">پزشکان</h2>
         <div className="flex flex-col gap-3">
@@ -63,17 +62,25 @@ export default function BookingPage({
           ))}
         </div>
       </div>
-      <ul className="bg-blue-50 rounded-xl shadow-md">
-        <li className="p-4 pb-2 text-sm opacity-60 tracking-wide">
+      <div className="bg-blue-50 rounded-xl shadow-md">
+        <h2 className="p-4 pb-2 text-sm opacity-60 tracking-wide">
           نوبت های ثبت شده
-        </li>
-        {appointments.map((a) => (
-          <li key={a.id} className="p-4">
-            {a.patientName} - {doctors.find((d) => d.id === a.doctorId)?.name} -{" "}
-            {a.day} - {a.time}
-          </li>
-        ))}
-      </ul>
+        </h2>
+        {appointments.length === 0 ? (
+          <p className="px-4 pb-4 text-sm opacity-60">نوبتی ثبت نشده است.</p>
+        ) : (
+          <ul className="pb-2">
+            {appointments.map((a) => (
+              <li key={a.id}>
+                <AppointmentCard
+                  appointment={a}
+                  doctor={doctorById.get(a.doctorId)}
+                />
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
       {showModal && doctor && (
         <BookingModal
           doctor={doctor}

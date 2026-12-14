@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { clinics, doctors as initialDoctors } from "./data";
 import type { Appointment, Doctor } from "./types";
-import Button from "./components/button";
 import AdminPanel from "./pages/AdminPanel";
 import BookingPage from "./pages/BookingPage";
 
@@ -30,7 +29,7 @@ export default function App() {
     setDoctors([...doctors, newDoctor]);
   }
 
-  function AddAppointment(newAppointment: Appointment) {
+  function addAppointment(newAppointment: Appointment) {
     setAppointments([...appointments, newAppointment]);
   }
 
@@ -39,27 +38,40 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-blue-200 p-5">
-      <div className="mx-auto max-w-5xl flex flex-col md:flex-row gap-4">
-        <nav className="md:w-44 shrink-0 bg-blue-50  rounded-xl shadow p-3 flex md:flex-col gap-2 md:self-start">
-          <Button
-            text=" نوبت گیری"
-            onClick={() => setPage("booking")}
-            className={`${page === "booking" ? "bg-blue-200" : "bg-blue-50 "}`}
-          ></Button>
-          <Button
-            text=" پنل ادمین"
-            onClick={() => setPage("admin")}
-            className={`${page === "admin" ? "bg-blue-200" : "bg-blue-50 "}`}
-          ></Button>
-        </nav>
+    <div className="min-h-screen bg-blue-200">
+      <div className="navbar bg-blue-50 shadow-sm mb-4 px-4">
+        <div className="navbar-start">
+          <a className=" text-xl">سامانه نوبت دهی انلاین</a>
+        </div>
+        <div className="navbar-center hidden lg:flex">
+          <ul className="menu menu-horizontal px-1">
+            <li>
+              <a
+                onClick={() => setPage("booking")}
+                className={`${page === "booking" ? " text-blue-400 font-bold" : "hover:bg-blue-100 rounded-lg px-4 py-2 cursor-pointer"}`}
+              >
+                نوبت دهی
+              </a>
+            </li>
+            <li>
+              <a
+                onClick={() => setPage("admin")}
+                className={`${page === "admin" ? " text-blue-400 font-bold" : "hover:bg-blue-100 rounded-lg px-4 py-2 cursor-pointer"}`}
+              >
+                پنل ادمین
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div className="mx-auto max-w-5xl px-4 pb-8">
         <main className="flex-1 min-w-0">
           {page === "booking" && (
             <BookingPage
               clinics={clinics}
               doctors={doctors}
               appointments={appointments}
-              onAddAppointment={AddAppointment}
+              onAddAppointment={addAppointment}
             />
           )}
           {page === "admin" && (
