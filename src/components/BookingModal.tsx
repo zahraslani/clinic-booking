@@ -1,9 +1,9 @@
 import { useState } from "react";
 import type { Appointment, Doctor } from "../types";
 import Button from "../components/button";
-import DaySelector from "./DaySelector";
-import TimeSelector from "./TimeSelector";
-import PatientForm from "./PatientForm";
+import DaySelector from "../components/DaySelector";
+import TimeSelector from "../components/TimeSelector";
+import PatientForm from "../components/PatientForm";
 
 type Props = {
   doctor: Doctor;
@@ -24,6 +24,9 @@ export default function BookingModal({
   const [phone, setPhone] = useState("");
   const [pendingAppointment, setPendingAppointment] =
     useState<Appointment | null>(null);
+  const [showCloseConfirm, setShowCloseConfirm] = useState(false);
+
+  const isDirty = Boolean(day || time || patientName.trim() || phone.trim());
 
   function isTaken(t: string) {
     return appointments.some(
@@ -46,13 +49,32 @@ export default function BookingModal({
     });
   }
 
+  function handleBackdropClick(e: React.MouseEvent<HTMLDivElement>) {
+    if (e.target !== e.currentTarget) return;
+
+    if (isDirty) {
+      setShowCloseConfirm(true);
+    } else {
+      onClose();
+    }
+  }
+
   return (
-    <div className="fixed inset-0 bg-black/40 flex items-center justify-center p-4">
-      <div className="bg-white rounded-xl p-6 w-full max-w-md max-h-[90vh] overflow-y-auto">
+    <div
+      className="fixed inset-0 bg-black/40 flex items-center justify-center p-4"
+      onClick={handleBackdropClick}
+    >
+      <div
+        className="bg-white rounded-xl p-6 w-full max-w-md max-h-[90vh] overflow-y-auto"
+        onClick={(e) => e.stopPropagation()}
+      >
         <div className="w-full flex justify-end mb-4">
           <Button
             text="❌"
-            onClick={onClose}
+            onClick={() => {
+              if (isDirty) setShowCloseConfirm(true);
+              else onClose();
+            }}
             className="w-8 h-8 rounded-full bg-red-200 flex items-center justify-center p-0 hover:bg-red-300 transition"
           />
         </div>
@@ -112,6 +134,37 @@ export default function BookingModal({
                 <Button
                   text="لغو"
                   onClick={() => setPendingAppointment(null)}
+                  className="bg-gray-200 rounded-lg px-4 py-2"
+                />
+              </div>
+            </div>
+          </div>
+        )}
+
+        {showCloseConfirm && (
+          <div
+            className="z-50 fixed inset-0 bg-black/40 flex items-center justify-center"
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setShowCloseConfirm(false);
+            }}
+          >
+            <div
+              className="bg-white rounded-xl p-6"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <p>اطلاعات وارد شده ذخیره نشده است. آیا از بستن مطمئن هستید؟</p>
+              <div className="flex gap-2 mt-4 justify-end">
+                <Button
+                  text="بستن بدون ذخیره"
+                  onClick={() => {
+                    setShowCloseConfirm(false);
+                    onClose();
+                  }}
+                  className="bg-red-500 text-white rounded-lg px-4 py-2"
+                />
+                <Button
+                  text="انصراف"
+                  onClick={() => setShowCloseConfirm(false)}
                   className="bg-gray-200 rounded-lg px-4 py-2"
                 />
               </div>
