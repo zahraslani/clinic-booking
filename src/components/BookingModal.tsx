@@ -152,7 +152,10 @@ export default function BookingModal({
               className="bg-white rounded-xl p-6"
               onClick={(e) => e.stopPropagation()}
             >
-              <p>اطلاعات وارد شده ذخیره نشده است. آیا از بستن مطمئن هستید؟</p>
+              <p>
+                اطلاعات وارد شده ذخیره نشده است.<br></br> آیا از بستن مطمئن
+                هستید؟
+              </p>
               <div className="flex gap-2 mt-4 justify-end">
                 <Button
                   text="بستن بدون ذخیره"

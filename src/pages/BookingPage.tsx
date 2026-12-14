@@ -18,7 +18,9 @@ export default function BookingPage({
   appointments,
   onAddAppointment,
 }: Props) {
-  const [clinicId, setClinicId] = useState<number | null>(null);
+  const [clinicId, setClinicId] = useState<number | null>(
+    clinics[0]?.id ?? null,
+  );
   const [doctorId, setDoctorId] = useState<number | null>(null);
   const [showModal, setShowModal] = useState(false);
   const clinicDoctors = doctors.filter((d) => d.clinicId === clinicId);
