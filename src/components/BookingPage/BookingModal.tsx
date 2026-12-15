@@ -76,15 +76,15 @@ export default function BookingModal({
               if (isDirty) setShowCloseConfirm(true);
               else onClose();
             }}
-            className="w-8 h-8 rounded-full bg-red-200 flex items-center justify-center p-0 hover:bg-red-300 transition"
+            className="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center p-0 hover:bg-gray-300 transition"
           >
-            <X color="darkred" />
+            <X color="gray" />
           </Button>
         </div>
 
         <div className="bg-blue-50 rounded-xl shadow p-4 mb-4">
           <h1 className="p-1 text-2xl opacity-60 tracking-wide">
-            نوبت دهی {doctor.name}
+            نوبت دهی دکتر {doctor.name}
           </h1>
         </div>
 
