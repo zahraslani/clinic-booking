@@ -21,11 +21,11 @@ export default function BookingPage({
   const [clinicId, setClinicId] = useState<number | null>(
     clinics[0]?.id ?? null,
   );
-  const [doctorId, setDoctorId] = useState<number | null>(null);
-  const [showModal, setShowModal] = useState(false);
+  // پزشکی که مودال رزرو برایش باز است؛ null یعنی مودال بسته است
+  const [bookingDoctorId, setBookingDoctorId] = useState<number | null>(null);
 
   const clinicDoctors = doctors.filter((d) => d.clinicId === clinicId);
-  const doctor = doctors.find((d) => d.id === doctorId);
+  const bookingDoctor = doctors.find((d) => d.id === bookingDoctorId);
 
   const doctorById = useMemo(
     () => new Map(doctors.map((d) => [d.id, d])),
@@ -34,10 +34,9 @@ export default function BookingPage({
 
   const clinicAppointments = useMemo(
     () =>
-      appointments.filter((a) => {
-        const appDoctor = doctorById.get(a.doctorId);
-        return appDoctor?.clinicId === clinicId;
-      }),
+      appointments.filter(
+        (a) => doctorById.get(a.doctorId)?.clinicId === clinicId,
+      ),
     [appointments, doctorById, clinicId],
   );
 
@@ -51,10 +50,7 @@ export default function BookingPage({
               key={c.id}
               clinic={c}
               isSelected={clinicId === c.id}
-              onBook={() => {
-                setClinicId(c.id);
-                setDoctorId(null);
-              }}
+              onSelect={() => setClinicId(c.id)}
             />
           ))}
         </div>
@@ -67,10 +63,7 @@ export default function BookingPage({
             <DoctorCard
               key={d.id}
               doctor={d}
-              onBook={() => {
-                setDoctorId(d.id);
-                setShowModal(true);
-              }}
+              onBook={() => setBookingDoctorId(d.id)}
             />
           ))}
         </div>
@@ -96,12 +89,12 @@ export default function BookingPage({
         )}
       </div>
 
-      {showModal && doctor && (
+      {bookingDoctor && (
         <BookingModal
-          doctor={doctor}
+          doctor={bookingDoctor}
           appointments={appointments}
           onAddAppointment={onAddAppointment}
-          onClose={() => setShowModal(false)}
+          onClose={() => setBookingDoctorId(null)}
         />
       )}
     </>

@@ -10,7 +10,7 @@ type Props = {
 export default function DoctorCard({ doctor, onBook }: Props) {
   return (
     <Card
-      avatarSrc={"/doctor.jpg"}
+      avatarSrc="/doctor.jpg"
       avatarAlt={doctor.name}
       actions={
         <Button
