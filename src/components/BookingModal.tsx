@@ -131,7 +131,7 @@ export default function BookingModal({
                     setDay(null);
                     setTime(null);
                     onClose();
-                    toast.success(".نوبت با موفقیت ثبت شد", {
+                    toast.success("نوبت با موفقیت ثبت شد.", {
                       duration: 3000,
                     });
                   }}
