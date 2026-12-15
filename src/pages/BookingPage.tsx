@@ -1,8 +1,8 @@
 import { useState, useMemo } from "react";
 import type { Appointment, Clinic, Doctor } from "../types";
-import ClinicCard from "../components/ClinicCard";
-import DoctorCard from "../components/DoctorCard";
-import BookingModal from "../components/BookingModal";
+import ClinicCard from "../components/HomePage/ClinicCard";
+import DoctorCard from "../components/HomePage/DoctorCard";
+import BookingModal from "../components/HomePage/BookingModal";
 import AppointmentCard from "../components/AppointmentCard";
 
 type Props = {

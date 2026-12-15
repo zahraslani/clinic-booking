@@ -1,4 +1,4 @@
-import type { Clinic } from "../types";
+import type { Clinic } from "../../types";
 import Card from "./Card";
 
 type Props = {

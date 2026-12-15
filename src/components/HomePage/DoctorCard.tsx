@@ -1,6 +1,6 @@
-import type { Doctor } from "../types";
-import Button from "../components/button";
-import Card from "../components/Card";
+import type { Doctor } from "../../types";
+import Button from "../button";
+import Card from "./Card";
 
 type Props = {
   doctor: Doctor;

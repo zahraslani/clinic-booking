@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { X } from "lucide-react";
 import { toast } from "sonner";
-import type { Appointment, Doctor } from "../types";
-import Button from "../components/button";
-import DaySelector from "../components/DaySelector";
-import TimeSelector from "../components/TimeSelector";
-import PatientForm from "../components/PatientForm";
+import type { Appointment, Doctor } from "../../types";
+import Button from "../button";
+import DaySelector from "./DaySelector";
+import TimeSelector from "./TimeSelector";
+import PatientForm from "./PatientForm";
 
 type Props = {
   doctor: Doctor;
