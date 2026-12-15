@@ -1,5 +1,5 @@
 import { useState, useMemo } from "react";
-import type { Appointment, Clinic, Doctor } from "../types";
+import type { Clinic, Doctor, Appointment} from "../types";
 import ClinicCard from "../components/HomePage/ClinicCard";
 import DoctorCard from "../components/HomePage/DoctorCard";
 import BookingModal from "../components/HomePage/BookingModal";
@@ -35,7 +35,7 @@ export default function BookingPage({
     <>
       <div className="bg-blue-50 rounded-xl shadow p-4 mb-4">
         <h2 className="p-4 text-sm opacity-60 tracking-wide">کلینیک ها</h2>
-        <div className="flex flex-wrap gap-2 justify-center">
+        <div className="flex flex-wrap gap-3 justify-center">
           {clinics.map((c) => (
             <ClinicCard
               key={c.id}
@@ -64,8 +64,8 @@ export default function BookingPage({
           ))}
         </div>
       </div>
-      <div className="bg-blue-50 rounded-xl shadow-md">
-        <h2 className="p-4 pb-2 text-sm opacity-60 tracking-wide">
+      <div className="bg-blue-50 rounded-xl shadow p-4 mb-4">
+        <h2 className="p-4 text-sm opacity-60 tracking-wide">
           نوبت های ثبت شده
         </h2>
         {appointments.length === 0 ? (

@@ -3,11 +3,11 @@ import Card from "./Card";
 
 type Props = {
   clinic: Clinic;
-  onBook: () => void;
   isSelected?: boolean;
+  onBook: () => void;
 };
 
-export default function ClinicCard({ clinic, onBook, isSelected }: Props) {
+export default function ClinicCard({ clinic, isSelected, onBook }: Props) {
   return (
     <Card
       avatarSrc="/clinic.jpg"
