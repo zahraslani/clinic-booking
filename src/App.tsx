@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Toaster } from "sonner";
 import { clinics, doctors as initialDoctors } from "./data";
 import type { Appointment, Doctor } from "./types";
-import AdminPanel from "./pages/AdminPanel";
+import AdminPanel from "./pages/AdminPage";
 import BookingPage from "./pages/BookingPage";
 
 export default function App() {
@@ -39,17 +39,20 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-blue-200">
-      <div className="navbar bg-blue-50 shadow-sm mb-4 px-4">
-        <div className="navbar-start">
-          <a className=" text-xl">سامانه نوبت دهی انلاین</a>
+    <header className="bg-blue-200 shadow-sm mb-4 px-4 py-3 w-full">
+      <div className=" bg-blue-50 mb-3 p-5 rounded-xl max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+        <div className="flex-1 flex justify-center sm:justify-start">
+          <a className="text-base sm:text-xl font-bold whitespace-nowrap">
+            سامانه نوبت دهی آنلاین
+          </a>
         </div>
-        <div className="navbar-center hidden lg:flex ">
-          <ul className="menu menu-horizontal px-1">
+
+        <div className="flex-1 flex justify-center">
+          <ul className="menu menu-horizontal px-1 gap-3">
             <li>
               <a
                 onClick={() => setPage("booking")}
-                className={` ${page === "booking" ? " text-blue-400 font-bold bg-blue-100" : "hover:bg-blue-100 cursor-pointer"}`}
+                className={`${page === "booking" ? " text-blue-400 font-bold bg-blue-100" : "hover:bg-blue-100 cursor-pointer"}`}
               >
                 نوبت دهی
               </a>
@@ -57,14 +60,18 @@ export default function App() {
             <li>
               <a
                 onClick={() => setPage("admin")}
-                className={` ${page === "admin" ? " text-blue-400 font-bold bg-blue-100" : "hover:bg-blue-100 cursor-pointer"}`}
+                className={`${page === "admin" ? " text-blue-400 font-bold bg-blue-100" : "hover:bg-blue-100 cursor-pointer"}`}
               >
                 پنل ادمین
               </a>
             </li>
           </ul>
         </div>
+
+        {/* سمت چپ: خالی برای توازن */}
+        <div className="hidden sm:block flex-1"></div>
       </div>
+
       <div className="mx-auto max-w-5xl px-4 pb-8">
         <main className="flex-1 min-w-0">
           {page === "booking" && (
@@ -87,6 +94,6 @@ export default function App() {
         </main>
       </div>
       <Toaster position="top-center" richColors dir="rtl" />
-    </div>
+    </header>
   );
 }

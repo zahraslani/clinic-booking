@@ -1,6 +1,6 @@
 import type { Clinic, Doctor, Appointment } from "../types";
 import AdminAppointmentCard from "../components/AdminPage/AdminAppointmentCard";
-import AdminAddDoctor from "../components/AdminPage/AdminAddCard";
+import AdminAddDoctor from "../components/AdminPage/AdminAddDoctor";
 
 type Props = {
   clinics: Clinic[];

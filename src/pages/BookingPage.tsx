@@ -1,8 +1,8 @@
 import { useState, useMemo } from "react";
 import type { Clinic, Doctor, Appointment} from "../types";
-import ClinicCard from "../components/HomePage/ClinicCard";
-import DoctorCard from "../components/HomePage/DoctorCard";
-import BookingModal from "../components/HomePage/BookingModal";
+import ClinicCard from "../components/BookingPage/ClinicCard";
+import DoctorCard from "../components/BookingPage/DoctorCard";
+import BookingModal from "../components/BookingPage/BookingModal";
 import AppointmentCard from "../components/AppointmentCard";
 
 type Props = {
@@ -35,7 +35,7 @@ export default function BookingPage({
     <>
       <div className="bg-blue-50 rounded-xl shadow p-4 mb-4">
         <h2 className="p-4 text-sm opacity-60 tracking-wide">کلینیک ها</h2>
-        <div className="flex flex-wrap gap-3 justify-center">
+        <div className="flex flex-wrap gap-3 justify-center md:justify-between">
           {clinics.map((c) => (
             <ClinicCard
               key={c.id}

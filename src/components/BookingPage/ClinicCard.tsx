@@ -1,5 +1,5 @@
 import type { Clinic } from "../../types";
-import Card from "./Card";
+import Card from "../Card";
 
 type Props = {
   clinic: Clinic;
@@ -13,7 +13,7 @@ export default function ClinicCard({ clinic, isSelected, onBook }: Props) {
       avatarSrc="/clinic.jpg"
       avatarAlt={clinic.name}
       onClick={onBook}
-      className={`cursor-pointer transition-all hover:shadow-md ${
+      className={`w-full sm:w-[48%] lg:w-[23%] cursor-pointer transition-all hover:shadow-md ${
         isSelected ? "ring-2 ring-blue-300 bg-blue-50" : ""
       }`}
     >

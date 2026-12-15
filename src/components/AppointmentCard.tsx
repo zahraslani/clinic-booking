@@ -1,5 +1,5 @@
 import type { Appointment, Doctor } from "../types";
-import Card from "./HomePage/Card";
+import Card from "./Card";
 import type { ReactNode } from "react";
 
 type Props = {
