@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { toast } from "sonner";
 import type { Clinic, Doctor, DaySchedule, Appointment } from "../types";
 import Button from "../components/button";
 import Input from "../components/input";
@@ -125,7 +126,9 @@ export default function AdminPanel({
             </span>
             <Button
               text="لغو"
-              onClick={() => setCancelId(a.id)}
+              onClick={() => {
+                setCancelId(a.id);
+              }}
               className="hover:bg-red-500 hover:text-white hover:transition bg-red-200"
             ></Button>
           </div>
@@ -226,6 +229,9 @@ export default function AdminPanel({
                   onClick={() => {
                     onCancel(cancelId);
                     setCancelId(null);
+                    toast.success("نوبت با موفقیت لغو شد.", {
+                      duration: 3000,
+                    });
                   }}
                   className="bg-red-500 text-white rounded-lg px-4 py-2"
                 ></Button>
@@ -254,6 +260,9 @@ export default function AdminPanel({
                     setName("");
                     setSpecialty("");
                     setSchedule([]);
+                    toast.success("پزشک با موفقیت ثبت شد. ", {
+                      duration: 3000,
+                    });
                   }}
                   className="bg-red-500 text-white rounded-lg px-4 py-2"
                 ></Button>

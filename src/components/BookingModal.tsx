@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { X } from "lucide-react";
+import { toast } from "sonner";
 import type { Appointment, Doctor } from "../types";
 import Button from "../components/button";
 import DaySelector from "../components/DaySelector";
@@ -77,7 +78,7 @@ export default function BookingModal({
             }}
             className="w-8 h-8 rounded-full bg-red-200 flex items-center justify-center p-0 hover:bg-red-300 transition"
           >
-            <X color="darkred"/>
+            <X color="darkred" />
           </Button>
         </div>
 
@@ -130,6 +131,9 @@ export default function BookingModal({
                     setDay(null);
                     setTime(null);
                     onClose();
+                    toast.success(".نوبت با موفقیت ثبت شد", {
+                      duration: 3000,
+                    });
                   }}
                   className="bg-red-500 text-white rounded-lg px-4 py-2"
                 />

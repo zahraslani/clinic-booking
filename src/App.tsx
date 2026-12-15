@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Toaster } from "sonner";
 import { clinics, doctors as initialDoctors } from "./data";
 import type { Appointment, Doctor } from "./types";
 import AdminPanel from "./pages/AdminPanel";
@@ -85,6 +86,7 @@ export default function App() {
           )}
         </main>
       </div>
+      <Toaster position="top-center" richColors dir="rtl" />
     </div>
   );
 }
