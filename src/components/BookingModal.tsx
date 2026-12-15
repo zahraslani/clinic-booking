@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { X } from "lucide-react";
 import type { Appointment, Doctor } from "../types";
 import Button from "../components/button";
 import DaySelector from "../components/DaySelector";
@@ -70,13 +71,14 @@ export default function BookingModal({
       >
         <div className="w-full flex justify-end mb-4">
           <Button
-            text="❌"
             onClick={() => {
               if (isDirty) setShowCloseConfirm(true);
               else onClose();
             }}
             className="w-8 h-8 rounded-full bg-red-200 flex items-center justify-center p-0 hover:bg-red-300 transition"
-          />
+          >
+            <X color="darkred"/>
+          </Button>
         </div>
 
         <div className="bg-blue-50 rounded-xl shadow p-4 mb-4">

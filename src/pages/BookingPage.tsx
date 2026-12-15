@@ -50,7 +50,7 @@ export default function BookingPage({
         </div>
       </div>
       <div className="bg-blue-50 rounded-xl shadow p-4 mb-4">
-        <h2 className="p-4 text-sm opacity-60 tracking-wide">پزشکان</h2>
+        <h2 className="p-4 text-sm opacity-60 tracking-wide">پزشک ها</h2>
         <div className="flex flex-col gap-3">
           {clinicDoctors.map((d) => (
             <DoctorCard

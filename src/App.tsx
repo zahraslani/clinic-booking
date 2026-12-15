@@ -48,7 +48,7 @@ export default function App() {
             <li>
               <a
                 onClick={() => setPage("booking")}
-                className={` ${page === "booking" ? " text-blue-400 font-bold bg-blue-100" : "hover:bg-blue-100 rounded-lg px-4 py-2 cursor-pointer"}`}
+                className={` ${page === "booking" ? " text-blue-400 font-bold bg-blue-100" : "hover:bg-blue-100 cursor-pointer"}`}
               >
                 نوبت دهی
               </a>
@@ -56,7 +56,7 @@ export default function App() {
             <li>
               <a
                 onClick={() => setPage("admin")}
-                className={` ${page === "admin" ? " text-blue-400 font-bold bg-blue-100" : "hover:bg-blue-100 rounded-lg px-4 py-2 cursor-pointer"}`}
+                className={` ${page === "admin" ? " text-blue-400 font-bold bg-blue-100" : "hover:bg-blue-100 cursor-pointer"}`}
               >
                 پنل ادمین
               </a>

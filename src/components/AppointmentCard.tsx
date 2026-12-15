@@ -15,7 +15,7 @@ export default function AppointmentCard({ appointment, doctor }: Props) {
     >
       <span className="font-medium">{appointment.patientName}</span>
       <span className="text-sm opacity-60">
-        {doctor?.name ?? "—"} · {appointment.day} - {appointment.time}
+        دکتر: {doctor?.name ?? "—"} . روز: {appointment.day} . ساعت: {appointment.time}
       </span>
     </Card>
   );
