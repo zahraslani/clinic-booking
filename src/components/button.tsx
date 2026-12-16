@@ -13,7 +13,7 @@ export default function Button({ text, onClick, disabled, className, children}: 
     <button
       onClick={onClick}
       disabled={disabled}
-      className={`btn md:btn-md ${className}`}
+      className={`btn btn-sm md:btn-md ${className}`}
     >
       {children ?? text}
     </button>
