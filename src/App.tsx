@@ -2,11 +2,14 @@ import { useEffect, useState } from "react";
 import { Toaster } from "sonner";
 import { clinics, doctors as initialDoctors } from "./data";
 import type { Appointment, Doctor } from "./types";
+import SearchBar from "./components/SearchBar";
 import AdminPanel from "./pages/AdminPage";
 import BookingPage from "./pages/BookingPage";
 
 export default function App() {
   const [page, setPage] = useState<"booking" | "admin">("booking");
+
+  const [query, setQuery] = useState("");
 
   const [appointments, setAppointments] = useState<Appointment[]>(() => {
     const saved = localStorage.getItem("appointments");
@@ -77,8 +80,13 @@ export default function App() {
             </ul>
           </nav>
 
-          {/* سمت چپ: خالی برای توازن */}
-          <div className="hidden sm:block flex-1"></div>
+          <div className="hidden sm:block flex-1">
+            <SearchBar
+              value={query}
+              onChange={setQuery}
+              placeholder="جستجوی کلینیک، پزشک یا نوبت..."
+            />
+          </div>
         </div>
       </header>
 
@@ -89,6 +97,7 @@ export default function App() {
             doctors={doctors}
             appointments={appointments}
             onAddAppointment={addAppointment}
+            query={query}
           />
         )}
         {page === "admin" && (
