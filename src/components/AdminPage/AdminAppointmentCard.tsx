@@ -9,20 +9,29 @@ type Props = {
   doctors: Doctor[];
   appointments: Appointment[];
   onCancel: (id: number) => void;
+  query: string;
 };
 
 export default function AdminAppointmentCard({
   doctors,
   appointments,
   onCancel,
+  query,
 }: Props) {
   const [filterDoctorId, setFilterDoctorId] = useState<number | null>(null);
+
   const [cancelId, setCancelId] = useState<number | null>(null);
 
-  const visible =
-    filterDoctorId === null
-      ? appointments
-      : appointments.filter((a) => a.doctorId === filterDoctorId);
+  const q = query.trim().toLowerCase();
+
+  const visible = appointments.filter((a) => {
+    if (filterDoctorId !== null && a.doctorId !== filterDoctorId) return false;
+
+    const d = doctors.find((x) => x.id === a.doctorId);
+    return `${a.patientName} ${d?.name ?? ""} ${a.day} ${a.time}`
+      .toLowerCase()
+      .includes(q);
+  });
 
   return (
     <div className="bg-blue-50 rounded-xl shadow p-4">
@@ -46,7 +55,7 @@ export default function AdminAppointmentCard({
 
       {visible.length === 0 && (
         <p className="text-gray-500 bg-white p-3 rounded text-center border border-blue-300">
-          نوبتی ثبت نشده است.
+          نوبتی پیدا نشد.
         </p>
       )}
 

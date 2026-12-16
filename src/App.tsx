@@ -80,7 +80,7 @@ export default function App() {
             </ul>
           </nav>
 
-          <div className="hidden sm:block flex-1">
+          <div className="w-full sm:flex-1">
             <SearchBar
               value={query}
               onChange={setQuery}
@@ -107,6 +107,7 @@ export default function App() {
             appointments={appointments}
             onCancel={cancelAppointment}
             onAddDoctor={addDoctor}
+            query={query}
           />
         )}
       </main>

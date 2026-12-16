@@ -8,6 +8,7 @@ type Props = {
   appointments: Appointment[];
   onCancel: (id: number) => void;
   onAddDoctor: (doctor: Doctor) => void;
+  query: string;
 };
 
 export default function AdminPanel({
@@ -16,6 +17,7 @@ export default function AdminPanel({
   appointments,
   onCancel,
   onAddDoctor,
+  query,
 }: Props) {
   return (
     <div className="flex flex-col gap-4">
@@ -23,6 +25,7 @@ export default function AdminPanel({
         doctors={doctors}
         appointments={appointments}
         onCancel={onCancel}
+        query={query}
       />
       <AdminAddDoctor 
         clinics={clinics} 
