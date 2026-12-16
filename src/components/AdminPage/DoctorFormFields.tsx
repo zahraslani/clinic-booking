@@ -28,19 +28,19 @@ export default function DoctorFormFields({
   return (
     <>
       <Input
-        className="mb-2 w-full"
+        className="mb-2 w-full input focus:outline-blue-200 focus:ring-0 focus:border-transparent"
         placeholder="کد نظام پزشکی"
         value={code}
         onChange={(e) => onChangeCode(e.target.value)}
       />
       <Input
-        className="mb-2 w-full"
+        className="mb-2 w-full input focus:outline-blue-200 focus:ring-0 focus:border-transparent"
         placeholder="نام"
         value={name}
         onChange={(e) => onChangeName(e.target.value)}
       />
       <Input
-        className="mb-2 w-full"
+        className="mb-2 w-full input focus:outline-blue-200 focus:ring-0 focus:border-transparent"
         placeholder="تخصص"
         value={specialty}
         onChange={(e) => onChangeSpecialty(e.target.value)}
@@ -48,6 +48,7 @@ export default function DoctorFormFields({
       <Select
         value={clinicId}
         onChange={(e) => onChangeClinicId(Number(e.target.value))}
+        className=" focus:outline-0! focus:ring-0! focus:border-none! "
       >
         {clinics.map((c) => (
           <option key={c.id} value={c.id}>

@@ -18,7 +18,7 @@ export default function SearchBar({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="input-bordered w-full text-sm focus:input-primary"
+        className="input focus:outline-blue-200 focus:ring-0 focus:border-transparent"
       />
     </div>
   );

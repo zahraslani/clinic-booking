@@ -26,11 +26,13 @@ export default function PatientForm({
         value={patientName}
         onChange={(e) => onChangeName(e.target.value)}
         placeholder="نام و نام خانوادگی"
+        className="input focus:outline-blue-200 focus:ring-0 focus:border-transparent"
       />
       <Input
         value={phone}
         onChange={(e) => onChangePhone(e.target.value)}
         placeholder="شماره تلفن"
+        className="input focus:outline-blue-200 focus:ring-0 focus:border-transparent"
       />
       {phone !== "" && !phoneValid && (
         <p className="text-red-500 text-sm">
