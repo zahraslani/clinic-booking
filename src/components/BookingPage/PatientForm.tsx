@@ -41,7 +41,7 @@ export default function PatientForm({
         text="ثبت نوبت"
         onClick={onSubmit}
         disabled={!nameValid || !phoneValid}
-        className="w-80 disabled:opacity-40 bg-blue-300 text-white hover:bg-blue-400"
+        className="disabled:opacity-40 bg-blue-300 text-white hover:bg-blue-400"
       />
     </div>
   );
