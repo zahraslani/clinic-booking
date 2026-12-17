@@ -86,7 +86,7 @@ export default function AdminAppointmentCard({
                   setCancelId(null);
                   toast.success("نوبت با موفقیت لغو شد.", { duration: 3000 });
                 }}
-                className="bg-red-500 text-white rounded-lg px-4 py-2"
+                className="bg-red-500 text-white rounded-lg px-4 py-2 "
               />
               <Button
                 text="لغو"

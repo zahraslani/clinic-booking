@@ -22,7 +22,7 @@ export default function Button({
       type={type ?? "button"}
       onClick={onClick}
       disabled={disabled}
-      className={`btn btn-md ${className}`}
+      className={`btn btn-md border-none ${className}`}
     >
       {children ?? text}
     </button>
