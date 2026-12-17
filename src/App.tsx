@@ -2,9 +2,10 @@ import { useEffect, useState } from "react";
 import { Toaster } from "sonner";
 import { clinics, doctors as initialDoctors } from "./data";
 import type { Appointment, Doctor } from "./types";
-import SearchBar from "./components/SearchBar";
-import AdminPanel from "./pages/AdminPage";
+import Button from "./components/button";
 import BookingPage from "./pages/BookingPage";
+import AdminPanel from "./pages/AdminPage";
+import SearchBar from "./components/SearchBar";
 
 export default function App() {
   const [page, setPage] = useState<"booking" | "admin">("booking");
@@ -21,12 +22,12 @@ export default function App() {
   }, [appointments]);
 
   const [doctors, setDoctors] = useState<Doctor[]>(() => {
-    const saved = localStorage.getItem("doctors-v3");
+    const saved = localStorage.getItem("doctors-v4");
     return saved ? JSON.parse(saved) : initialDoctors;
   });
 
   useEffect(() => {
-    localStorage.setItem("doctors-v3", JSON.stringify(doctors));
+    localStorage.setItem("doctors-v4", JSON.stringify(doctors));
   }, [doctors]);
 
   function addDoctor(newDoctor: Doctor) {
@@ -54,28 +55,28 @@ export default function App() {
           <nav className="flex-1 flex justify-center">
             <ul className="menu menu-horizontal px-1 gap-3">
               <li>
-                <button
+                <Button
                   onClick={() => setPage("booking")}
                   className={
                     page === "booking"
-                      ? "text-blue-400 font-bold bg-blue-100"
-                      : "hover:bg-blue-100 cursor-pointer"
+                      ? "text-blue-400 font-bold bg-blue-100 border-0"
+                      : "hover:bg-blue-100 cursor-pointer border-0 bg-blue-50"
                   }
                 >
                   نوبت دهی
-                </button>
+                </Button>
               </li>
               <li>
-                <button
+                <Button
                   onClick={() => setPage("admin")}
                   className={
                     page === "admin"
-                      ? "text-blue-400 font-bold bg-blue-100"
-                      : "hover:bg-blue-100 cursor-pointer"
+                      ? "text-blue-400 font-bold bg-blue-100 border-0"
+                      : "hover:bg-blue-100 cursor-pointer border-0 bg-blue-50"
                   }
                 >
                   پنل ادمین
-                </button>
+                </Button>
               </li>
             </ul>
           </nav>
@@ -98,6 +99,7 @@ export default function App() {
             appointments={appointments}
             onAddAppointment={addAppointment}
             query={query}
+            onClearQuery={() => setQuery("")}
           />
         )}
         {page === "admin" && (

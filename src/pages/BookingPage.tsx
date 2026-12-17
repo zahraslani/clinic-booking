@@ -12,6 +12,7 @@ type Props = {
   appointments: Appointment[];
   onAddAppointment: (appointment: Appointment) => void;
   query: string;
+  onClearQuery: () => void;
 };
 
 export default function BookingPage({
@@ -20,15 +21,18 @@ export default function BookingPage({
   appointments,
   onAddAppointment,
   query,
+  onClearQuery,
 }: Props) {
   const [clinicId, setClinicId] = useState<number | null>(
     clinics[0]?.id ?? null,
   );
 
+  // 👇 اگر true باشد، فقط کلینیک انتخاب‌شده از سرچ نشان داده می‌شود
+  const [onlySelectedClinic, setOnlySelectedClinic] = useState(false);
+
   const [bookingDoctorId, setBookingDoctorId] = useState<number | null>(null);
 
   const clinicDoctors = doctors.filter((d) => d.clinicId === clinicId);
-
   const bookingDoctor = doctors.find((d) => d.id === bookingDoctorId);
 
   const doctorById = useMemo(
@@ -46,6 +50,8 @@ export default function BookingPage({
 
   const isSearching = query.trim() !== "";
 
+  const selectedClinic = clinics.find((c) => c.id === clinicId);
+
   return (
     <>
       {isSearching ? (
@@ -55,14 +61,43 @@ export default function BookingPage({
           appointments={appointments}
           query={query}
           onBook={setBookingDoctorId}
+          onSelectClinic={(id) => {
+            setClinicId(id);
+            setOnlySelectedClinic(true); // 👈 قفل روی کلینیک انتخاب‌شده
+            onClearQuery();
+          }}
         />
       ) : (
         <>
           <div className="bg-blue-50 rounded-xl shadow p-4 mb-4">
             <h2 className="p-4 text-sm opacity-60 tracking-wide">کلینیک ها</h2>
-            {clinics.length === 0 ? (
+
+            {onlySelectedClinic ? (
+              // 👇 فقط کلینیک انتخاب‌شده به صورت تمام‌عرض
+              selectedClinic ? (
+                <div className="flex flex-col gap-3">
+                  <ClinicCard
+                    clinic={selectedClinic}
+                    isSelected={true}
+                    onSelect={() => {}}
+                    className="w-full"
+                  />
+                  <button
+                    onClick={() => setOnlySelectedClinic(false)}
+                    className="btn btn-sm btn-ghost self-start"
+                  >
+                    نمایش همه کلینیک‌ها
+                  </button>
+                </div>
+              ) : (
+                <p className="px-4 pb-4 text-sm opacity-60">
+                  کلینیکی پیدا نشد.
+                </p>
+              )
+            ) : clinics.length === 0 ? (
               <p className="px-4 pb-4 text-sm opacity-60">کلینیکی پیدا نشد.</p>
             ) : (
+              // حالت عادی: همه کلینیک‌ها کنار هم
               <div className="flex flex-wrap gap-3 justify-center md:justify-between">
                 {clinics.map((c) => (
                   <ClinicCard

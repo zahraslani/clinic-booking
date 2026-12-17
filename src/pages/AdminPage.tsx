@@ -19,6 +19,7 @@ export default function AdminPanel({
   onAddDoctor,
   query,
 }: Props) {
+  const isSearching = query.trim().length > 0;
   return (
     <div className="flex flex-col gap-4">
       <AdminAppointmentCard
@@ -27,10 +28,9 @@ export default function AdminPanel({
         onCancel={onCancel}
         query={query}
       />
-      <AdminAddDoctor 
-        clinics={clinics} 
-        onAddDoctor={onAddDoctor} 
-      />
+      {!isSearching && (
+        <AdminAddDoctor clinics={clinics} onAddDoctor={onAddDoctor} />
+      )}
     </div>
   );
 }

@@ -17,7 +17,7 @@ export default function Input({
     <input
       value={value}
       onChange={onChange}
-      className={`input ${className}`}
+      className={`input ${className ?? ""}`}
       placeholder={placeholder}
     />
   );

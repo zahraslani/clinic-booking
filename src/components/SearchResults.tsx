@@ -9,6 +9,7 @@ type Props = {
   appointments: Appointment[];
   query: string;
   onBook: (doctorId: number) => void;
+  onSelectClinic: (clinicId: number) => void;
 };
 
 export default function SearchResults({
@@ -17,6 +18,7 @@ export default function SearchResults({
   appointments,
   query,
   onBook,
+  onSelectClinic,
 }: Props) {
   const q = query.trim().toLowerCase();
 
@@ -24,10 +26,8 @@ export default function SearchResults({
     `${d.name} ${d.specialty}`.toLowerCase().includes(q),
   );
 
-  const matchedClinics = clinics.filter(
-    (c) =>
-      `${c.name} ${c.address}`.toLowerCase().includes(q) ||
-      matchedDoctors.some((d) => d.clinicId === c.id),
+  const matchedClinics = clinics.filter((c) =>
+    `${c.name} ${c.address}`.toLowerCase().includes(q),
   );
 
   const matchedAppointments = appointments.filter((a) => {
@@ -53,9 +53,14 @@ export default function SearchResults({
       {matchedClinics.length > 0 && (
         <section className="mb-4">
           <h3 className="px-4 pb-2 text-sm opacity-60">کلینیک ها</h3>
-          <div className="flex flex-wrap gap-3 justify-center">
+          <div className="flex flex-col w-full gap-3">
             {matchedClinics.map((c) => (
-              <ClinicCard key={c.id} clinic={c} onSelect={() => {}} />
+              <ClinicCard
+                key={c.id}
+                clinic={c}
+                onSelect={() => onSelectClinic(c.id)}
+                className="w-full"
+              />
             ))}
           </div>
         </section>

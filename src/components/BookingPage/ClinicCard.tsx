@@ -5,15 +5,21 @@ type Props = {
   clinic: Clinic;
   isSelected?: boolean;
   onSelect: () => void;
+  className?: string;
 };
 
-export default function ClinicCard({ clinic, isSelected, onSelect }: Props) {
+export default function ClinicCard({
+  clinic,
+  isSelected,
+  onSelect,
+  className = "w-full sm:w-[48%] lg:w-[23%]",
+}: Props) {
   return (
     <Card
       avatarSrc="/clinic.jpg"
       avatarAlt={clinic.name}
       onClick={onSelect}
-      className={`w-full sm:w-[48%] lg:w-[23%] cursor-pointer transition-all hover:shadow-md ${
+      className={`cursor-pointer transition-all hover:shadow-md ${className} ${
         isSelected ? "ring-2 ring-blue-300 bg-blue-50" : ""
       }`}
     >

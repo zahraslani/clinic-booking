@@ -28,6 +28,9 @@ export default function PatientForm({
         placeholder="نام و نام خانوادگی"
         className="w-full focus:outline-blue-200 focus:ring-0 focus:border-transparent"
       />
+      {patientName !== "" && !nameValid && (
+        <p className="text-red-500 text-sm">نام باید حداقل ۳ حرف باشد.</p>
+      )}
       <Input
         value={phone}
         onChange={(e) => onChangePhone(e.target.value)}
@@ -44,7 +47,6 @@ export default function PatientForm({
         onClick={onSubmit}
         disabled={!nameValid || !phoneValid}
         className="w-full disabled:opacity-40 bg-blue-300 text-white hover:bg-blue-400"
-        
       />
     </div>
   );
