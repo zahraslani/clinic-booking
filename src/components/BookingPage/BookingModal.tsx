@@ -77,7 +77,7 @@ export default function BookingModal({
               else onClose();
             }}
             aria-label="بستن"
-            className="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center p-0 hover:bg-gray-300 transition"
+            className="w-8 h-8 rounded-full border-0 flex items-center justify-center p-0 hover:bg-white transition"
           >
             <X color="gray"  />
           </Button>
