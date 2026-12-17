@@ -75,10 +75,10 @@ export default function AdminAppointmentCard({
       ))}
 
       {cancelId !== null && (
-        <div className="fixed inset-0 bg-black/40 flex items-center justify-center">
-          <div className="bg-white rounded-xl p-6">
-            <p>آیا از لغو نوبت مطمئن هستید؟</p>
-            <div className="flex gap-2 mt-4">
+        <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-xl p-6 shadow-xl w-full max-w-sm text-center">
+            <p className="mb-4">آیا از لغو نوبت مطمئن هستید؟</p>
+            <div className="flex justify-center gap-2">
               <Button
                 text="تایید"
                 onClick={() => {
