@@ -57,7 +57,7 @@ export default function ScheduleSelector({ schedule, onChange }: Props) {
         {allDays.map((d) => (
           <div
             key={d}
-            className="border border-blue-300 flex items-center gap-2 rounded px-2 py-1 bg-white text-gray-800"
+            className="border border-blue-300 flex items-center gap-2 rounded px-2 py-1 bg-white text-gray-800 "
           >
             <input
               type="checkbox"

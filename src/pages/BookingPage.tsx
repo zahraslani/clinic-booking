@@ -70,7 +70,7 @@ export default function BookingPage({
       ) : (
         <>
           <div className="bg-blue-50 rounded-xl shadow p-4 mb-4">
-            <h2 className="p-4 text-sm opacity-60 tracking-wide">کلینیک ها</h2>
+            <h2 className="p-4 text-sm opacity-60 tracking-wide text-gray-800">کلینیک ها</h2>
 
             {onlySelectedClinic ? (
               // 👇 فقط کلینیک انتخاب‌شده به صورت تمام‌عرض
@@ -112,7 +112,7 @@ export default function BookingPage({
           </div>
 
           <div className="bg-blue-50 rounded-xl shadow p-4 mb-4">
-            <h2 className="p-4 text-sm opacity-60 tracking-wide">پزشک ها</h2>
+            <h2 className="p-4 text-sm opacity-60 tracking-wide text-gray-800">پزشک ها</h2>
             {clinicDoctors.length === 0 ? (
               <p className="px-4 pb-4 text-sm opacity-60">پزشکی پیدا نشد.</p>
             ) : (
@@ -129,7 +129,7 @@ export default function BookingPage({
           </div>
 
           <div className="bg-blue-50 rounded-xl shadow p-4 mb-4">
-            <h2 className="p-4 text-sm opacity-60 tracking-wide">
+            <h2 className="p-4 text-sm opacity-60 tracking-wide text-gray-800">
               نوبت های ثبت شده
             </h2>
             {clinicAppointments.length === 0 ? (

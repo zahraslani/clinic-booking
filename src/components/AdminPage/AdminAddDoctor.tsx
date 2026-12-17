@@ -59,7 +59,7 @@ export default function AdminAddDoctor({ clinics, onAddDoctor }: Props) {
           schedule.length === 0 ||
           schedule.some((s) => s.times.length === 0)
         }
-        className="w-full text-black hover:text-white btn-outline btn-info disabled:opacity-40 "
+        className="w-full disabled:opacity-40 bg-blue-300 text-white hover:bg-blue-400 "
       />
 
       {pendingDoctor !== null && (
