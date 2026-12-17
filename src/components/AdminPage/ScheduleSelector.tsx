@@ -55,24 +55,25 @@ export default function ScheduleSelector({ schedule, onChange }: Props) {
     <>
       <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 mb-3">
         {allDays.map((d) => (
-          <label
+          <div
             key={d}
-            className="border border-blue-300 flex items-center gap-2 rounded px-2 py-1 bg-white"
+            className="border border-blue-300 flex items-center gap-2 rounded px-2 py-1 bg-white text-gray-800"
           >
             <input
               type="checkbox"
               checked={schedule.some((s) => s.day === d)}
               onChange={() => toggleDay(d)}
+              className="accent-blue-600 dark:accent-blue-400 `[color-scheme:dark]`"
             />
             {d}
-          </label>
+          </div>
         ))}
       </div>
 
       {schedule.map((s) => (
         <div
           key={s.day}
-          className="border border-blue-300 rounded p-3 mb-3 bg-blue-50"
+          className="border border-blue-300 rounded p-3 mb-3 bg-blue-50 text-gray-800 "
         >
           <p className="mb-2 font-medium">{s.day} — ساعت‌ها:</p>
           <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">

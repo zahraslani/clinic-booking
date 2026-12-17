@@ -33,7 +33,7 @@ export default function AdminAddDoctor({ clinics, onAddDoctor }: Props) {
 
   return (
     <div className="bg-blue-50 rounded-xl shadow p-4">
-      <h2 className="mb-3">افزودن پزشک</h2>
+      <h2 className="mb-3 text-gray-800">افزودن پزشک</h2>
 
       <DoctorFormFields
         code={code}
@@ -47,7 +47,7 @@ export default function AdminAddDoctor({ clinics, onAddDoctor }: Props) {
         onChangeClinicId={setClinicId}
       />
 
-      <p className="mb-1 mt-2">روزها و ساعت‌ها:</p>
+      <p className="mb-1 mt-2 text-gray-800">روزها و ساعت‌ها:</p>
       <ScheduleSelector schedule={schedule} onChange={setSchedule} />
 
       <Button
@@ -59,12 +59,12 @@ export default function AdminAddDoctor({ clinics, onAddDoctor }: Props) {
           schedule.length === 0 ||
           schedule.some((s) => s.times.length === 0)
         }
-        className="w-full text-black hover:text-white btn-outline btn-info disabled:opacity-40"
+        className="w-full text-black hover:text-white btn-outline btn-info disabled:opacity-40 "
       />
 
       {pendingDoctor !== null && (
         <div className="fixed inset-0 bg-black/40 flex items-center justify-center">
-          <div className="bg-white rounded-xl p-6">
+          <div className="bg-white rounded-xl p-6 text-gray-800">
             <p>آیا از اضافه کردن دکتر مطمئن هستید؟</p>
             <div className="flex gap-2 mt-4">
               <Button
@@ -83,7 +83,7 @@ export default function AdminAddDoctor({ clinics, onAddDoctor }: Props) {
               <Button
                 text="لغو"
                 onClick={() => setPendingDoctor(null)}
-                className="bg-gray-200 rounded-lg px-4 py-2"
+                className="bg-gray-200 rounded-lg px-4 py-2 text-gray-800"
               />
             </div>
           </div>

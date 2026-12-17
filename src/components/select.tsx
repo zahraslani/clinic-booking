@@ -17,7 +17,7 @@ export default function Select({
     <select
       value={value}
       onChange={onChange}
-      className={`select outline-0! mb-4 w-full border-blue-200! focus:ring-0 focus:border-transparent ${className}`}
+      className={`select outline-0! mb-4 w-full border-blue-200! focus:ring-0 focus:border-transparent dark:bg-white text-gray-800 ${className}`}
     >
       {children}
     </select>

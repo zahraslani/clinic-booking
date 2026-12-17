@@ -15,13 +15,13 @@ export default function DoctorCard({ doctor, onBook }: Props) {
       actions={
         <Button
           text="رزرو نوبت"
-          className="ring-2 ring-blue-300 bg-white"
+          className="ring-2 ring-blue-300 bg-white text-gray-800"
           onClick={onBook}
         />
       }
     >
-      <h3 className="font-medium">دکتر {doctor.name}</h3>
-      <p className="text-sm opacity-60">تخصص: {doctor.specialty}</p>
+      <h3 className="font-medium text-gray-800">دکتر {doctor.name}</h3>
+      <p className="text-sm opacity-60 text-gray-800">تخصص: {doctor.specialty}</p>
     </Card>
   );
 }

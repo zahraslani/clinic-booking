@@ -24,7 +24,7 @@ export default function ClinicCard({
       }`}
     >
       <h3 className="font-bold text-gray-800">{clinic.name}</h3>
-      <p className="text-sm opacity-60">آدرس: {clinic.address}</p>
+      <p className="text-sm opacity-60 text-gray-800">آدرس: {clinic.address}</p>
     </Card>
   );
 }

@@ -84,7 +84,7 @@ export default function BookingModal({
         </div>
 
         <div className="bg-blue-50 rounded-xl shadow p-4 mb-4">
-          <h1 className="p-1 text-2xl opacity-60 tracking-wide">
+          <h1 className="p-1 text-2xl opacity-60 tracking-wide text-gray-800">
             نوبت دهی دکتر {doctor.name}
           </h1>
         </div>
@@ -119,7 +119,7 @@ export default function BookingModal({
 
         {pendingAppointment !== null && (
           <div className="z-50 fixed inset-0 bg-black/40 flex items-center justify-center">
-            <div className="bg-white rounded-xl p-6">
+            <div className="bg-white rounded-xl p-6 text-gray-800">
               <p>آیا از ثبت این نوبت مطمئن هستید؟</p>
               <div className="flex gap-2 mt-4">
                 <Button
@@ -137,7 +137,7 @@ export default function BookingModal({
                 <Button
                   text="لغو"
                   onClick={() => setPendingAppointment(null)}
-                  className="bg-gray-200 rounded-lg px-4 py-2"
+                  className="bg-gray-200 rounded-lg px-4 py-2 text-gray-800"
                 />
               </div>
             </div>
@@ -152,7 +152,7 @@ export default function BookingModal({
             }}
           >
             <div
-              className="bg-white rounded-xl p-6"
+              className="bg-white rounded-xl p-6 text-gray-800"
               onClick={(e) => e.stopPropagation()}
             >
               <p>
@@ -171,7 +171,7 @@ export default function BookingModal({
                 <Button
                   text="انصراف"
                   onClick={() => setShowCloseConfirm(false)}
-                  className="bg-gray-200 rounded-lg px-4 py-2"
+                  className="bg-gray-200 rounded-lg px-4 py-2 text-gray-800"
                 />
               </div>
             </div>

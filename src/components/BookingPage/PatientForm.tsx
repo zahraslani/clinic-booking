@@ -21,12 +21,12 @@ export default function PatientForm({
 
   return (
     <div className="bg-blue-50 rounded-xl shadow p-4 mb-4 flex flex-col gap-2 max-w-sm">
-      <h2 className="p-4 text-sm opacity-60 tracking-wide">اطلاعات شما</h2>
+      <h2 className="p-4 text-sm opacity-60 tracking-wide text-gray-800">اطلاعات شما</h2>
       <Input
         value={patientName}
         onChange={(e) => onChangeName(e.target.value)}
         placeholder="نام و نام خانوادگی"
-        className="w-full focus:outline-blue-200 focus:ring-0 focus:border-transparent"
+        className="text-gray-800 w-full focus:outline-blue-200 focus:ring-0 focus:border-transparent"
       />
       {patientName !== "" && !nameValid && (
         <p className="text-red-500 text-sm">نام باید حداقل ۳ حرف باشد.</p>
@@ -35,7 +35,7 @@ export default function PatientForm({
         value={phone}
         onChange={(e) => onChangePhone(e.target.value)}
         placeholder="شماره تلفن"
-        className="w-full focus:outline-blue-200 focus:ring-0 focus:border-transparent"
+        className="text-gray-800 w-full focus:outline-blue-200 focus:ring-0 focus:border-transparent"
       />
       {phone !== "" && !phoneValid && (
         <p className="text-red-500 text-sm">

@@ -44,7 +44,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-blue-200">
-      <header className="bg-blue-200 shadow-sm mb-4 px-4 py-3 w-full">
+      <header className="bg-blue-200 shadow-sm mb-4 px-4 py-3 w-full text-gray-800">
         <div className="bg-blue-50 mb-3 p-5 rounded-xl max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
           <div className="flex-1 flex justify-center sm:justify-start">
             <h1 className="text-base sm:text-xl font-bold whitespace-nowrap">
@@ -60,7 +60,7 @@ export default function App() {
                   className={
                     page === "booking"
                       ? "text-blue-400 font-bold bg-blue-100 border-0"
-                      : "hover:bg-blue-100 cursor-pointer border-0 bg-blue-50"
+                      : "hover:bg-blue-100 cursor-pointer border-0 bg-blue-50 text-gray-800"
                   }
                 >
                   نوبت دهی
@@ -72,7 +72,7 @@ export default function App() {
                   className={
                     page === "admin"
                       ? "text-blue-400 font-bold bg-blue-100 border-0"
-                      : "hover:bg-blue-100 cursor-pointer border-0 bg-blue-50"
+                      : "hover:bg-blue-100 cursor-pointer border-0 bg-blue-50 text-gray-800"
                   }
                 >
                   پنل ادمین

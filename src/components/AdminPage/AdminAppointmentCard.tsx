@@ -34,7 +34,7 @@ export default function AdminAppointmentCard({
   });
 
   return (
-    <div className="bg-blue-50 rounded-xl shadow p-4">
+    <div className="bg-blue-50 rounded-xl shadow p-4 text-gray-800">
       <h2 className="mb-3">نوبت‌های ثبت شده</h2>
 
       <Select
@@ -54,7 +54,7 @@ export default function AdminAppointmentCard({
       </Select>
 
       {visible.length === 0 && (
-        <p className="text-gray-500 bg-white p-3 rounded text-center border border-blue-300">
+        <p className="bg-white p-3 rounded text-center border border-blue-300 text-gray-800">
           نوبتی پیدا نشد.
         </p>
       )}
@@ -68,7 +68,7 @@ export default function AdminAppointmentCard({
             <Button
               text="لغو"
               onClick={() => setCancelId(a.id)}
-              className="hover:bg-red-500 hover:text-white hover:transition bg-red-200"
+              className="hover:bg-red-500 hover:text-white hover:transition bg-red-200 text-gray-800"
             />
           }
         />
@@ -77,7 +77,7 @@ export default function AdminAppointmentCard({
       {cancelId !== null && (
         <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4">
           <div className="bg-white rounded-xl p-6 shadow-xl w-full max-w-sm text-center">
-            <p className="mb-4">آیا از لغو نوبت مطمئن هستید؟</p>
+            <p className="mb-4 text-gray-800">آیا از لغو نوبت مطمئن هستید؟</p>
             <div className="flex justify-center gap-2">
               <Button
                 text="تایید"
@@ -91,7 +91,7 @@ export default function AdminAppointmentCard({
               <Button
                 text="لغو"
                 onClick={() => setCancelId(null)}
-                className="bg-gray-200 rounded-lg px-4 py-2"
+                className="bg-gray-200 rounded-lg px-4 py-2 text-gray-800"
               />
             </div>
           </div>

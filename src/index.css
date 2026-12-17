@@ -117,8 +117,5 @@ html, body {
   width: 100%;
 }
 
-@plugin "daisyui" {
-  themes: light --default, dark --prefersdark;
-}
 
 
