@@ -1,4 +1,4 @@
-import type { Appointment, Doctor } from "../types";
+import type { Appointment, Doctor } from "../../types";
 import Card from "./Card";
 import type { ReactNode } from "react";
 

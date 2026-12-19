@@ -4,7 +4,7 @@ import SearchResults from "../components/Search/SearchResults";
 import ClinicCard from "../components/BookingPage/ClinicCard";
 import DoctorCard from "../components/BookingPage/DoctorCard";
 import BookingModal from "../components/BookingPage/BookingModal";
-import AppointmentCard from "../components/AppointmentCard";
+import AppointmentCard from "../components/BookingPage/AppointmentCard";
 
 type Props = {
   clinics: Clinic[];

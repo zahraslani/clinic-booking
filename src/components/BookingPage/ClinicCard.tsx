@@ -1,5 +1,5 @@
 import type { Clinic } from "../../types";
-import Card from "../Card";
+import Card from "./Card";
 
 type Props = {
   clinic: Clinic;
