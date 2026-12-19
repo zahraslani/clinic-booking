@@ -1,7 +1,7 @@
-import type { Clinic, Doctor, Appointment } from "../types";
-import ClinicCard from "../components/BookingPage/ClinicCard";
-import DoctorCard from "../components/BookingPage/DoctorCard";
-import AppointmentCard from "../components/AppointmentCard";
+import type { Clinic, Doctor, Appointment } from "../../types";
+import ClinicCard from "../BookingPage/ClinicCard";
+import DoctorCard from "../BookingPage/DoctorCard";
+import AppointmentCard from "../AppointmentCard";
 
 type Props = {
   clinics: Clinic[];
@@ -44,15 +44,21 @@ export default function SearchResults({
 
   return (
     <div className="bg-blue-50 rounded-xl shadow p-4 mb-4">
-      <h2 className="p-4 text-sm opacity-60 tracking-wide text-gray-800">نتایج جستجو</h2>
+      <h2 className="p-4 text-sm opacity-60 tracking-wide text-gray-800">
+        نتایج جستجو
+      </h2>
 
       {nothingFound && (
-        <p className="px-4 pb-4 text-sm opacity-60 text-gray-800">چیزی پیدا نشد.</p>
+        <p className="px-4 pb-4 text-sm opacity-60 text-gray-800">
+          چیزی پیدا نشد.
+        </p>
       )}
 
       {matchedClinics.length > 0 && (
         <section className="mb-4">
-          <h3 className="px-4 pb-2 text-sm opacity-60 text-gray-800">کلینیک ها</h3>
+          <h3 className="px-4 pb-2 text-sm opacity-60 text-gray-800">
+            کلینیک ها
+          </h3>
           <div className="flex flex-col w-full gap-3 text-gray-800">
             {matchedClinics.map((c) => (
               <ClinicCard
@@ -68,7 +74,9 @@ export default function SearchResults({
 
       {matchedDoctors.length > 0 && (
         <section className="mb-4">
-          <h3 className="px-4 pb-2 text-sm opacity-60 text-gray-800">پزشک ها</h3>
+          <h3 className="px-4 pb-2 text-sm opacity-60 text-gray-800">
+            پزشک ها
+          </h3>
           <div className="flex flex-col gap-3">
             {matchedDoctors.map((d) => (
               <DoctorCard key={d.id} doctor={d} onBook={() => onBook(d.id)} />
@@ -79,7 +87,9 @@ export default function SearchResults({
 
       {matchedAppointments.length > 0 && (
         <section>
-          <h3 className="px-4 pb-2 text-sm opacity-60 text-gray-800">نوبت ها</h3>
+          <h3 className="px-4 pb-2 text-sm opacity-60 text-gray-800">
+            نوبت ها
+          </h3>
           <ul>
             {matchedAppointments.map((a) => (
               <li key={a.id}>

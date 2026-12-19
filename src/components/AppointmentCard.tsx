@@ -8,7 +8,11 @@ type Props = {
   actions?: ReactNode;
 };
 
-export default function AppointmentCard({ appointment, doctor, actions }: Props) {
+export default function AppointmentCard({
+  appointment,
+  doctor,
+  actions,
+}: Props) {
   return (
     <Card
       avatarSrc="/images.jpg"
@@ -16,9 +20,12 @@ export default function AppointmentCard({ appointment, doctor, actions }: Props)
       className="m-2"
       actions={actions}
     >
-      <span className="font-medium text-gray-800">{appointment.patientName}</span>
+      <span className="font-medium text-gray-800">
+        {appointment.patientName}
+      </span>
       <span className="text-sm opacity-60 text-gray-800">
-        دکتر: {doctor?.name ?? "—"} . روز: {appointment.day} | ساعت: {appointment.time}
+        دکتر: {doctor?.name ?? "—"} . روز: {appointment.day} | ساعت:{" "}
+        {appointment.time}
       </span>
     </Card>
   );

@@ -21,7 +21,9 @@ export default function PatientForm({
 
   return (
     <div className="bg-blue-50 rounded-xl shadow p-4 mb-4 flex flex-col gap-2 max-w-sm">
-      <h2 className="p-4 text-sm opacity-60 tracking-wide text-gray-800">اطلاعات شما</h2>
+      <h2 className="p-4 text-sm opacity-60 tracking-wide text-gray-800">
+        اطلاعات شما
+      </h2>
       <Input
         value={patientName}
         onChange={(e) => onChangeName(e.target.value)}

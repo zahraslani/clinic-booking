@@ -5,7 +5,7 @@ import type { Appointment, Doctor } from "./types";
 import Button from "./components/button";
 import BookingPage from "./pages/BookingPage";
 import AdminPanel from "./pages/AdminPage";
-import SearchBar from "./components/SearchBar";
+import SearchBar from "./components/Search/SearchBar";
 
 export default function App() {
   const [page, setPage] = useState<"booking" | "admin">("booking");
@@ -85,7 +85,7 @@ export default function App() {
             <SearchBar
               value={query}
               onChange={setQuery}
-              placeholder="جستجوی کلینیک، پزشک یا نوبت..."
+              placeholder="جستجو ..."
             />
           </div>
         </div>

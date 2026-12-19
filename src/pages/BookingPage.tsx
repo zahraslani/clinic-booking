@@ -1,6 +1,6 @@
 import { useState, useMemo } from "react";
 import type { Clinic, Doctor, Appointment } from "../types";
-import SearchResults from "../components/SearchResults";
+import SearchResults from "../components/Search/SearchResults";
 import ClinicCard from "../components/BookingPage/ClinicCard";
 import DoctorCard from "../components/BookingPage/DoctorCard";
 import BookingModal from "../components/BookingPage/BookingModal";
@@ -70,7 +70,9 @@ export default function BookingPage({
       ) : (
         <>
           <div className="bg-blue-50 rounded-xl shadow p-4 mb-4">
-            <h2 className="p-4 text-sm opacity-60 tracking-wide text-gray-800">کلینیک ها</h2>
+            <h2 className="p-4 text-sm opacity-60 tracking-wide text-gray-800">
+              کلینیک ها
+            </h2>
 
             {onlySelectedClinic ? (
               // 👇 فقط کلینیک انتخاب‌شده به صورت تمام‌عرض
@@ -95,7 +97,9 @@ export default function BookingPage({
                 </p>
               )
             ) : clinics.length === 0 ? (
-              <p className="px-4 pb-4 text-sm opacity-60 text-gray-800">کلینیکی پیدا نشد.</p>
+              <p className="px-4 pb-4 text-sm opacity-60 text-gray-800">
+                کلینیکی پیدا نشد.
+              </p>
             ) : (
               // حالت عادی: همه کلینیک‌ها کنار هم
               <div className="flex flex-wrap gap-3 justify-center md:justify-between">
@@ -112,9 +116,13 @@ export default function BookingPage({
           </div>
 
           <div className="bg-blue-50 rounded-xl shadow p-4 mb-4">
-            <h2 className="p-4 text-sm opacity-60 tracking-wide text-gray-800">پزشک ها</h2>
+            <h2 className="p-4 text-sm opacity-60 tracking-wide text-gray-800">
+              پزشک ها
+            </h2>
             {clinicDoctors.length === 0 ? (
-              <p className="px-4 pb-4 text-sm opacity-60 text-gray-800">پزشکی پیدا نشد.</p>
+              <p className="px-4 pb-4 text-sm opacity-60 text-gray-800">
+                پزشکی پیدا نشد.
+              </p>
             ) : (
               <div className="flex flex-col gap-3">
                 {clinicDoctors.map((d) => (
@@ -133,7 +141,9 @@ export default function BookingPage({
               نوبت های ثبت شده
             </h2>
             {clinicAppointments.length === 0 ? (
-              <p className="px-4 pb-4 text-sm opacity-60 text-gray-800">نوبتی پیدا نشد.</p>
+              <p className="px-4 pb-4 text-sm opacity-60 text-gray-800">
+                نوبتی پیدا نشد.
+              </p>
             ) : (
               <ul className="pb-2">
                 {clinicAppointments.map((a) => (

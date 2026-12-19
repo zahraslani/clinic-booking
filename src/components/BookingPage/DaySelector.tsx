@@ -9,7 +9,9 @@ type Props = {
 export default function DaySelector({ days, selectedDay, onSelectDay }: Props) {
   return (
     <div className="bg-blue-50 rounded-xl shadow p-4 mb-4 ">
-      <h2 className="p-4 text-sm opacity-60 tracking-wide text-gray-800">روزها</h2>
+      <h2 className="p-4 text-sm opacity-60 tracking-wide text-gray-800">
+        روزها
+      </h2>
       <div className="flex flex-wrap gap-2 justify-center">
         {days.map((d) => (
           <Button

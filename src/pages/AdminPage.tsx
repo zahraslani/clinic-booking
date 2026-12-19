@@ -1,36 +1,20 @@
 import type { Clinic, Doctor, Appointment } from "../types";
-import AdminAppointmentCard from "../components/AdminPage/AdminAppointmentCard";
-import AdminAddDoctor from "../components/AdminPage/AdminAddDoctor";
+import Clinicindex from "../components/AdminPage/Clinic/Index";
+import DoctorIndex from "../components/AdminPage/Doctor/Index";
+import AppointmentIndex from "../components/AdminPage/Appointment/Index";
 
 type Props = {
   clinics: Clinic[];
   doctors: Doctor[];
   appointments: Appointment[];
-  onCancel: (id: number) => void;
-  onAddDoctor: (doctor: Doctor) => void;
-  query: string;
 };
 
-export default function AdminPanel({
-  clinics,
-  doctors,
-  appointments,
-  onCancel,
-  onAddDoctor,
-  query,
-}: Props) {
-  const isSearching = query.trim().length > 0;
+export default function AdminPanel({ clinics, doctors, appointments }: Props) {
   return (
     <div className="flex flex-col gap-4">
-      <AdminAppointmentCard
-        doctors={doctors}
-        appointments={appointments}
-        onCancel={onCancel}
-        query={query}
-      />
-      {!isSearching && (
-        <AdminAddDoctor clinics={clinics} onAddDoctor={onAddDoctor} />
-      )}
+      <Clinicindex clinics={clinics} />
+      <DoctorIndex doctors={doctors} />
+      <AppointmentIndex appointments={appointments} doctors={doctors} />
     </div>
   );
 }

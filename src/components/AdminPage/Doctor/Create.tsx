@@ -33,7 +33,7 @@ export default function AdminAddDoctor({ clinics, onAddDoctor }: Props) {
 
   return (
     <div className="bg-blue-50 rounded-xl shadow p-4">
-      <h2 className="mb-3 text-gray-800">افزودن پزشک</h2>
+      <h2 className="mb-3 text-gray-800"> کلینیک ها</h2>
 
       <DoctorFormFields
         code={code}

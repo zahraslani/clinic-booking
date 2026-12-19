@@ -21,7 +21,9 @@ export default function DoctorCard({ doctor, onBook }: Props) {
       }
     >
       <h3 className="font-medium text-gray-800">دکتر {doctor.name}</h3>
-      <p className="text-sm opacity-60 text-gray-800">تخصص: {doctor.specialty}</p>
+      <p className="text-sm opacity-60 text-gray-800">
+        تخصص: {doctor.specialty}
+      </p>
     </Card>
   );
 }

@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
-import Input from "./input";
+import Input from "../input";
 import { Search } from "lucide-react";
 
 type SearchBarProps = {
