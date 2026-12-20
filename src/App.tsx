@@ -22,21 +22,21 @@ export default function App() {
   }, [appointments]);
 
   const [doctors, setDoctors] = useState<Doctor[]>(() => {
-    const saved = localStorage.getItem("doctors-v4");
+    const saved = localStorage.getItem("doctors-v5");
     return saved ? JSON.parse(saved) : initialDoctors;
   });
 
   useEffect(() => {
-    localStorage.setItem("doctors-v4", JSON.stringify(doctors));
+    localStorage.setItem("doctors-v5", JSON.stringify(doctors));
   }, [doctors]);
 
   const [clinics, setClinics] = useState<Clinic[]>(() => {
-    const saved = localStorage.getItem("clinics-v5");
+    const saved = localStorage.getItem("clinics-v6");
     return saved ? JSON.parse(saved) : initialClinics;
   });
 
   useEffect(() => {
-    localStorage.setItem("clinics-v5", JSON.stringify(clinics));
+    localStorage.setItem("clinics-v6", JSON.stringify(clinics));
   }, [clinics]);
 
   function addClinic(newClinic: Clinic) {
