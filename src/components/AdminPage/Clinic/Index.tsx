@@ -1,16 +1,22 @@
 import { useState } from "react";
 import { toast } from "sonner";
-import type { Clinic } from "../../../types";
+import type { Clinic, Doctor } from "../../../types";
 import Table from "../Table";
-import Modal from "../../Modal/Modal";
 import ClinicCreate from "./Create";
 
 type Props = {
   clinics: Clinic[];
+  doctors: Doctor[];
   onAddClinic: (clinic: Clinic) => void;
+  onDeleteClinic: (id: number) => void;
 };
 
-export default function ClinicIndex({ clinics, onAddClinic }: Props) {
+export default function ClinicIndex({
+  clinics,
+  doctors,
+  onAddClinic,
+  onDeleteClinic,
+}: Props) {
   const [showCreate, setShowCreate] = useState(false);
 
   return (
@@ -27,22 +33,23 @@ export default function ClinicIndex({ clinics, onAddClinic }: Props) {
         subtitleLabel="آدرس"
         onCreate={() => setShowCreate(true)}
         onEdit={(id) => console.log("edit", id)}
-        onDelete={(id) => console.log("delete", id)}
+        onDelete={onDeleteClinic}
+        getDeleteBlockReason={(id) =>
+          doctors.some((d) => d.clinicId === id)
+            ? "این کلینیک پزشک دارد؛ ابتدا پزشک‌های آن را حذف کنید."
+            : null
+        }
       />
 
       {showCreate && (
-        <Modal title="ساخت کلینیک" onClose={() => setShowCreate(false)}>
-          {showCreate && (
-            <ClinicCreate
-              onSubmit={(clinic) => {
-                onAddClinic(clinic);
-                setShowCreate(false);
-                toast.success("کلینیک با موفقیت ثبت شد.");
-              }}
-              onClose={() => setShowCreate(false)}
-            />
-          )}
-        </Modal>
+        <ClinicCreate
+          onSubmit={(clinic) => {
+            onAddClinic(clinic);
+            setShowCreate(false);
+            toast.success("کلینیک با موفقیت ثبت شد.");
+          }}
+          onClose={() => setShowCreate(false)}
+        />
       )}
     </>
   );

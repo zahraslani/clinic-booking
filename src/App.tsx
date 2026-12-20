@@ -3,8 +3,8 @@ import { Toaster } from "sonner";
 import { clinics as initialClinics, doctors as initialDoctors } from "./data";
 import type { Appointment, Clinic, Doctor } from "./types";
 import Button from "./components/button";
-import BookingPage from "./pages/BookingPage";
-import AdminPanel from "./pages/AdminPage";
+import BookingPage from "./Pages/BookingPage";
+import AdminPanel from "./Pages/AdminPage";
 import SearchBar from "./components/Search/SearchBar";
 
 export default function App() {
@@ -43,8 +43,16 @@ export default function App() {
     setClinics((prev) => [...prev, newClinic]);
   }
 
+  function deleteClinic(id: number) {
+    setClinics((prev) => prev.filter((c) => c.id !== id));
+  }
+
   function addDoctor(newDoctor: Doctor) {
     setDoctors((prev) => [...prev, newDoctor]);
+  }
+
+  function deleteDoctor(id: number) {
+    setDoctors((prev) => prev.filter((d) => d.id !== id));
   }
 
   function addAppointment(newAppointment: Appointment) {
@@ -121,8 +129,10 @@ export default function App() {
             doctors={doctors}
             appointments={appointments}
             onAddClinic={addClinic}
-            onCancel={cancelAppointment}
+            onDeleteClinic={deleteClinic}
             onAddDoctor={addDoctor}
+            onDeleteDoctor={deleteDoctor}
+            onCancel={cancelAppointment}
             query={query}
           />
         )}

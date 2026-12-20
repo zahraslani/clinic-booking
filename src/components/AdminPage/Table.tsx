@@ -19,6 +19,7 @@ type Props = {
   onCreate?: () => void;
   onEdit?: (id: number) => void;
   onDelete: (id: number) => void;
+  getDeleteBlockReason?: (id: number) => string | null;
 };
 
 export default function Table({
@@ -29,6 +30,7 @@ export default function Table({
   onCreate,
   onEdit,
   onDelete,
+  getDeleteBlockReason,
 }: Props) {
   const [deleteId, setDeleteId] = useState<number | null>(null);
   return (
@@ -113,7 +115,11 @@ export default function Table({
                         )}
                         <li>
                           <Button
-                            onClick={() => setDeleteId(item.id)}
+                            onClick={() => {
+                              const reason = getDeleteBlockReason?.(item.id);
+                              if (reason) toast.error(reason);
+                              else setDeleteId(item.id);
+                            }}
                             className="bg-white text-red-500 hover:bg-blue-50"
                           >
                             <Trash className="w-5" />
