@@ -2,7 +2,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import type { Clinic } from "../../../types";
 import Table from "../Table";
-import Modal from "../Modal";
+import Modal from "../../Modal/Modal";
 import ClinicCreate from "./Create";
 
 type Props = {
@@ -32,13 +32,16 @@ export default function ClinicIndex({ clinics, onAddClinic }: Props) {
 
       {showCreate && (
         <Modal title="ساخت کلینیک" onClose={() => setShowCreate(false)}>
-          <ClinicCreate
-            onSubmit={(clinic) => {
-              onAddClinic(clinic);
-              setShowCreate(false);
-              toast.success("کلینیک با موفقیت ثبت شد.");
-            }}
-          />
+          {showCreate && (
+            <ClinicCreate
+              onSubmit={(clinic) => {
+                onAddClinic(clinic);
+                setShowCreate(false);
+                toast.success("کلینیک با موفقیت ثبت شد.");
+              }}
+              onClose={() => setShowCreate(false)}
+            />
+          )}
         </Modal>
       )}
     </>

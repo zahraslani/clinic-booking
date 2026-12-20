@@ -1,5 +1,5 @@
-import Button from "../button";
-import Input from "../input";
+import Button from "../../button";
+import Input from "../../input";
 
 type Props = {
   patientName: string;
@@ -20,7 +20,7 @@ export default function PatientForm({
   const nameValid = patientName.trim().length >= 3;
 
   return (
-    <div className="bg-blue-50 rounded-xl shadow p-4 mb-4 flex flex-col gap-2 max-w-sm">
+    <div className="bg-blue-50 rounded-xl shadow p-4 mb-4 flex flex-col gap-2 w-full">
       <h2 className="p-4 text-sm opacity-60 tracking-wide text-gray-800">
         اطلاعات شما
       </h2>

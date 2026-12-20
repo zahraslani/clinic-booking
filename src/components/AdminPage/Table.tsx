@@ -1,6 +1,6 @@
 import { Ellipsis, Plus, SquarePen, Trash } from "lucide-react";
 import Button from "../button";
-import ConfirmModal from "./ConfirmModal";
+import ConfirmModal from "../Modal/ConfirmModal";
 import { useState } from "react";
 import { toast } from "sonner";
 

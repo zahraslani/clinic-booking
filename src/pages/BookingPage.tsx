@@ -1,10 +1,10 @@
 import { useState, useMemo } from "react";
 import type { Clinic, Doctor, Appointment } from "../types";
 import SearchResults from "../components/Search/SearchResults";
-import ClinicCard from "../components/BookingPage/ClinicCard";
-import DoctorCard from "../components/BookingPage/DoctorCard";
-import BookingModal from "../components/BookingPage/BookingModal";
-import AppointmentCard from "../components/BookingPage/AppointmentCard";
+import ClinicCard from "../components/BookingPage/Clinic/Index";
+import DoctorCard from "../components/BookingPage/Doctor/Index";
+import BookingModal from "../components/BookingPage/Appointment/Create";
+import AppointmentCard from "../components/BookingPage/Appointment/Index";
 
 type Props = {
   clinics: Clinic[];
@@ -27,7 +27,6 @@ export default function BookingPage({
     clinics[0]?.id ?? null,
   );
 
-  // 👇 اگر true باشد، فقط کلینیک انتخاب‌شده از سرچ نشان داده می‌شود
   const [onlySelectedClinic, setOnlySelectedClinic] = useState(false);
 
   const [bookingDoctorId, setBookingDoctorId] = useState<number | null>(null);
@@ -63,7 +62,7 @@ export default function BookingPage({
           onBook={setBookingDoctorId}
           onSelectClinic={(id) => {
             setClinicId(id);
-            setOnlySelectedClinic(true); // 👈 قفل روی کلینیک انتخاب‌شده
+            setOnlySelectedClinic(true);
             onClearQuery();
           }}
         />
@@ -75,7 +74,6 @@ export default function BookingPage({
             </h2>
 
             {onlySelectedClinic ? (
-              // 👇 فقط کلینیک انتخاب‌شده به صورت تمام‌عرض
               selectedClinic ? (
                 <div className="flex flex-col gap-3">
                   <ClinicCard
@@ -101,7 +99,6 @@ export default function BookingPage({
                 کلینیکی پیدا نشد.
               </p>
             ) : (
-              // حالت عادی: همه کلینیک‌ها کنار هم
               <div className="flex flex-wrap gap-3 justify-center md:justify-between">
                 {clinics.map((c) => (
                   <ClinicCard

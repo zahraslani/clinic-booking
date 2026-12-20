@@ -1,7 +1,7 @@
 import type { Clinic, Doctor, Appointment } from "../../types";
-import ClinicCard from "../BookingPage/ClinicCard";
-import DoctorCard from "../BookingPage/DoctorCard";
-import AppointmentCard from "../BookingPage/AppointmentCard";
+import ClinicCard from "../BookingPage/Clinic/Index";
+import DoctorCard from "../BookingPage/Doctor/Index";
+import AppointmentCard from "../BookingPage/Appointment/Index";
 
 type Props = {
   clinics: Clinic[];

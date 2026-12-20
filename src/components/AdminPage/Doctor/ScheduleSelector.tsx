@@ -32,7 +32,9 @@ export default function ScheduleSelector({ schedule, onChange }: Props) {
     onChange(
       schedule.some((s) => s.day === day)
         ? schedule.filter((s) => s.day !== day)
-        : [...schedule, { day, times: [] }],
+        : [...schedule, { day, times: [] }].sort(
+            (a, b) => allDays.indexOf(a.day) - allDays.indexOf(b.day),
+          ),
     );
   }
 
@@ -53,46 +55,47 @@ export default function ScheduleSelector({ schedule, onChange }: Props) {
 
   return (
     <>
-      <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 mb-3">
+      <div className="mb-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
         {allDays.map((d) => (
-          <div
+          <label
             key={d}
-            className="border border-blue-300 flex items-center gap-2 rounded px-2 py-1 bg-white text-gray-800 "
+            className="flex items-center gap-2 rounded border border-blue-300 bg-white px-2 py-1 text-gray-800"
           >
             <input
               type="checkbox"
               checked={schedule.some((s) => s.day === d)}
               onChange={() => toggleDay(d)}
-              className="accent-blue-600 dark:accent-blue-400 `[color-scheme:dark]`"
+              className="accent-blue-600 `scheme-light`"
             />
             {d}
-          </div>
+          </label>
         ))}
       </div>
 
       {schedule.map((s) => (
         <div
           key={s.day}
-          className="border border-blue-300 rounded p-3 mb-3 bg-blue-50 text-gray-800 "
+          className="mb-3 rounded border border-blue-300 p-3 text-gray-800"
         >
           <p className="mb-2 font-medium">{s.day} — ساعت‌ها:</p>
-          <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
             {allTimes.map((t) => (
               <label
                 key={t}
-                className="flex items-center gap-2 border border-blue-300 rounded px-2 py-1 bg-white"
+                className="flex items-center gap-2 rounded border border-blue-300 bg-white px-2 py-1"
               >
                 <input
                   type="checkbox"
                   checked={s.times.includes(t)}
                   onChange={() => toggleTime(s.day, t)}
+                  className="accent-blue-600 `scheme-light`"
                 />
                 {t}
               </label>
             ))}
           </div>
           {s.times.length === 0 && (
-            <p className="text-red-600 text-sm mt-2">
+            <p className="mt-2 text-sm text-red-600">
               حداقل یک ساعت انتخاب کن.
             </p>
           )}
