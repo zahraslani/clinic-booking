@@ -3,12 +3,14 @@ import { toast } from "sonner";
 import type { Appointment, Clinic, Doctor } from "../../../types";
 import Table from "../Table";
 import DoctorCreate from "./Create";
+import DoctorEdit from "./Edit";
 
 type Props = {
   doctors: Doctor[];
   clinics: Clinic[];
   appointments: Appointment[];
   onAddDoctor: (doctor: Doctor) => void;
+  onUpdateDoctor: (doctor: Doctor) => void;
   onDeleteDoctor: (id: number) => void;
 };
 
@@ -17,9 +19,13 @@ export default function DoctorIndex({
   clinics,
   appointments,
   onAddDoctor,
+  onUpdateDoctor,
   onDeleteDoctor,
 }: Props) {
   const [showCreate, setShowCreate] = useState(false);
+  const [editId, setEditId] = useState<number | null>(null);
+
+  const editingDoctor = doctors.find((d) => d.id === editId);
 
   return (
     <>
@@ -34,11 +40,11 @@ export default function DoctorIndex({
         titleLabel="نام"
         subtitleLabel="تخصص"
         onCreate={() => setShowCreate(true)}
-        onEdit={(id) => console.log("edit", id)}
+        onEdit={(id) => setEditId(id)}
         onDelete={onDeleteDoctor}
         getDeleteBlockReason={(id) =>
           appointments.some((a) => a.doctorId === id)
-            ? "این پزشک نوبت ثبت‌ شده دارد؛ ابتدا نوبت‌ها را حذف کنید."
+            ? "این پزشک نوبت ثبت‌شده دارد؛ ابتدا نوبت‌ها را حذف کنید."
             : null
         }
       />
@@ -52,6 +58,19 @@ export default function DoctorIndex({
             toast.success("پزشک با موفقیت ثبت شد.");
           }}
           onClose={() => setShowCreate(false)}
+        />
+      )}
+
+      {editingDoctor && (
+        <DoctorEdit
+          doctor={editingDoctor}
+          clinics={clinics}
+          onSubmit={(doctor) => {
+            onUpdateDoctor(doctor);
+            setEditId(null);
+            toast.success("پزشک با موفقیت ویرایش شد.");
+          }}
+          onClose={() => setEditId(null)}
         />
       )}
     </>

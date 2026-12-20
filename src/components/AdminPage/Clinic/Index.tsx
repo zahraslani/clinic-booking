@@ -3,11 +3,13 @@ import { toast } from "sonner";
 import type { Clinic, Doctor } from "../../../types";
 import Table from "../Table";
 import ClinicCreate from "./Create";
+import ClinicEdit from "./Edit";
 
 type Props = {
   clinics: Clinic[];
   doctors: Doctor[];
   onAddClinic: (clinic: Clinic) => void;
+  onUpdateClinic: (clinic: Clinic) => void;
   onDeleteClinic: (id: number) => void;
 };
 
@@ -15,9 +17,13 @@ export default function ClinicIndex({
   clinics,
   doctors,
   onAddClinic,
+  onUpdateClinic,
   onDeleteClinic,
 }: Props) {
   const [showCreate, setShowCreate] = useState(false);
+  const [editId, setEditId] = useState<number | null>(null);
+
+  const editingClinic = clinics.find((c) => c.id === editId);
 
   return (
     <>
@@ -32,7 +38,7 @@ export default function ClinicIndex({
         titleLabel="نام"
         subtitleLabel="آدرس"
         onCreate={() => setShowCreate(true)}
-        onEdit={(id) => console.log("edit", id)}
+        onEdit={(id) => setEditId(id)}
         onDelete={onDeleteClinic}
         getDeleteBlockReason={(id) =>
           doctors.some((d) => d.clinicId === id)
@@ -49,6 +55,18 @@ export default function ClinicIndex({
             toast.success("کلینیک با موفقیت ثبت شد.");
           }}
           onClose={() => setShowCreate(false)}
+        />
+      )}
+
+      {editingClinic && (
+        <ClinicEdit
+          clinic={editingClinic}
+          onSubmit={(clinic) => {
+            onUpdateClinic(clinic);
+            setEditId(null);
+            toast.success("کلینیک با موفقیت ویرایش شد.");
+          }}
+          onClose={() => setEditId(null)}
         />
       )}
     </>

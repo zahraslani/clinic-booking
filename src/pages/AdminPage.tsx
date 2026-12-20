@@ -8,8 +8,10 @@ type Props = {
   doctors: Doctor[];
   appointments: Appointment[];
   onAddClinic: (clinic: Clinic) => void;
+  onUpdateClinic: (clinic: Clinic) => void;
   onDeleteClinic: (id: number) => void;
   onAddDoctor: (doctor: Doctor) => void;
+  onUpdateDoctor: (doctor: Doctor) => void;
   onDeleteDoctor: (id: number) => void;
   onCancel: (id: number) => void;
   query: string;
@@ -20,8 +22,10 @@ export default function AdminPanel({
   doctors,
   appointments,
   onAddClinic,
+  onUpdateClinic,
   onDeleteClinic,
   onAddDoctor,
+  onUpdateDoctor,
   onDeleteDoctor,
   onCancel,
 }: Props) {
@@ -31,6 +35,7 @@ export default function AdminPanel({
         clinics={clinics}
         doctors={doctors}
         onAddClinic={onAddClinic}
+        onUpdateClinic={onUpdateClinic}
         onDeleteClinic={onDeleteClinic}
       />
       <DoctorIndex
@@ -38,6 +43,7 @@ export default function AdminPanel({
         clinics={clinics}
         appointments={appointments}
         onAddDoctor={onAddDoctor}
+        onUpdateDoctor={onUpdateDoctor}
         onDeleteDoctor={onDeleteDoctor}
       />
       <AppointmentIndex

@@ -43,12 +43,20 @@ export default function App() {
     setClinics((prev) => [...prev, newClinic]);
   }
 
+  function updateClinic(updated: Clinic) {
+    setClinics((prev) => prev.map((c) => (c.id === updated.id ? updated : c)));
+  }
+
   function deleteClinic(id: number) {
     setClinics((prev) => prev.filter((c) => c.id !== id));
   }
 
   function addDoctor(newDoctor: Doctor) {
     setDoctors((prev) => [...prev, newDoctor]);
+  }
+
+  function updateDoctor(updated: Doctor) {
+    setDoctors((prev) => prev.map((d) => (d.id === updated.id ? updated : d)));
   }
 
   function deleteDoctor(id: number) {
@@ -129,8 +137,10 @@ export default function App() {
             doctors={doctors}
             appointments={appointments}
             onAddClinic={addClinic}
+            onUpdateClinic={updateClinic}
             onDeleteClinic={deleteClinic}
             onAddDoctor={addDoctor}
+            onUpdateDoctor={updateDoctor}
             onDeleteDoctor={deleteDoctor}
             onCancel={cancelAppointment}
             query={query}
