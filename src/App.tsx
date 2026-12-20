@@ -3,8 +3,8 @@ import { Toaster } from "sonner";
 import { clinics as initialClinics, doctors as initialDoctors } from "./data";
 import type { Appointment, Clinic, Doctor } from "./types";
 import Button from "./components/button";
-import BookingPage from "./Pages/BookingPage";
-import AdminPanel from "./Pages/AdminPage";
+import BookingPage from "./pages/BookingPage";
+import AdminPanel from "./pages/AdminPage";
 import SearchBar from "./components/Search/SearchBar";
 
 export default function App() {
