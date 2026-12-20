@@ -1,4 +1,4 @@
-import type { DaySchedule } from "../../types";
+import type { DaySchedule } from "../../../types";
 
 const allDays = ["شنبه", "یکشنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنجشنبه"];
 const allTimes = [

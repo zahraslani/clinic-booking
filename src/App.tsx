@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Toaster } from "sonner";
-import { clinics, doctors as initialDoctors } from "./data";
-import type { Appointment, Doctor } from "./types";
+import { clinics as initialClinics, doctors as initialDoctors } from "./data";
+import type { Appointment, Clinic, Doctor } from "./types";
 import Button from "./components/button";
 import BookingPage from "./pages/BookingPage";
 import AdminPanel from "./pages/AdminPage";
@@ -29,6 +29,19 @@ export default function App() {
   useEffect(() => {
     localStorage.setItem("doctors-v4", JSON.stringify(doctors));
   }, [doctors]);
+
+  const [clinics, setClinics] = useState<Clinic[]>(() => {
+    const saved = localStorage.getItem("clinics-v5");
+    return saved ? JSON.parse(saved) : initialClinics;
+  });
+
+  useEffect(() => {
+    localStorage.setItem("clinics-v5", JSON.stringify(clinics));
+  }, [clinics]);
+
+  function addClinic(newClinic: Clinic) {
+    setClinics((prev) => [...prev, newClinic]);
+  }
 
   function addDoctor(newDoctor: Doctor) {
     setDoctors((prev) => [...prev, newDoctor]);
@@ -107,6 +120,7 @@ export default function App() {
             clinics={clinics}
             doctors={doctors}
             appointments={appointments}
+            onAddClinic={addClinic}
             onCancel={cancelAppointment}
             onAddDoctor={addDoctor}
             query={query}

@@ -1,6 +1,6 @@
-import Input from "../input";
-import Select from "../select";
-import type { Clinic } from "../../types";
+import Input from "../../input";
+import Select from "../../select";
+import type { Clinic } from "../../../types";
 
 type Props = {
   code: string;

@@ -12,8 +12,8 @@ export type TableItem = {
 };
 
 type Props = {
-  heading: string;
   items: TableItem[];
+  heading: string;
   titleLabel?: string;
   subtitleLabel?: string;
   onCreate?: () => void;
