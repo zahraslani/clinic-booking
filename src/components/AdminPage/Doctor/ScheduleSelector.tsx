@@ -1,4 +1,5 @@
 import type { DaySchedule } from "../../../types";
+import CheckBox from "../../checkbox";
 
 const allDays = ["شنبه", "یکشنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنجشنبه"];
 const allTimes = [
@@ -61,8 +62,7 @@ export default function ScheduleSelector({ schedule, onChange }: Props) {
             key={d}
             className="flex items-center gap-2 rounded border border-blue-300 bg-white px-2 py-1 text-gray-800"
           >
-            <input
-              type="checkbox"
+            <CheckBox
               checked={schedule.some((s) => s.day === d)}
               onChange={() => toggleDay(d)}
               className="accent-blue-600 `scheme-light`"
@@ -84,8 +84,7 @@ export default function ScheduleSelector({ schedule, onChange }: Props) {
                 key={t}
                 className="flex items-center gap-2 rounded border border-blue-300 bg-white px-2 py-1"
               >
-                <input
-                  type="checkbox"
+                <CheckBox
                   checked={s.times.includes(t)}
                   onChange={() => toggleTime(s.day, t)}
                   className="accent-blue-600 `scheme-light`"
