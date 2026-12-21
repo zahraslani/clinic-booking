@@ -28,6 +28,7 @@ export default function AdminPanel({
   onUpdateDoctor,
   onDeleteDoctor,
   onCancel,
+  query,
 }: Props) {
   return (
     <div className="flex flex-col gap-4">
@@ -37,6 +38,7 @@ export default function AdminPanel({
         onAddClinic={onAddClinic}
         onUpdateClinic={onUpdateClinic}
         onDeleteClinic={onDeleteClinic}
+        query={query}
       />
       <DoctorIndex
         doctors={doctors}
@@ -45,11 +47,13 @@ export default function AdminPanel({
         onAddDoctor={onAddDoctor}
         onUpdateDoctor={onUpdateDoctor}
         onDeleteDoctor={onDeleteDoctor}
+        query={query}
       />
       <AppointmentIndex
         appointments={appointments}
         doctors={doctors}
         onCancel={onCancel}
+        query={query}
       />
     </div>
   );

@@ -5,16 +5,32 @@ type Props = {
   appointments: Appointment[];
   doctors: Doctor[];
   onCancel: (id: number) => void;
+  query: string;
 };
 
 export default function AppointmentIndex({
   appointments,
   doctors,
   onCancel,
+  query,
 }: Props) {
+  const q = query.trim().toLowerCase();
+
+  const visibleAppointments = appointments.filter((a) => {
+    const doctorName = doctors.find((d) => d.id === a.doctorId)?.name ?? "";
+    return (
+      a.patientName.toLowerCase().includes(q) ||
+      doctorName.toLowerCase().includes(q) ||
+      a.day.includes(q) ||
+      a.time.includes(q)
+    );
+  });
+
+  if (q !== "" && visibleAppointments.length === 0) return null;
+
   return (
     <Table
-      items={appointments.map((a) => {
+      items={visibleAppointments.map((a) => {
         const doctor = doctors.find((d) => d.id === a.doctorId);
         return {
           id: a.id,

@@ -12,6 +12,7 @@ type Props = {
   onAddDoctor: (doctor: Doctor) => void;
   onUpdateDoctor: (doctor: Doctor) => void;
   onDeleteDoctor: (id: number) => void;
+  query: string;
 };
 
 export default function DoctorIndex({
@@ -21,34 +22,46 @@ export default function DoctorIndex({
   onAddDoctor,
   onUpdateDoctor,
   onDeleteDoctor,
+  query,
 }: Props) {
   const [showCreate, setShowCreate] = useState(false);
+
   const [editId, setEditId] = useState<number | null>(null);
 
   const editingDoctor = doctors.find((d) => d.id === editId);
 
+  const q = query.trim().toLowerCase();
+
+  const visibleDoctors = doctors.filter(
+    (d) =>
+      d.name.toLowerCase().includes(q) || d.specialty.toLowerCase().includes(q),
+  );
+
+  const hideTable = q !== "" && visibleDoctors.length === 0;
+
   return (
     <>
-      <Table
-        items={doctors.map((d) => ({
-          id: d.id,
-          avatarSrc: "/doctor.jpg",
-          title: d.name,
-          subtitle: d.specialty,
-        }))}
-        heading="پزشک ها"
-        titleLabel="نام"
-        subtitleLabel="تخصص"
-        onCreate={() => setShowCreate(true)}
-        onEdit={(id) => setEditId(id)}
-        onDelete={onDeleteDoctor}
-        getDeleteBlockReason={(id) =>
-          appointments.some((a) => a.doctorId === id)
-            ? "این پزشک نوبت ثبت‌شده دارد؛ ابتدا نوبت‌ها را حذف کنید."
-            : null
-        }
-      />
-
+      {!hideTable && (
+        <Table
+          items={visibleDoctors.map((d) => ({
+            id: d.id,
+            avatarSrc: "/doctor.jpg",
+            title: d.name,
+            subtitle: d.specialty,
+          }))}
+          heading="پزشک ها"
+          titleLabel="نام"
+          subtitleLabel="تخصص"
+          onCreate={() => setShowCreate(true)}
+          onEdit={(id) => setEditId(id)}
+          onDelete={onDeleteDoctor}
+          getDeleteBlockReason={(id) =>
+            appointments.some((a) => a.doctorId === id)
+              ? "این پزشک نوبت ثبت‌شده دارد؛ ابتدا نوبت‌ها را حذف کنید."
+              : null
+          }
+        />
+      )}
       {showCreate && (
         <DoctorCreate
           clinics={clinics}
