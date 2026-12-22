@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { Toaster } from "sonner";
 import type { Appointment, Clinic, Doctor } from "./types";
-import { getClinics, createClinic } from "./components/clinic";
-import { getDoctors, createDoctor } from "./components/doctor";
-import { createAppointment, getAppointments } from "./components/appointment";
+import { getClinics, createClinic } from "./components/Api/clinic";
+import { getDoctors, createDoctor } from "./components/Api/doctor";
+import { createAppointment, getAppointments } from "./components/Api/appointment";
 import BookingPage from "./pages/BookingPage";
 import AdminPanel from "./pages/AdminPage";
 import SearchBar from "./components/Search/SearchBar";
