@@ -1,8 +1,4 @@
-import axios from "axios";
-
-const api = axios.create({
-  baseURL: "http://192.168.255.8:8000/api",
-});
+import api from "./client";
 
 export const getAppointments = async () => {
   const res = await api.get("/appointments");

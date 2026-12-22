@@ -1,16 +1,4 @@
-import axios from "axios";
-
-const api = axios.create({
-  baseURL: "http://192.168.255.8:8000/api",
-});
-
-api.interceptors.request.use((config) => {
-  const token = localStorage.getItem("token");
-  if (token) {
-    config.headers.Authorization = `Bearer ${token}`;
-  }
-  return config;
-});
+import api from "./client";
 
 export const getClinics = async () => {
   const res = await api.get("/clinics");
