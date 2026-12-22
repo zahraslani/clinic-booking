@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { Toaster } from "sonner";
 import type { Appointment, Clinic, Doctor } from "./types";
-import { getClinics } from "./components/cilinic";
-import { getDoctors } from "./components/doctor";
+import { getClinics, createClinic } from "./components/clinic";
+import { getDoctors, createDoctor } from "./components/doctor";
+import { createAppointment, getAppointments } from "./components/appointment";
 import BookingPage from "./pages/BookingPage";
 import AdminPanel from "./pages/AdminPage";
 import SearchBar from "./components/Search/SearchBar";
@@ -12,15 +13,6 @@ export default function App() {
   const [page, setPage] = useState<"booking" | "admin">("booking");
 
   const [query, setQuery] = useState("");
-
-  const [appointments, setAppointments] = useState<Appointment[]>(() => {
-    const saved = localStorage.getItem("appointments");
-    return saved ? JSON.parse(saved) : [];
-  });
-
-  useEffect(() => {
-    localStorage.setItem("appointments", JSON.stringify(appointments));
-  }, [appointments]);
 
   const [clinics, setClinics] = useState<Clinic[]>([]);
 
@@ -40,8 +32,22 @@ export default function App() {
       .catch((err) => console.error("خطا در دکترها:", err));
   }, []);
 
-  function addClinic(newClinic: Clinic) {
-    setClinics((prev) => [...prev, newClinic]);
+  const [appointments, setAppointments] = useState<Appointment[]>([]);
+
+  useEffect(() => {
+    getAppointments()
+      .then((data) => setAppointments(data))
+      .catch((err) => console.error("خطا در کلینیک‌ها:", err));
+  }, []);
+
+  async function addClinic(newClinic: Clinic) {
+    try {
+      const created = await createClinic(newClinic);
+      setClinics((prev) => [...prev, created]);
+    } catch (err) {
+      console.error("خطا در ساخت کلینیک:", err);
+      alert("خطا در ساخت کلینیک");
+    }
   }
 
   function updateClinic(updated: Clinic) {
@@ -52,8 +58,14 @@ export default function App() {
     setClinics((prev) => prev.filter((c) => c.id !== id));
   }
 
-  function addDoctor(newDoctor: Doctor) {
-    setDoctors((prev) => [...prev, newDoctor]);
+  async function addDoctor(newDoctor: Doctor) {
+    try {
+      const created = await createDoctor(newDoctor);
+      setDoctors((prev) => [...prev, created]);
+    } catch (err) {
+      console.error("خطا در ساخت پزشک:", err);
+      alert("خطا در ساخت پزشک");
+    }
   }
 
   function updateDoctor(updated: Doctor) {
@@ -64,8 +76,14 @@ export default function App() {
     setDoctors((prev) => prev.filter((d) => d.id !== id));
   }
 
-  function addAppointment(newAppointment: Appointment) {
-    setAppointments((prev) => [...prev, newAppointment]);
+  async function addAppointment(newAppointment: Appointment) {
+    try {
+      const created = await createAppointment(newAppointment);
+      setAppointments((prev) => [...prev, created]);
+    } catch (err) {
+      console.error("خطا در ایجاد نوبت:", err);
+      alert("خطا در ایجاد نوبت");
+    }
   }
 
   function cancelAppointment(id: number) {
