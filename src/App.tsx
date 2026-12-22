@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
 import { Toaster } from "sonner";
-import { clinics as initialClinics, doctors as initialDoctors } from "./data";
 import type { Appointment, Clinic, Doctor } from "./types";
-import Button from "./components/button";
+import { getClinics } from "./components/cilinic";
+import { getDoctors } from "./components/doctor";
 import BookingPage from "./pages/BookingPage";
 import AdminPanel from "./pages/AdminPage";
 import SearchBar from "./components/Search/SearchBar";
+import Button from "./components/button";
 
 export default function App() {
   const [page, setPage] = useState<"booking" | "admin">("booking");
@@ -21,23 +22,23 @@ export default function App() {
     localStorage.setItem("appointments", JSON.stringify(appointments));
   }, [appointments]);
 
-  const [doctors, setDoctors] = useState<Doctor[]>(() => {
-    const saved = localStorage.getItem("doctors-v5");
-    return saved ? JSON.parse(saved) : initialDoctors;
-  });
+  const [clinics, setClinics] = useState<Clinic[]>([]);
 
   useEffect(() => {
-    localStorage.setItem("doctors-v5", JSON.stringify(doctors));
-  }, [doctors]);
+    getClinics()
+      .then((data) => setClinics(data))
+      .catch((err) => console.error("خطا در کلینیک‌ها:", err));
+  }, []);
 
-  const [clinics, setClinics] = useState<Clinic[]>(() => {
-    const saved = localStorage.getItem("clinics-v6");
-    return saved ? JSON.parse(saved) : initialClinics;
-  });
+  const [doctors, setDoctors] = useState<Doctor[]>([]);
 
   useEffect(() => {
-    localStorage.setItem("clinics-v6", JSON.stringify(clinics));
-  }, [clinics]);
+    getDoctors()
+      .then((data) => {
+        setDoctors(data);
+      })
+      .catch((err) => console.error("خطا در دکترها:", err));
+  }, []);
 
   function addClinic(newClinic: Clinic) {
     setClinics((prev) => [...prev, newClinic]);

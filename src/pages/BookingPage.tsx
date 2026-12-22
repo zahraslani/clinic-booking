@@ -31,7 +31,8 @@ export default function BookingPage({
 
   const [bookingDoctorId, setBookingDoctorId] = useState<number | null>(null);
 
-  const clinicDoctors = doctors.filter((d) => d.clinicId === clinicId);
+  const clinicDoctors = doctors.filter((d: any) => d.clinic_id === clinicId);
+
   const bookingDoctor = doctors.find((d) => d.id === bookingDoctorId);
 
   const doctorById = useMemo(
@@ -42,7 +43,7 @@ export default function BookingPage({
   const clinicAppointments = useMemo(
     () =>
       appointments.filter(
-        (a) => doctorById.get(a.doctorId)?.clinicId === clinicId,
+        (a) => (doctorById.get(a.doctorId) as any)?.clinic_id === clinicId,
       ),
     [appointments, doctorById, clinicId],
   );
