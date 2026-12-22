@@ -8,8 +8,8 @@ type Props = {
 };
 
 export default function LoginPage({ onLogin }: Props) {
-  const [mobile, setMobile] = useState("09120000001");
-  const [password, setPassword] = useState("Admin@123");
+  const [mobile, setMobile] = useState("");
+  const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
