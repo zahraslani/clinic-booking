@@ -1,8 +1,21 @@
 import api from "./client";
 
-export const getAppointments = async () => {
+import type { Appointment } from "../types";
+
+function mapAppointment(a: any): Appointment {
+  return {
+    id: a.id,
+    doctorId: a.doctor_id,
+    day: a.appointment_date,
+    time: a.start_time.slice(0, 5),
+    patientName: a.patient.name,
+    phone: a.patient.mobile,
+  };
+}
+
+export const getAppointments = async (): Promise<Appointment[]> => {
   const res = await api.get("/appointments");
-  return res.data.data;
+  return res.data.data.map(mapAppointment);
 };
 
 export const getAppointment = async (id: number) => {

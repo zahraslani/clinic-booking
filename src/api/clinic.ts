@@ -10,8 +10,13 @@ export const getClinic = async (id: number) => {
   return res.data.data;
 };
 
-export const createClinic = async (data: any) => {
-  const res = await api.post("/clinics", data);
+export const createClinic = async (data: { name: string; address: string }) => {
+  const res = await api.post("/clinics", {
+    name: data.name,
+    address: data.address,
+    phone: "02100000000",
+    is_active: true,
+  });
   return res.data.data;
 };
 
