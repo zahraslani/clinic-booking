@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import { Toaster } from "sonner";
 import type { Appointment, Clinic, Doctor } from "./types";
-import { getClinics, createClinic } from "./components/Api/clinic";
-import { getDoctors, createDoctor } from "./components/Api/doctor";
-import { createAppointment, getAppointments } from "./components/Api/appointment";
+import { getClinics, createClinic } from "./api/clinic";
+import { getDoctors, createDoctor } from "./api/doctor";
+import { createAppointment, getAppointments } from "./api/appointment";
+import LoginPage from "./pages/LoginPage";
 import BookingPage from "./pages/BookingPage";
 import AdminPanel from "./pages/AdminPage";
 import SearchBar from "./components/Search/SearchBar";
@@ -13,6 +14,10 @@ export default function App() {
   const [page, setPage] = useState<"booking" | "admin">("booking");
 
   const [query, setQuery] = useState("");
+
+  const [isLoggedIn, setIsLoggedIn] = useState(() => {
+    return !!localStorage.getItem("token");
+  });
 
   const [clinics, setClinics] = useState<Clinic[]>([]);
 
@@ -88,6 +93,10 @@ export default function App() {
 
   function cancelAppointment(id: number) {
     setAppointments((prev) => prev.filter((a) => a.id !== id));
+  }
+
+  if (!isLoggedIn) {
+    return <LoginPage onLogin={() => setIsLoggedIn(true)} />;
   }
 
   return (
