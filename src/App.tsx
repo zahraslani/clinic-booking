@@ -1,7 +1,12 @@
 import { useEffect, useState } from "react";
 import { Toaster } from "sonner";
 import type { Appointment, Clinic, Doctor } from "./types";
-import { getClinics, createClinic } from "./api/clinic";
+import {
+  getClinics,
+  createClinic,
+  updateClinic as updateClinicApi,
+  setClinicActive,
+} from "./api/clinic";
 import { getDoctors, createDoctor } from "./api/doctor";
 import { createAppointment, getAppointments } from "./api/appointment";
 import LoginPage from "./pages/LoginPage";
@@ -55,12 +60,29 @@ export default function App() {
     }
   }
 
-  function updateClinic(updated: Clinic) {
-    setClinics((prev) => prev.map((c) => (c.id === updated.id ? updated : c)));
+  async function updateClinic(updated: Clinic) {
+    try {
+      await updateClinicApi(updated.id, {
+        name: updated.name,
+        address: updated.address,
+      });
+      setClinics((prev) =>
+        prev.map((c) => (c.id === updated.id ? { ...c, ...updated } : c)),
+      );
+    } catch (err) {
+      console.error("خطا در ویرایش کلینیک:", err);
+      alert("خطا در ویرایش کلینیک");
+    }
   }
 
-  function deleteClinic(id: number) {
-    setClinics((prev) => prev.filter((c) => c.id !== id));
+  async function deleteClinic(id: number) {
+    try {
+      await setClinicActive(id, false);
+      setClinics((prev) => prev.filter((c) => c.id !== id));
+    } catch (err) {
+      console.error("خطا در غیرفعال کردن کلینیک:", err);
+      alert("خطا در غیرفعال کردن کلینیک");
+    }
   }
 
   async function addDoctor(newDoctor: Doctor) {

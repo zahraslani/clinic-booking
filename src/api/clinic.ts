@@ -20,7 +20,20 @@ export const createClinic = async (data: { name: string; address: string }) => {
   return res.data.data;
 };
 
-export const updateClinic = async (id: number, data: any) => {
-  const res = await api.put(`/clinics/${id}`, data);
+export const updateClinic = async (
+  id: number,
+  data: { name: string; address: string }
+) => {
+  const res = await api.put(`/clinics/${id}`, {
+    name: data.name,
+    address: data.address,
+  });
+  return res.data.data;
+};
+
+export const setClinicActive = async (id: number, isActive: boolean) => {
+  const res = await api.patch(`/clinics/${id}/status`, {
+    is_active: isActive,
+  });
   return res.data.data;
 };
