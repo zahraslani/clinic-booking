@@ -15,7 +15,9 @@ function mapAppointment(a: any): Appointment {
 
 export const getAppointments = async (): Promise<Appointment[]> => {
   const res = await api.get("/appointments");
-  return res.data.data.map(mapAppointment);
+  return res.data.data
+    .filter((a: any) => a.status !== "Cancelled")
+    .map(mapAppointment);
 };
 
 export const getAppointment = async (id: number) => {
@@ -23,12 +25,17 @@ export const getAppointment = async (id: number) => {
   return res.data.data;
 };
 
-export const createAppointment = async (data: any) => {
-  const res = await api.post("/appointments", data);
+export const createAppointment = async (data: Appointment) => {
+  const res = await api.post("/appointments", {
+    slot_id: data.slotId,
+    notes: `${data.patientName} - ${data.phone}`,
+  });
   return res.data.data;
 };
 
-export const updateAppointment = async (id: number, data: any) => {
-  const res = await api.put(`/appointments/${id}`, data);
+export const cancelAppointment = async (id: number) => {
+  const res = await api.patch(`/appointments/${id}/cancel`, {
+    reason: "لغو توسط کاربر",
+  });
   return res.data.data;
 };

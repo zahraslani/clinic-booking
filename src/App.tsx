@@ -13,7 +13,11 @@ import {
   updateDoctor as updateDoctorApi,
   setDoctorActive,
 } from "./api/doctor";
-import { createAppointment, getAppointments } from "./api/appointment";
+import {
+  createAppointment,
+  getAppointments,
+  cancelAppointment as cancelAppointmentApi,
+} from "./api/appointment";
 import LoginPage from "./pages/LoginPage";
 import BookingPage from "./pages/BookingPage";
 import AdminPanel from "./pages/AdminPage";
@@ -124,16 +128,24 @@ export default function App() {
 
   async function addAppointment(newAppointment: Appointment) {
     try {
-      const created = await createAppointment(newAppointment);
-      setAppointments((prev) => [...prev, created]);
+      await createAppointment(newAppointment);
+      const fresh = await getAppointments();
+      setAppointments(fresh);
     } catch (err) {
       console.error("خطا در ایجاد نوبت:", err);
       alert("خطا در ایجاد نوبت");
     }
   }
 
-  function cancelAppointment(id: number) {
-    setAppointments((prev) => prev.filter((a) => a.id !== id));
+  async function cancelAppointment(id: number) {
+    try {
+      await cancelAppointmentApi(id);
+      const fresh = await getAppointments();
+      setAppointments(fresh);
+    } catch (err) {
+      console.error("خطا در لغو نوبت:", err);
+      alert("خطا در لغو نوبت");
+    }
   }
 
   if (!isLoggedIn) {

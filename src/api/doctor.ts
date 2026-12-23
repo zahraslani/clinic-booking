@@ -56,3 +56,16 @@ export const setDoctorActive = async (id: number, isActive: boolean) => {
   });
   return res.data.data;
 };
+
+export type Slot = {
+  id: number;
+  slot_date: string;
+  start_time: string;
+  end_time: string;
+  status: string;
+};
+
+export const getAvailableSlots = async (doctorId: number): Promise<Slot[]> => {
+  const res = await api.get(`/doctors/${doctorId}/available-slots`);
+  return res.data.data.slots;
+};

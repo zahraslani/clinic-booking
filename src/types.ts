@@ -25,4 +25,5 @@ export type Appointment = {
   time: string;
   patientName: string;
   phone: string;
+  slotId?: number;
 };

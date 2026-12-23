@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { toast } from "sonner";
 import type { Appointment, Doctor } from "../../../types";
 import Modal from "../../Modal/Modal";
@@ -6,6 +6,7 @@ import ConfirmModal from "../../Modal/ConfirmModal";
 import DaySelector from "./DaySelector";
 import TimeSelector from "./TimeSelector";
 import PatientForm from "./PatientForm";
+import { getAvailableSlots, type Slot } from "../../../api/doctor";
 
 type Props = {
   doctor: Doctor;
@@ -28,6 +29,21 @@ export default function BookingModal({
     useState<Appointment | null>(null);
   const [showCloseConfirm, setShowCloseConfirm] = useState(false);
 
+  const [slots, setSlots] = useState<Slot[]>([]);
+  const [loadingSlots, setLoadingSlots] = useState(true);
+
+  useEffect(() => {
+    getAvailableSlots(doctor.id)
+      .then(setSlots)
+      .catch((err) => {
+        console.error(err);
+        toast.error("خطا در دریافت زمان‌ها");
+      })
+      .finally(() => setLoadingSlots(false));
+  }, [doctor.id]);
+
+  const days = [...new Set(slots.map((s) => s.slot_date))];
+
   const isDirty = Boolean(day || time || patientName.trim() || phone.trim());
 
   function isTaken(t: string) {
@@ -36,14 +52,20 @@ export default function BookingModal({
     );
   }
 
-  const availableTimes =
-    doctor.schedule.find((s) => s.day === day)?.times ?? [];
+  const availableTimes = slots
+    .filter((s) => s.slot_date === day)
+    .map((s) => s.start_time.slice(0, 5));
 
   function handleSubmit() {
     if (!day || !time) return;
+    const slot = slots.find(
+      (s) => s.slot_date === day && s.start_time.slice(0, 5) === time,
+    );
+    if (!slot) return;
     setPendingAppointment({
       id: Date.now(),
       doctorId: doctor.id,
+      slotId: slot.id,
       day,
       time,
       patientName,
@@ -59,8 +81,14 @@ export default function BookingModal({
   return (
     <>
       <Modal title={`نوبت دهی دکتر ${doctor.name}`} onClose={requestClose}>
+        {loadingSlots && (
+          <p className="text-sm text-gray-600">در حال دریافت زمان‌ها...</p>
+        )}
+        {!loadingSlots && days.length === 0 && (
+          <p className="text-sm text-gray-600">زمان خالی وجود ندارد.</p>
+        )}
         <DaySelector
-          days={doctor.schedule.map((s) => s.day)}
+          days={days}
           selectedDay={day}
           onSelectDay={(d) => {
             setDay(d);
