@@ -36,28 +36,31 @@ export default function App() {
   const [clinics, setClinics] = useState<Clinic[]>([]);
 
   useEffect(() => {
+    if (!isLoggedIn) return;
     getClinics()
       .then((data) => setClinics(data))
       .catch((err) => console.error("خطا در کلینیک‌ها:", err));
-  }, []);
+  }, [isLoggedIn]);
 
   const [doctors, setDoctors] = useState<Doctor[]>([]);
 
   useEffect(() => {
+    if (!isLoggedIn) return;
     getDoctors()
       .then((data) => {
         setDoctors(data);
       })
       .catch((err) => console.error("خطا در دکترها:", err));
-  }, []);
+  }, [isLoggedIn]);
 
   const [appointments, setAppointments] = useState<Appointment[]>([]);
 
   useEffect(() => {
+    if (!isLoggedIn) return;
     getAppointments()
       .then((data) => setAppointments(data))
       .catch((err) => console.error("خطا در کلینیک‌ها:", err));
-  }, []);
+  }, [isLoggedIn]);
 
   async function addClinic(newClinic: Clinic) {
     try {
@@ -148,6 +151,15 @@ export default function App() {
     }
   }
 
+  function logout() {
+    localStorage.removeItem("token");
+    setClinics([]);
+    setDoctors([]);
+    setAppointments([]);
+    setPage("booking");
+    setIsLoggedIn(false);
+  }
+
   if (!isLoggedIn) {
     return <LoginPage onLogin={() => setIsLoggedIn(true)} />;
   }
@@ -186,6 +198,14 @@ export default function App() {
                   }
                 >
                   پنل ادمین
+                </Button>
+              </li>
+              <li>
+                <Button
+                  onClick={logout}
+                  className="hover:bg-blue-100 cursor-pointer border-0 bg-blue-50 text-gray-800"
+                >
+                  خروج
                 </Button>
               </li>
             </ul>
