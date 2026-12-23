@@ -1,16 +1,27 @@
-# React + Vite
+# سامانه نوبت‌دهی آنلاین کلینیک
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+یک اپلیکیشن وب برای نوبت‌گیری از پزشکان و مدیریت کلینیک‌ها، ساخته‌شده با React و متصل به یک REST API.
 
-Currently, two official plugins are available:
+## امکانات
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- ورود و خروج با موبایل و رمز (احراز هویت با توکن)
+- مشاهده کلینیک‌ها و پزشکان و جستجو بین آن‌ها
+- گرفتن نوبت با انتخاب روز و ساعت خالی (از روی اسلات‌های سرور)
+- پنل ادمین: ساخت، ویرایش و غیرفعال‌کردن کلینیک و پزشک، و لغو نوبت
+- پیام موفقیت یا خطا بر اساس جواب واقعی سرور
 
-## React Compiler
+## تکنولوژی‌ها
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+React، TypeScript، Vite، Tailwind CSS، daisyUI، Axios، Sonner
 
-## Expanding the ESLint configuration
+## ساختار پروژه
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- `src/api` : درخواست‌های API با Axios
+- `src/pages` : صفحه نوبت‌دهی، پنل ادمین، ورود
+- `src/components` : کامپوننت‌های مشترک (جدول، مودال و ...)
+
+## نکته‌ها
+
+- داده‌های نمونه همگی فرضی هستند.
+- این پروژه با یک API آموزشی کار می‌کند. نسخه‌ی آنلاین (Vercel) فقط ظاهر برنامه را نشان می‌دهد، چون API روی شبکه‌ی داخلی است.
+- پنل ادمین فعلاً فقط با حساب ادمین کار می‌کند؛ نقش‌ها در رابط کاربری هنوز جدا نشده‌اند.
