@@ -73,7 +73,7 @@ export default function App() {
     }
   }
 
-  async function updateClinic(updated: Clinic) {
+  async function updateClinic(updated: Clinic): Promise<boolean> {
     try {
       await updateClinicApi(updated.id, {
         name: updated.name,
@@ -82,9 +82,10 @@ export default function App() {
       setClinics((prev) =>
         prev.map((c) => (c.id === updated.id ? { ...c, ...updated } : c)),
       );
+      return true;
     } catch (err) {
       console.error("خطا در ویرایش کلینیک:", err);
-      alert("خطا در ویرایش کلینیک");
+      return false;
     }
   }
 
