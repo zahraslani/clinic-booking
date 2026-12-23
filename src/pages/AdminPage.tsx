@@ -7,7 +7,7 @@ type Props = {
   clinics: Clinic[];
   doctors: Doctor[];
   appointments: Appointment[];
-  onAddClinic: (clinic: Clinic) => void;
+  onAddClinic: (clinic: Clinic) => Promise<boolean>;
   onUpdateClinic: (clinic: Clinic) => void;
   onDeleteClinic: (id: number) => void;
   onAddDoctor: (doctor: Doctor) => void;

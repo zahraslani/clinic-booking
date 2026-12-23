@@ -8,7 +8,7 @@ import ClinicEdit from "./Edit";
 type Props = {
   clinics: Clinic[];
   doctors: Doctor[];
-  onAddClinic: (clinic: Clinic) => void;
+  onAddClinic: (clinic: Clinic) => Promise<boolean>;
   onUpdateClinic: (clinic: Clinic) => void;
   onDeleteClinic: (id: number) => void;
   query: string;
@@ -62,10 +62,14 @@ export default function ClinicIndex({
       )}
       {showCreate && (
         <ClinicCreate
-          onSubmit={(clinic) => {
-            onAddClinic(clinic);
-            setShowCreate(false);
-            toast.success("کلینیک با موفقیت ثبت شد.");
+          onSubmit={async (clinic) => {
+            const ok = await onAddClinic(clinic);
+            if (ok) {
+              setShowCreate(false);
+              toast.success("کلینیک با موفقیت ثبت شد.");
+            } else {
+              toast.error("ثبت کلینیک انجام نشد. اطلاعات را بررسی کنید.");
+            }
           }}
           onClose={() => setShowCreate(false)}
         />

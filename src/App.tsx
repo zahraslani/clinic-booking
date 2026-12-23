@@ -62,13 +62,14 @@ export default function App() {
       .catch((err) => console.error("خطا در کلینیک‌ها:", err));
   }, [isLoggedIn]);
 
-  async function addClinic(newClinic: Clinic) {
+  async function addClinic(newClinic: Clinic): Promise<boolean> {
     try {
       const created = await createClinic(newClinic);
       setClinics((prev) => [...prev, created]);
+      return true;
     } catch (err) {
       console.error("خطا در ساخت کلینیک:", err);
-      alert("خطا در ساخت کلینیک");
+      return false;
     }
   }
 

@@ -7,7 +7,7 @@ import Modal from "../../Modal/Modal";
 import ConfirmModal from "../../Modal/ConfirmModal";
 
 type Props = {
-  onSubmit: (clinic: Clinic) => void;
+  onSubmit: (clinic: Clinic) => void | Promise<void>;
   onClose: () => void;
 };
 
@@ -62,8 +62,8 @@ export default function ClinicCreate({ onSubmit, onClose }: Props) {
       {pendingClinic !== null && (
         <ConfirmModal
           message="آیا از ثبت این کلینیک مطمئن هستید؟"
-          onConfirm={() => {
-            onSubmit(pendingClinic);
+          onConfirm={async () => {
+            await onSubmit(pendingClinic);
             setPendingClinic(null);
           }}
           onClose={() => setPendingClinic(null)}
