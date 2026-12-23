@@ -7,7 +7,12 @@ import {
   updateClinic as updateClinicApi,
   setClinicActive,
 } from "./api/clinic";
-import { getDoctors, createDoctor } from "./api/doctor";
+import {
+  getDoctors,
+  createDoctor,
+  updateDoctor as updateDoctorApi,
+  setDoctorActive,
+} from "./api/doctor";
 import { createAppointment, getAppointments } from "./api/appointment";
 import LoginPage from "./pages/LoginPage";
 import BookingPage from "./pages/BookingPage";
@@ -87,20 +92,34 @@ export default function App() {
 
   async function addDoctor(newDoctor: Doctor) {
     try {
-      const created = await createDoctor(newDoctor);
-      setDoctors((prev) => [...prev, created]);
+      await createDoctor(newDoctor);
+      const fresh = await getDoctors();
+      setDoctors(fresh);
     } catch (err) {
       console.error("خطا در ساخت پزشک:", err);
       alert("خطا در ساخت پزشک");
     }
   }
 
-  function updateDoctor(updated: Doctor) {
-    setDoctors((prev) => prev.map((d) => (d.id === updated.id ? updated : d)));
+  async function updateDoctor(updated: Doctor) {
+    try {
+      await updateDoctorApi(updated.id, updated);
+      const fresh = await getDoctors();
+      setDoctors(fresh);
+    } catch (err) {
+      console.error("خطا در ویرایش پزشک:", err);
+      alert("خطا در ویرایش پزشک");
+    }
   }
 
-  function deleteDoctor(id: number) {
-    setDoctors((prev) => prev.filter((d) => d.id !== id));
+  async function deleteDoctor(id: number) {
+    try {
+      await setDoctorActive(id, false);
+      setDoctors((prev) => prev.filter((d) => d.id !== id));
+    } catch (err) {
+      console.error("خطا در غیرفعال کردن پزشک:", err);
+      alert("خطا در غیرفعال کردن پزشک");
+    }
   }
 
   async function addAppointment(newAppointment: Appointment) {

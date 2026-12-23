@@ -23,12 +23,36 @@ export const getDoctor = async (id: number) => {
   return res.data.data;
 };
 
-export const createDoctor = async (data: any) => {
-  const res = await api.post("/doctors", data);
+const randomMobile = () =>
+  "0912" + Math.floor(1000000 + Math.random() * 9000000);
+
+export const createDoctor = async (data: Doctor) => {
+  const res = await api.post("/doctors", {
+    name: data.name,
+    mobile: randomMobile(),
+    password: import.meta.env.VITE_DOCTOR_PASSWORD,
+    clinic_id: data.clinicId,
+    specialty: data.specialty,
+    medical_license_number: data.code,
+    biography: data.specialty,
+    work_experience: "ثبت نشده",
+  });
   return res.data.data;
 };
 
-export const updateDoctor = async (id: number, data: any) => {
-  const res = await api.put(`/doctors/${id}`, data);
+export const updateDoctor = async (id: number, data: Doctor) => {
+  const res = await api.put(`/doctors/${id}`, {
+    name: data.name,
+    specialty: data.specialty,
+    medical_license_number: data.code,
+    clinic_id: data.clinicId,
+  });
+  return res.data.data;
+};
+
+export const setDoctorActive = async (id: number, isActive: boolean) => {
+  const res = await api.patch(`/doctors/${id}/status`, {
+    is_active: isActive,
+  });
   return res.data.data;
 };
