@@ -27,11 +27,7 @@ export default function DoctorCreate({ clinics, onSubmit, onClose }: Props) {
   );
 
   const isValid =
-    code.trim() !== "" &&
-    name.trim() !== "" &&
-    specialty.trim() !== "" &&
-    schedule.length > 0 &&
-    schedule.every((s) => s.times.length > 0);
+    code.trim() !== "" && name.trim() !== "" && specialty.trim() !== "";
 
   function handleSubmit(e: FormEvent) {
     e.preventDefault();

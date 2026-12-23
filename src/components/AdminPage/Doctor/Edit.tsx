@@ -41,9 +41,7 @@ export default function DoctorEdit({
     isDirty &&
     code.trim() !== "" &&
     name.trim() !== "" &&
-    specialty.trim() !== "" &&
-    schedule.length > 0 &&
-    schedule.every((s) => s.times.length > 0);
+    specialty.trim() !== "";
 
   function handleSubmit(e: FormEvent) {
     e.preventDefault();

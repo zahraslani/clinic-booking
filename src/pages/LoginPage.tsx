@@ -35,7 +35,7 @@ export default function LoginPage({ onLogin }: Props) {
     >
       <form
         onSubmit={handleSubmit}
-        className="bg-blue-50 p-8 rounded-xl shadow w-full max-w-sm flex flex-col gap-4"
+        className="bg-blue-50  p-8 rounded-xl shadow w-full max-w-sm flex flex-col gap-4"
       >
         <h1 className="text-xl font-bold text-center text-gray-800">
           ورود به سامانه
@@ -46,7 +46,7 @@ export default function LoginPage({ onLogin }: Props) {
           placeholder="شماره موبایل"
           value={mobile}
           onChange={(e) => setMobile(e.target.value)}
-          className="input input-bordered w-full text-gray-800"
+          className="input input-bordered w-full text-gray-800 focus:outline-blue-200 focus:ring-0 focus:border-transparent"
           required
         />
 
@@ -55,7 +55,7 @@ export default function LoginPage({ onLogin }: Props) {
           placeholder="رمز عبور"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          className="input input-bordered w-full text-gray-800"
+          className="input input-bordered w-full text-gray-800 focus:outline-blue-200 focus:ring-0 focus:border-transparent"
           required
         />
 
