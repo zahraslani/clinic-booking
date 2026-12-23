@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Toaster } from "sonner";
+import { Toaster, toast } from "sonner";
 import type { Appointment, Clinic, Doctor } from "./types";
 import {
   getClinics,
@@ -59,7 +59,7 @@ export default function App() {
     if (!isLoggedIn) return;
     getAppointments()
       .then((data) => setAppointments(data))
-      .catch((err) => console.error("خطا در کلینیک‌ها:", err));
+      .catch((err) => console.error("خطا در نوبت‌ها:", err));
   }, [isLoggedIn]);
 
   async function addClinic(newClinic: Clinic): Promise<boolean> {
@@ -95,7 +95,7 @@ export default function App() {
       setClinics((prev) => prev.filter((c) => c.id !== id));
     } catch (err) {
       console.error("خطا در غیرفعال کردن کلینیک:", err);
-      alert("خطا در غیرفعال کردن کلینیک");
+      toast.error("خطا در غیرفعال کردن کلینیک");
     }
   }
 
@@ -129,18 +129,20 @@ export default function App() {
       setDoctors((prev) => prev.filter((d) => d.id !== id));
     } catch (err) {
       console.error("خطا در غیرفعال کردن پزشک:", err);
-      alert("خطا در غیرفعال کردن پزشک");
+      toast.error("خطا در غیرفعال کردن پزشک");
     }
   }
 
-  async function addAppointment(newAppointment: Appointment) {
+  async function addAppointment(newAppointment: Appointment): Promise<boolean> {
     try {
       await createAppointment(newAppointment);
       const fresh = await getAppointments();
       setAppointments(fresh);
+      return true;
     } catch (err) {
       console.error("خطا در ایجاد نوبت:", err);
-      alert("خطا در ایجاد نوبت");
+      toast.error("خطا در ایجاد نوبت");
+      return false;
     }
   }
 
@@ -151,7 +153,7 @@ export default function App() {
       setAppointments(fresh);
     } catch (err) {
       console.error("خطا در لغو نوبت:", err);
-      alert("خطا در لغو نوبت");
+      toast.error("خطا در لغو نوبت");
     }
   }
 

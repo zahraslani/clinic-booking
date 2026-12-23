@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import type { Clinic, Doctor, Appointment } from "../types";
 import SearchResults from "../components/Search/SearchResults";
 import ClinicCard from "../components/BookingPage/Clinic/Index";
@@ -10,7 +10,7 @@ type Props = {
   clinics: Clinic[];
   doctors: Doctor[];
   appointments: Appointment[];
-  onAddAppointment: (appointment: Appointment) => void;
+  onAddAppointment: (appointment: Appointment) => Promise<boolean>;
   query: string;
   onClearQuery: () => void;
 };
@@ -30,6 +30,17 @@ export default function BookingPage({
   const [onlySelectedClinic, setOnlySelectedClinic] = useState(false);
 
   const [bookingDoctorId, setBookingDoctorId] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (clinics.length === 0) {
+      setClinicId(null);
+      return;
+    }
+    const exists = clinics.some((c) => c.id === clinicId);
+    if (!exists) {
+      setClinicId(clinics[0].id);
+    }
+  }, [clinics, clinicId]);
 
   const clinicDoctors = doctors.filter((d) => d.clinicId === clinicId);
 
