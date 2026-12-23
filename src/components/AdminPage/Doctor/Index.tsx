@@ -9,8 +9,8 @@ type Props = {
   doctors: Doctor[];
   clinics: Clinic[];
   appointments: Appointment[];
-  onAddDoctor: (doctor: Doctor) => void;
-  onUpdateDoctor: (doctor: Doctor) => void;
+  onAddDoctor: (doctor: Doctor) => Promise<boolean>;
+  onUpdateDoctor: (doctor: Doctor) => Promise<boolean>;
   onDeleteDoctor: (id: number) => void;
   query: string;
 };
@@ -65,10 +65,14 @@ export default function DoctorIndex({
       {showCreate && (
         <DoctorCreate
           clinics={clinics}
-          onSubmit={(doctor) => {
-            onAddDoctor(doctor);
-            setShowCreate(false);
-            toast.success("پزشک با موفقیت ثبت شد.");
+          onSubmit={async (doctor) => {
+            const ok = await onAddDoctor(doctor);
+            if (ok) {
+              setShowCreate(false);
+              toast.success("پزشک با موفقیت ثبت شد.");
+            } else {
+              toast.error("ثبت پزشک انجام نشد. اطلاعات را بررسی کنید.");
+            }
           }}
           onClose={() => setShowCreate(false)}
         />
@@ -78,10 +82,14 @@ export default function DoctorIndex({
         <DoctorEdit
           doctor={editingDoctor}
           clinics={clinics}
-          onSubmit={(doctor) => {
-            onUpdateDoctor(doctor);
-            setEditId(null);
-            toast.success("پزشک با موفقیت ویرایش شد.");
+          onSubmit={async (doctor) => {
+            const ok = await onUpdateDoctor(doctor);
+            if (ok) {
+              setEditId(null);
+              toast.success("پزشک با موفقیت ویرایش شد.");
+            } else {
+              toast.error("ویرایش پزشک انجام نشد. اطلاعات را بررسی کنید.");
+            }
           }}
           onClose={() => setEditId(null)}
         />

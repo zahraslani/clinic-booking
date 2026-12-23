@@ -99,25 +99,27 @@ export default function App() {
     }
   }
 
-  async function addDoctor(newDoctor: Doctor) {
+  async function addDoctor(newDoctor: Doctor): Promise<boolean> {
     try {
       await createDoctor(newDoctor);
       const fresh = await getDoctors();
       setDoctors(fresh);
+      return true;
     } catch (err) {
       console.error("خطا در ساخت پزشک:", err);
-      alert("خطا در ساخت پزشک");
+      return false;
     }
   }
 
-  async function updateDoctor(updated: Doctor) {
+  async function updateDoctor(updated: Doctor): Promise<boolean> {
     try {
       await updateDoctorApi(updated.id, updated);
       const fresh = await getDoctors();
       setDoctors(fresh);
+      return true;
     } catch (err) {
       console.error("خطا در ویرایش پزشک:", err);
-      alert("خطا در ویرایش پزشک");
+      return false;
     }
   }
 

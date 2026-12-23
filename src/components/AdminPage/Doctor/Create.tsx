@@ -9,7 +9,7 @@ import ScheduleSelector from "./ScheduleSelector";
 
 type Props = {
   clinics: Clinic[];
-  onSubmit: (doctor: Doctor) => void;
+  onSubmit: (doctor: Doctor) => void | Promise<void>;
   onClose: () => void;
 };
 
@@ -81,8 +81,8 @@ export default function DoctorCreate({ clinics, onSubmit, onClose }: Props) {
       {pendingDoctor !== null && (
         <ConfirmModal
           message="آیا از ثبت این پزشک مطمئن هستید؟"
-          onConfirm={() => {
-            onSubmit(pendingDoctor);
+          onConfirm={async () => {
+            await onSubmit(pendingDoctor);
             setPendingDoctor(null);
           }}
           onClose={() => setPendingDoctor(null)}
