@@ -25,7 +25,7 @@ function dateToPersianDay(dateStr: string): string {
 type Props = {
   doctor: Doctor;
   appointments: Appointment[];
-  onAddAppointment: (appointment: Appointment) => void;
+  onAddAppointment: (appointment: Appointment) => Promise<boolean>;
   onClose: () => void;
 };
 
@@ -136,11 +136,13 @@ export default function BookingModal({
       {pendingAppointment !== null && (
         <ConfirmModal
           message="آیا از ثبت این نوبت مطمئن هستید؟"
-          onConfirm={() => {
-            onAddAppointment(pendingAppointment);
+          onConfirm={async () => {
+            const ok = await onAddAppointment(pendingAppointment);
             setPendingAppointment(null);
-            onClose();
-            toast.success("نوبت با موفقیت ثبت شد.", { duration: 3000 });
+            if (ok) {
+              onClose();
+              toast.success("نوبت با موفقیت ثبت شد.", { duration: 3000 });
+            }
           }}
           onClose={() => setPendingAppointment(null)}
         />
