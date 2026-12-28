@@ -19,20 +19,33 @@ import {
   cancelAppointment as cancelAppointmentApi,
 } from "./api/appointment";
 import LoginPage from "./pages/LoginPage";
-import BookingPage from "./pages/AdminPanel/BookingPage";
 import AdminPanel from "./pages/AdminPanel/AdminPage";
+import PatientBookingPage from "./pages/PatientPanel/BookingPage";
+import PatientPage from "./pages/PatientPanel/PatientPage";
 import SearchBar from "./components/Search/SearchBar";
 import Button from "./components/button";
 import { LogOut } from "lucide-react";
 
+type Page = "booking" | "myAppointments" | "admin";
+
+function tabClass(active: boolean) {
+  return active
+    ? "text-blue-400 font-bold bg-blue-100 border-0"
+    : "hover:bg-blue-100 cursor-pointer border-0 bg-blue-50 text-gray-800";
+}
+
 export default function App() {
-  const [page, setPage] = useState<"booking" | "admin">("booking");
+  const [page, setPage] = useState<Page>(() =>
+    localStorage.getItem("role") === "admin" ? "admin" : "booking",
+  );
 
   const [query, setQuery] = useState("");
 
   const [isLoggedIn, setIsLoggedIn] = useState(() => {
     return !!localStorage.getItem("token");
   });
+
+  const [role, setRole] = useState(() => localStorage.getItem("role"));
 
   const [clinics, setClinics] = useState<Clinic[]>([]);
 
@@ -160,6 +173,8 @@ export default function App() {
 
   function logout() {
     localStorage.removeItem("token");
+    localStorage.removeItem("role");
+    setRole(null);
     setClinics([]);
     setDoctors([]);
     setAppointments([]);
@@ -167,8 +182,17 @@ export default function App() {
     setIsLoggedIn(false);
   }
 
-  if (!isLoggedIn) {
-    return <LoginPage onLogin={() => setIsLoggedIn(true)} />;
+  if (!isLoggedIn || !role) {
+    return (
+      <LoginPage
+        onLogin={() => {
+          const newRole = localStorage.getItem("role");
+          setRole(newRole);
+          setPage(newRole === "admin" ? "admin" : "booking");
+          setIsLoggedIn(true);
+        }}
+      />
+    );
   }
 
   return (
@@ -182,32 +206,26 @@ export default function App() {
           </div>
 
           <nav className="flex-1 flex justify-center">
-            <ul className="menu menu-horizontal px-1 gap-3">
-              <li>
-                <Button
-                  onClick={() => setPage("booking")}
-                  className={
-                    page === "booking"
-                      ? "text-blue-400 font-bold bg-blue-100 border-0"
-                      : "hover:bg-blue-100 cursor-pointer border-0 bg-blue-50 text-gray-800"
-                  }
-                >
-                  نوبت دهی
-                </Button>
-              </li>
-              <li>
-                <Button
-                  onClick={() => setPage("admin")}
-                  className={
-                    page === "admin"
-                      ? "text-blue-400 font-bold bg-blue-100 border-0"
-                      : "hover:bg-blue-100 cursor-pointer border-0 bg-blue-50 text-gray-800"
-                  }
-                >
-                  پنل ادمین
-                </Button>
-              </li>
-            </ul>
+            {role === "patient" && (
+              <ul className="menu menu-horizontal px-1 gap-3">
+                <li>
+                  <Button
+                    onClick={() => setPage("booking")}
+                    className={tabClass(page === "booking")}
+                  >
+                    نوبت دهی
+                  </Button>
+                </li>
+                <li>
+                  <Button
+                    onClick={() => setPage("myAppointments")}
+                    className={tabClass(page === "myAppointments")}
+                  >
+                    نوبت های من
+                  </Button>
+                </li>
+              </ul>
+            )}
           </nav>
 
           <div className="w-full sm:flex-1">
@@ -230,8 +248,8 @@ export default function App() {
       </header>
 
       <main className="mx-auto max-w-5xl px-4 pb-8">
-        {page === "booking" && (
-          <BookingPage
+        {role === "patient" && page === "booking" && (
+          <PatientBookingPage
             clinics={clinics}
             doctors={doctors}
             appointments={appointments}
@@ -240,7 +258,17 @@ export default function App() {
             onClearQuery={() => setQuery("")}
           />
         )}
-        {page === "admin" && (
+
+        {role === "patient" && page === "myAppointments" && (
+          <PatientPage
+            doctors={doctors}
+            appointments={appointments}
+            onCancel={cancelAppointment}
+            query={query}
+          />
+        )}
+
+        {role === "admin" && (
           <AdminPanel
             clinics={clinics}
             doctors={doctors}
@@ -254,6 +282,12 @@ export default function App() {
             onCancel={cancelAppointment}
             query={query}
           />
+        )}
+
+        {role === "doctor" && (
+          <p className="bg-blue-50 rounded-xl shadow p-6 text-gray-800">
+            صفحه‌ی پزشک به‌زودی اضافه می‌شود.
+          </p>
         )}
       </main>
 
