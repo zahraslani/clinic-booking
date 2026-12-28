@@ -62,53 +62,24 @@ function mapDoctor(d: any, workingHours: any[] = []): Doctor {
   };
 }
 
-function mapDoctorFromSlots(d: any, slots: any[] = []): Doctor {
-  const daySet = new Map<string, string[]>();
-  for (const s of slots) {
-    const dayName =
-      reverseDayMap[new Date(s.slot_date + "T00:00:00").getDay()] ??
-      s.slot_date;
-    const time = s.start_time.slice(0, 5);
-    if (!daySet.has(dayName)) daySet.set(dayName, []);
-    const arr = daySet.get(dayName)!;
-    if (!arr.includes(time)) arr.push(time);
-  }
-  return {
-    id: d.id,
-    clinicId: d.clinic_id,
-    code: d.medical_license_number,
-    name: d.name,
-    specialty: d.specialty,
-    schedule: Array.from(daySet.entries()).map(([day, times]) => ({
-      day,
-      times: times.sort(),
-    })),
-  };
-}
-
 export const getDoctors = async (): Promise<Doctor[]> => {
   const res = await api.get("/doctors");
   const doctors = res.data.data;
 
-  const withSchedule = await Promise.all(
+  if (localStorage.getItem("role") !== "admin") {
+    return doctors.map((d: any) => mapDoctor(d));
+  }
+
+  return Promise.all(
     doctors.map(async (d: any) => {
       try {
         const whRes = await api.get(`/doctors/${d.id}/working-hours`);
-        const workingHours = whRes.data.data ?? [];
-        return mapDoctor(d, workingHours);
+        return mapDoctor(d, whRes.data.data ?? []);
       } catch {
-        try {
-          const slotsRes = await api.get(`/doctors/${d.id}/available-slots`);
-          const slots = slotsRes.data.data?.slots ?? [];
-          return mapDoctorFromSlots(d, slots);
-        } catch {
-          return mapDoctor(d, []);
-        }
+        return mapDoctor(d);
       }
-    })
+    }),
   );
-
-  return withSchedule;
 };
 
 export const getDoctor = async (id: number) => {
