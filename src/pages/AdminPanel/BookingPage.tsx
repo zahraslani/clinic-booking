@@ -1,10 +1,10 @@
 import { useState, useMemo, useEffect } from "react";
-import type { Clinic, Doctor, Appointment } from "../types";
-import SearchResults from "../components/Search/SearchResults";
-import ClinicCard from "../components/BookingPage/Clinic/Index";
-import DoctorCard from "../components/BookingPage/Doctor/Index";
-import BookingModal from "../components/BookingPage/Appointment/Create";
-import AppointmentCard from "../components/BookingPage/Appointment/Index";
+import type { Clinic, Doctor, Appointment } from "../../types";
+import SearchResults from "../../components/Search/SearchResults";
+import ClinicCard from "../../components/BookingPage/Clinic/Index";
+import DoctorCard from "../../components/BookingPage/Doctor/Index";
+import BookingModal from "../../components/BookingPage/Appointment/Create";
+import AppointmentCard from "../../components/BookingPage/Appointment/Index";
 
 type Props = {
   clinics: Clinic[];

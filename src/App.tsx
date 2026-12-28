@@ -19,10 +19,11 @@ import {
   cancelAppointment as cancelAppointmentApi,
 } from "./api/appointment";
 import LoginPage from "./pages/LoginPage";
-import BookingPage from "./pages/BookingPage";
-import AdminPanel from "./pages/AdminPage";
+import BookingPage from "./pages/AdminPanel/BookingPage";
+import AdminPanel from "./pages/AdminPanel/AdminPage";
 import SearchBar from "./components/Search/SearchBar";
 import Button from "./components/button";
+import { LogOut } from "lucide-react";
 
 export default function App() {
   const [page, setPage] = useState<"booking" | "admin">("booking");
@@ -173,7 +174,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-blue-200">
       <header className="bg-blue-200 shadow-sm mb-4 px-4 py-3 w-full text-gray-800">
-        <div className="bg-blue-50 mb-3 p-5 rounded-xl max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+        <div className="w-full bg-blue-50 mb-3 p-5 rounded-xl max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
           <div className="flex-1 flex justify-center sm:justify-start">
             <h1 className="text-base sm:text-xl font-bold whitespace-nowrap">
               سامانه نوبت دهی آنلاین
@@ -206,14 +207,6 @@ export default function App() {
                   پنل ادمین
                 </Button>
               </li>
-              <li>
-                <Button
-                  onClick={logout}
-                  className="hover:bg-blue-100 cursor-pointer border-0 bg-blue-50 text-gray-800"
-                >
-                  خروج
-                </Button>
-              </li>
             </ul>
           </nav>
 
@@ -223,6 +216,15 @@ export default function App() {
               onChange={setQuery}
               placeholder="جستجو ..."
             />
+          </div>
+          <div>
+            <Button
+              onClick={logout}
+              className="hover:bg-blue-100 cursor-pointer border-0 bg-blue-50 text-gray-800"
+            >
+              خروج
+              <LogOut className="text-red-600" />
+            </Button>
           </div>
         </div>
       </header>

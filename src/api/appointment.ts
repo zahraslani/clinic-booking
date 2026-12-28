@@ -3,13 +3,16 @@ import api from "./client";
 import type { Appointment } from "../types";
 
 function mapAppointment(a: any): Appointment {
+  const [noteName, notePhone] = (a.notes ?? "").split(" - ");
+  const hasContact = Boolean(noteName && notePhone);
+
   return {
     id: a.id,
     doctorId: a.doctor_id,
     day: a.appointment_date,
     time: a.start_time.slice(0, 5),
-    patientName: a.patient.name,
-    phone: a.patient.mobile,
+    patientName: hasContact ? noteName : a.patient.name,
+    phone: hasContact ? notePhone : a.patient.mobile,
   };
 }
 

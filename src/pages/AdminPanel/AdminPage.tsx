@@ -1,7 +1,7 @@
-import type { Clinic, Doctor, Appointment } from "../types";
-import ClinicIndex from "../components/AdminPage/Clinic/Index";
-import DoctorIndex from "../components/AdminPage/Doctor/Index";
-import AppointmentIndex from "../components/AdminPage/Appointment/Index";
+import type { Clinic, Doctor, Appointment } from "../../types";
+import ClinicIndex from "../../components/AdminPage/Clinic/Index";
+import DoctorIndex from "../../components/AdminPage/Doctor/Index";
+import AppointmentIndex from "../../components/AdminPage/Appointment/Index";
 
 type Props = {
   clinics: Clinic[];
