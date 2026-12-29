@@ -39,7 +39,7 @@ export default function LoginPage({ onLogin }: Props) {
     >
       <div className="bg-blue-50 p-8 rounded-xl shadow w-full max-w-sm flex flex-col gap-4">
         <div className="grid grid-cols-2 gap-2 rounded-lg bg-blue-100 p-1">
-          <button
+          <Button
             type="button"
             onClick={() => {
               setTab("login");
@@ -52,8 +52,8 @@ export default function LoginPage({ onLogin }: Props) {
             }`}
           >
             ورود
-          </button>
-          <button
+          </Button>
+          <Button
             type="button"
             onClick={() => {
               setTab("register");
@@ -66,7 +66,7 @@ export default function LoginPage({ onLogin }: Props) {
             }`}
           >
             ثبت‌نام
-          </button>
+          </Button>
         </div>
 
         <h1 className="text-xl font-bold text-center text-gray-800">

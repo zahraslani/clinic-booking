@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import Input from "../input";
 import { Search } from "lucide-react";
+import Button from "../button";
 
 type SearchBarProps = {
   value: string;
@@ -35,13 +36,13 @@ export default function SearchBar({
           placeholder={placeholder}
           className="w-full pr-4 pl-10 focus:outline-blue-200 focus:ring-0 focus:border-transparent"
         />
-        <button
+        <Button
           type="submit"
           aria-label="جستجو"
           className="absolute left-2 top-1/2 -translate-y-1/2 flex items-center justify-center bg-transparent border-0 p-1 text-gray-400 hover:text-blue-400 cursor-pointer"
         >
           <Search className="w-4 h-4" />
-        </button>
+        </Button>
       </div>
     </form>
   );

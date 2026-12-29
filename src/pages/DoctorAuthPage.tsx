@@ -109,7 +109,7 @@ export default function DoctorAuthPage({ clinics = [], onAuthSuccess }: Props) {
       dir="rtl"
     >
       <div className="grid grid-cols-2 gap-2 rounded-lg bg-blue-100 p-1">
-        <button
+        <Button
           type="button"
           onClick={() => {
             setMode("login");
@@ -122,8 +122,8 @@ export default function DoctorAuthPage({ clinics = [], onAuthSuccess }: Props) {
           }`}
         >
           ورود پزشک
-        </button>
-        <button
+        </Button>
+        <Button
           type="button"
           onClick={() => {
             setMode("register");
@@ -136,7 +136,7 @@ export default function DoctorAuthPage({ clinics = [], onAuthSuccess }: Props) {
           }`}
         >
           ثبت‌نام پزشک
-        </button>
+        </Button>
       </div>
 
       <h1 className="text-xl font-bold text-center text-gray-800">

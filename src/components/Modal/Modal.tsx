@@ -1,5 +1,6 @@
 import { X } from "lucide-react";
 import type { ReactNode } from "react";
+import Button from "../button";
 
 type Props = {
   title: string;
@@ -19,9 +20,9 @@ export default function Modal({ title, onClose, children }: Props) {
       >
         <div className="mb-4 flex items-center justify-between">
           <h3 className="text-lg font-bold">{title}</h3>
-          <button type="button" aria-label="بستن" onClick={onClose}>
+          <Button type="button" aria-label="بستن" onClick={onClose}>
             <X />
-          </button>
+          </Button>
         </div>
         {children}
       </div>

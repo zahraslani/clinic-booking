@@ -48,14 +48,14 @@ export default function Table({
         <div className="mb-3 flex items-center justify-between">
           <h2 className={headingClassName}>{heading}</h2>
           {onCreate && (
-            <button
+            <Button
               type="button"
               onClick={onCreate}
               className="btn btn-sm btn-primary"
             >
               <Plus className="w-4" />
               ساخت
-            </button>
+            </Button>
           )}
         </div>
         <table className="table table-fixed w-full">
