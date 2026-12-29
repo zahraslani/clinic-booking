@@ -12,6 +12,7 @@ type Props = {
   onCancel?: (id: number) => Promise<boolean>;
   query: string;
   showDoctor?: boolean;
+  headingClassName?: string;
 };
 
 export default function AppointmentIndex({
@@ -20,6 +21,7 @@ export default function AppointmentIndex({
   onCancel,
   query,
   showDoctor = true,
+  headingClassName,
 }: Props) {
   const q = query.trim().toLowerCase();
 
@@ -58,6 +60,7 @@ export default function AppointmentIndex({
       deleteLabel="لغو نوبت"
       confirmMessage="آیا از لغو این نوبت مطمئن هستید؟"
       successMessage="نوبت لغو شد."
+      headingClassName={headingClassName}
     />
   );
 }

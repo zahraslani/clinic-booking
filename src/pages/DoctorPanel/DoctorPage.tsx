@@ -106,6 +106,7 @@ export default function DoctorPage({
         doctors={doctors}
         query={query}
         showDoctor={false}
+        headingClassName="p-4 text-sm opacity-60 tracking-wide"
       />
     </div>
   );
