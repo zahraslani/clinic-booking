@@ -18,7 +18,7 @@ type Props = {
   subtitleLabel?: string;
   onCreate?: () => void;
   onEdit?: (id: number) => void;
-  onDelete: (id: number) => void;
+  onDelete: (id: number) => Promise<boolean>;
   getDeleteBlockReason?: (id: number) => string | null;
 };
 
@@ -138,10 +138,10 @@ export default function Table({
       {deleteId !== null && (
         <ConfirmModal
           message="آیا از حذف مطمئن هستید؟"
-          onConfirm={() => {
-            onDelete(deleteId);
+          onConfirm={async () => {
+            const ok = await onDelete(deleteId);
             setDeleteId(null);
-            toast.success("با موفقیت حذف شد.", { duration: 3000 });
+            if (ok) toast.success("با موفقیت حذف شد.", { duration: 3000 });
           }}
           onClose={() => setDeleteId(null)}
         />

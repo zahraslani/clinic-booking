@@ -103,13 +103,15 @@ export default function App() {
     }
   }
 
-  async function deleteClinic(id: number) {
+  async function deleteClinic(id: number): Promise<boolean> {
     try {
       await setClinicActive(id, false);
       setClinics((prev) => prev.filter((c) => c.id !== id));
+      return true;
     } catch (err) {
       console.error("خطا در غیرفعال کردن کلینیک:", err);
       toast.error("خطا در غیرفعال کردن کلینیک");
+      return false;
     }
   }
 
@@ -137,13 +139,15 @@ export default function App() {
     }
   }
 
-  async function deleteDoctor(id: number) {
+  async function deleteDoctor(id: number): Promise<boolean> {
     try {
       await setDoctorActive(id, false);
       setDoctors((prev) => prev.filter((d) => d.id !== id));
+      return true;
     } catch (err) {
       console.error("خطا در غیرفعال کردن پزشک:", err);
       toast.error("خطا در غیرفعال کردن پزشک");
+      return false;
     }
   }
 
@@ -160,14 +164,16 @@ export default function App() {
     }
   }
 
-  async function cancelAppointment(id: number) {
+  async function cancelAppointment(id: number): Promise<boolean> {
     try {
       await cancelAppointmentApi(id);
       const fresh = await getAppointments();
       setAppointments(fresh);
+      return true;
     } catch (err) {
       console.error("خطا در لغو نوبت:", err);
       toast.error("خطا در لغو نوبت");
+      return false;
     }
   }
 

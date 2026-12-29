@@ -4,7 +4,7 @@ import Table from "../Table";
 type Props = {
   appointments: Appointment[];
   doctors: Doctor[];
-  onCancel: (id: number) => void;
+  onCancel: (id: number) => Promise<boolean>;
   query: string;
 };
 

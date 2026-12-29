@@ -4,11 +4,11 @@ import AppointmentIndex from "../../components/AdminPage/Appointment/Index";
 type Props = {
   doctors: Doctor[];
   appointments: Appointment[];
-  onCancel: (id: number) => void;
+  onCancel: (id: number) => Promise<boolean>;
   query: string;
 };
 
-export default function AdminPanel({
+export default function PatientPage({
   doctors,
   appointments,
   onCancel,
