@@ -1,4 +1,12 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+import {
+  Navigate,
+  Route,
+  Routes,
+  useLocation,
+  useNavigate,
+  useSearchParams,
+} from "react-router-dom";
 import { Toaster, toast } from "sonner";
 import { LogOut } from "lucide-react";
 import type { Appointment, Clinic, Doctor } from "./types";
@@ -28,15 +36,6 @@ import DoctorPage from "./pages/DoctorPanel/DoctorPage";
 import AdminPanel from "./pages/AdminPanel/AdminPage";
 import Button from "./components/button";
 
-type Page =
-  | "booking"
-  | "search"
-  | "doctorAuth"
-  | "userAuth"
-  | "myAppointments"
-  | "doctorPanel"
-  | "admin";
-
 type Session = {
   token: string | null;
   role: string | null;
@@ -55,31 +54,49 @@ function tabClass(active: boolean) {
     : "hover:bg-blue-100 cursor-pointer border-0 bg-blue-50 text-gray-800 whitespace-nowrap";
 }
 
+function RequireRole({
+  allowed,
+  role,
+  children,
+}: {
+  allowed: string;
+  role: string | null;
+  children: ReactNode;
+}) {
+  return role === allowed ? <>{children}</> : <Navigate to="/" replace />;
+}
+
+type HomeRouteProps = {
+  clinics: Clinic[];
+  doctors: Doctor[];
+  appointments: Appointment[];
+  onAddAppointment: (appointment: Appointment) => Promise<boolean>;
+};
+
+function HomeRoute(props: HomeRouteProps) {
+  const [params] = useSearchParams();
+  const clinicParam = params.get("clinic");
+  const focusClinicId = clinicParam ? Number(clinicParam) : null;
+
+  return (
+    <HomePage
+      key={focusClinicId ?? "all"}
+      {...props}
+      focusClinicId={focusClinicId}
+    />
+  );
+}
+
 export default function App() {
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+
   const [session, setSession] = useState<Session>(readSession);
   const isLoggedIn = Boolean(session.token && session.role);
 
-  const [page, setPage] = useState<Page>(() => {
-    const current = readSession();
-    if (current.role === "admin") return "admin";
-    if (current.role === "doctor") return "doctorPanel";
-    return "booking";
-  });
-
-  const [focusClinicId, setFocusClinicId] = useState<number | null>(null);
   const [clinics, setClinics] = useState<Clinic[]>([]);
   const [doctors, setDoctors] = useState<Doctor[]>([]);
   const [appointments, setAppointments] = useState<Appointment[]>([]);
-
-  function navigateTo(nextPage: Page) {
-    setFocusClinicId(null);
-    setPage(nextPage);
-  }
-
-  function openClinicFromSearch(clinicId: number) {
-    setFocusClinicId(clinicId);
-    setPage("booking");
-  }
 
   useEffect(() => {
     getClinics()
@@ -107,14 +124,13 @@ export default function App() {
   function handleAuthSuccess() {
     const nextSession = readSession();
     setSession(nextSession);
-    setFocusClinicId(null);
 
     if (nextSession.role === "admin") {
-      setPage("admin");
+      navigate("/admin");
     } else if (nextSession.role === "doctor") {
-      setPage("doctorPanel");
+      navigate("/doctor");
     } else {
-      setPage("booking");
+      navigate("/");
     }
   }
 
@@ -123,7 +139,7 @@ export default function App() {
     localStorage.removeItem("role");
     setSession({ token: null, role: null });
     setAppointments([]);
-    navigateTo("booking");
+    navigate("/");
   }
 
   async function addClinic(newClinic: Clinic): Promise<boolean> {
@@ -204,7 +220,7 @@ export default function App() {
   async function addAppointment(newAppointment: Appointment): Promise<boolean> {
     if (!isLoggedIn) {
       toast.error("لطفاً اول وارد حساب کاربری شوید.");
-      navigateTo("userAuth");
+      navigate("/login");
       return false;
     }
 
@@ -239,7 +255,7 @@ export default function App() {
         <div className="max-w-6xl mx-auto px-4 py-4 flex flex-col lg:flex-row items-center justify-between gap-3">
           <button
             type="button"
-            onClick={() => navigateTo("booking")}
+            onClick={() => navigate("/")}
             className="text-base sm:text-xl font-bold whitespace-nowrap cursor-pointer"
           >
             سامانه نوبت دهی آنلاین
@@ -248,31 +264,31 @@ export default function App() {
           <nav className="flex flex-wrap justify-center gap-2">
             {!isLoggedIn && (
               <Button
-                onClick={() => navigateTo("doctorAuth")}
-                className={tabClass(page === "doctorAuth")}
+                onClick={() => navigate("/doctor-auth")}
+                className={tabClass(pathname === "/doctor-auth")}
               >
                 ورود / ثبت‌نام پزشک
               </Button>
             )}
 
             <Button
-              onClick={() => navigateTo("booking")}
-              className={tabClass(page === "booking")}
+              onClick={() => navigate("/")}
+              className={tabClass(pathname === "/")}
             >
               نوبت‌دهی
             </Button>
 
             <Button
-              onClick={() => navigateTo("search")}
-              className={tabClass(page === "search")}
+              onClick={() => navigate("/search")}
+              className={tabClass(pathname === "/search")}
             >
               جستجو
             </Button>
 
             {isLoggedIn && session.role === "patient" && (
               <Button
-                onClick={() => navigateTo("myAppointments")}
-                className={tabClass(page === "myAppointments")}
+                onClick={() => navigate("/my-appointments")}
+                className={tabClass(pathname === "/my-appointments")}
               >
                 نوبت‌های من
               </Button>
@@ -280,8 +296,8 @@ export default function App() {
 
             {isLoggedIn && session.role === "doctor" && (
               <Button
-                onClick={() => navigateTo("doctorPanel")}
-                className={tabClass(page === "doctorPanel")}
+                onClick={() => navigate("/doctor")}
+                className={tabClass(pathname === "/doctor")}
               >
                 پنل پزشک
               </Button>
@@ -289,8 +305,8 @@ export default function App() {
 
             {isLoggedIn && session.role === "admin" && (
               <Button
-                onClick={() => navigateTo("admin")}
-                className={tabClass(page === "admin")}
+                onClick={() => navigate("/admin")}
+                className={tabClass(pathname === "/admin")}
               >
                 پنل ادمین
               </Button>
@@ -299,8 +315,8 @@ export default function App() {
 
           {!isLoggedIn && (
             <Button
-              onClick={() => navigateTo("userAuth")}
-              className={tabClass(page === "userAuth")}
+              onClick={() => navigate("/login")}
+              className={tabClass(pathname === "/login")}
             >
               ورود / ثبت‌نام کاربر
             </Button>
@@ -319,68 +335,108 @@ export default function App() {
       </header>
 
       <main className="mx-auto max-w-5xl px-4 pb-8">
-        {page === "booking" && (
-          <HomePage
-            key={focusClinicId ?? "all"}
-            clinics={clinics}
-            doctors={doctors}
-            appointments={appointments}
-            onAddAppointment={addAppointment}
-            focusClinicId={focusClinicId}
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <HomeRoute
+                clinics={clinics}
+                doctors={doctors}
+                appointments={appointments}
+                onAddAppointment={addAppointment}
+              />
+            }
           />
-        )}
 
-        {page === "search" && (
-          <SearchPage
-            clinics={clinics}
-            doctors={doctors}
-            appointments={appointments}
-            onAddAppointment={addAppointment}
-            onSelectClinic={openClinicFromSearch}
+          <Route
+            path="/search"
+            element={
+              <SearchPage
+                clinics={clinics}
+                doctors={doctors}
+                appointments={appointments}
+                onAddAppointment={addAppointment}
+                onSelectClinic={(id) => navigate(`/?clinic=${id}`)}
+              />
+            }
           />
-        )}
 
-        {page === "doctorAuth" && (
-          <DoctorAuthPage clinics={clinics} onAuthSuccess={handleAuthSuccess} />
-        )}
-
-        {page === "userAuth" && <LoginPage onLogin={handleAuthSuccess} />}
-
-        {page === "myAppointments" &&
-          isLoggedIn &&
-          session.role === "patient" && (
-            <PatientPage
-              doctors={doctors}
-              appointments={appointments}
-              onCancel={cancelAppointment}
-              query=""
-            />
-          )}
-
-        {page === "doctorPanel" && isLoggedIn && session.role === "doctor" && (
-          <DoctorPage
-            clinics={clinics}
-            doctors={doctors}
-            appointments={appointments}
-            query=""
+          <Route
+            path="/login"
+            element={
+              isLoggedIn ? (
+                <Navigate to="/" replace />
+              ) : (
+                <LoginPage onLogin={handleAuthSuccess} />
+              )
+            }
           />
-        )}
 
-        {page === "admin" && isLoggedIn && session.role === "admin" && (
-          <AdminPanel
-            clinics={clinics}
-            doctors={doctors}
-            appointments={appointments}
-            onAddClinic={addClinic}
-            onUpdateClinic={updateClinic}
-            onDeleteClinic={deleteClinic}
-            onAddDoctor={addDoctor}
-            onUpdateDoctor={updateDoctor}
-            onDeleteDoctor={deleteDoctor}
-            onCancel={cancelAppointment}
-            query=""
+          <Route
+            path="/doctor-auth"
+            element={
+              isLoggedIn ? (
+                <Navigate to="/" replace />
+              ) : (
+                <DoctorAuthPage
+                  clinics={clinics}
+                  onAuthSuccess={handleAuthSuccess}
+                />
+              )
+            }
           />
-        )}
+
+          <Route
+            path="/my-appointments"
+            element={
+              <RequireRole allowed="patient" role={session.role}>
+                <PatientPage
+                  doctors={doctors}
+                  appointments={appointments}
+                  onCancel={cancelAppointment}
+                  query=""
+                />
+              </RequireRole>
+            }
+          />
+
+          <Route
+            path="/doctor"
+            element={
+              <RequireRole allowed="doctor" role={session.role}>
+                <DoctorPage
+                  clinics={clinics}
+                  doctors={doctors}
+                  appointments={appointments}
+                  query=""
+                />
+              </RequireRole>
+            }
+          />
+
+          <Route
+            path="/admin"
+            element={
+              <RequireRole allowed="admin" role={session.role}>
+                <AdminPanel
+                  clinics={clinics}
+                  doctors={doctors}
+                  appointments={appointments}
+                  onAddClinic={addClinic}
+                  onUpdateClinic={updateClinic}
+                  onDeleteClinic={deleteClinic}
+                  onAddDoctor={addDoctor}
+                  onUpdateDoctor={updateDoctor}
+                  onDeleteDoctor={deleteDoctor}
+                  onCancel={cancelAppointment}
+                  query=""
+                />
+              </RequireRole>
+            }
+          />
+
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
       </main>
 
       <Toaster position="top-center" richColors dir="rtl" />
