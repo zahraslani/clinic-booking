@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
+import { toPersianDigits } from "../../utils/date";
 import type { Appointment, Clinic, Doctor } from "../../types";
 import {
   getMyWorkingHours,
@@ -88,10 +89,9 @@ export default function DoctorPage({
                     )
                     .map((h) => (
                       <li key={h.id}>
-                        {reverseDayMap[h.day_of_week]}:{" "}
-                        <span dir="ltr">
-                          {h.start_time.slice(0, 5)} - {h.end_time.slice(0, 5)}
-                        </span>
+                        {reverseDayMap[h.day_of_week]}: از{" "}
+                        {toPersianDigits(h.start_time.slice(0, 5))} تا{" "}
+                        {toPersianDigits(h.end_time.slice(0, 5))}
                       </li>
                     ))}
                 </ul>

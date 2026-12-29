@@ -1,4 +1,9 @@
 import type { Appointment, Doctor } from "../../../types";
+import {
+  dateToPersianDay,
+  toJalali,
+  toPersianDigits,
+} from "../../../utils/date";
 import Table from "../Table";
 
 type Props = {
@@ -23,8 +28,10 @@ export default function AppointmentIndex({
     return (
       a.patientName.toLowerCase().includes(q) ||
       doctorName.toLowerCase().includes(q) ||
-      a.day.includes(q) ||
-      a.time.includes(q)
+      toJalali(a.day).includes(q) ||
+      dateToPersianDay(a.day).includes(q) ||
+      a.time.includes(q) ||
+      toPersianDigits(a.time).includes(q)
     );
   });
 
@@ -34,14 +41,14 @@ export default function AppointmentIndex({
     <Table
       items={visibleAppointments.map((a) => {
         const doctor = doctors.find((d) => d.id === a.doctorId);
-        const time = `روز: ${a.day} | ساعت: ${a.time}`;
+        const when = `روز: ${dateToPersianDay(a.day)} (\u2066${toJalali(a.day)}\u2069) | ساعت: ${toPersianDigits(a.time)}`;
         return {
           id: a.id,
           avatarSrc: "/images.jpg",
           title: a.patientName,
           subtitle: showDoctor
-            ? `دکتر: ${doctor?.name ?? "—"} | ${time}`
-            : time,
+            ? `دکتر: ${doctor?.name ?? "—"} | ${when}`
+            : when,
         };
       })}
       heading="نوبت ها"
