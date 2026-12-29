@@ -291,7 +291,14 @@ export default function App() {
           />
         )}
 
-        {role === "doctor" && <DoctorPage appointments={appointments} />}
+        {role === "doctor" && (
+          <DoctorPage
+            clinics={clinics}
+            doctors={doctors}
+            appointments={appointments}
+            query={query}
+          />
+        )}
       </main>
 
       <Toaster position="top-center" richColors dir="rtl" />

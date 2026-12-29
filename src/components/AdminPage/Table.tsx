@@ -18,8 +18,11 @@ type Props = {
   subtitleLabel?: string;
   onCreate?: () => void;
   onEdit?: (id: number) => void;
-  onDelete: (id: number) => Promise<boolean>;
+  onDelete?: (id: number) => Promise<boolean>;
   getDeleteBlockReason?: (id: number) => string | null;
+  deleteLabel?: string;
+  confirmMessage?: string;
+  successMessage?: string;
 };
 
 export default function Table({
@@ -31,6 +34,9 @@ export default function Table({
   onEdit,
   onDelete,
   getDeleteBlockReason,
+  deleteLabel = "حذف",
+  confirmMessage = "آیا از حذف مطمئن هستید؟",
+  successMessage = "با موفقیت حذف شد.",
 }: Props) {
   const [deleteId, setDeleteId] = useState<number | null>(null);
   return (
@@ -90,44 +96,50 @@ export default function Table({
                     )}
                   </td>
                   <td className="w-20 text-end">
-                    <div className="dropdown dropdown-end text-gray-800">
-                      <div
-                        tabIndex={0}
-                        role="button"
-                        className="w-5 pr-4 pl-10 focus:outline-blue-200 focus:ring-0 focus:border-transparent"
-                      >
-                        <Ellipsis />
+                    {(onEdit || onDelete) && (
+                      <div className="dropdown dropdown-end text-gray-800">
+                        <div
+                          tabIndex={0}
+                          role="button"
+                          className="w-5 pr-4 pl-10 focus:outline-blue-200 focus:ring-0 focus:border-transparent"
+                        >
+                          <Ellipsis />
+                        </div>
+                        <ul
+                          tabIndex={-1}
+                          className="dropdown-content menu rounded-box z-10 w-30 bg-white"
+                        >
+                          {onEdit && (
+                            <li>
+                              <Button
+                                onClick={() => onEdit(item.id)}
+                                className="bg-white text-gray-800 hover:bg-blue-50"
+                              >
+                                <SquarePen className="w-5" />
+                                ویرایش
+                              </Button>
+                            </li>
+                          )}
+                          {onDelete && (
+                            <li>
+                              <Button
+                                onClick={() => {
+                                  const reason = getDeleteBlockReason?.(
+                                    item.id,
+                                  );
+                                  if (reason) toast.error(reason);
+                                  else setDeleteId(item.id);
+                                }}
+                                className="bg-white text-red-500 hover:bg-blue-50"
+                              >
+                                <Trash className="w-5" />
+                                {deleteLabel}
+                              </Button>
+                            </li>
+                          )}
+                        </ul>
                       </div>
-                      <ul
-                        tabIndex={-1}
-                        className="dropdown-content menu rounded-box z-10 w-30 bg-white"
-                      >
-                        {onEdit && (
-                          <li>
-                            <Button
-                              onClick={() => onEdit(item.id)}
-                              className="bg-white text-gray-800 hover:bg-blue-50"
-                            >
-                              <SquarePen className="w-5" />
-                              ویرایش
-                            </Button>
-                          </li>
-                        )}
-                        <li>
-                          <Button
-                            onClick={() => {
-                              const reason = getDeleteBlockReason?.(item.id);
-                              if (reason) toast.error(reason);
-                              else setDeleteId(item.id);
-                            }}
-                            className="bg-white text-red-500 hover:bg-blue-50"
-                          >
-                            <Trash className="w-5" />
-                            حذف
-                          </Button>
-                        </li>
-                      </ul>
-                    </div>
+                    )}
                   </td>
                 </tr>
               ))
@@ -137,11 +149,12 @@ export default function Table({
       </div>
       {deleteId !== null && (
         <ConfirmModal
-          message="آیا از حذف مطمئن هستید؟"
+          message={confirmMessage}
           onConfirm={async () => {
+            if (!onDelete) return;
             const ok = await onDelete(deleteId);
             setDeleteId(null);
-            if (ok) toast.success("با موفقیت حذف شد.", { duration: 3000 });
+            if (ok) toast.success(successMessage, { duration: 3000 });
           }}
           onClose={() => setDeleteId(null)}
         />

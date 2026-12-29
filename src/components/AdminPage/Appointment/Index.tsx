@@ -4,8 +4,9 @@ import Table from "../Table";
 type Props = {
   appointments: Appointment[];
   doctors: Doctor[];
-  onCancel: (id: number) => Promise<boolean>;
+  onCancel?: (id: number) => Promise<boolean>;
   query: string;
+  showDoctor?: boolean;
 };
 
 export default function AppointmentIndex({
@@ -13,6 +14,7 @@ export default function AppointmentIndex({
   doctors,
   onCancel,
   query,
+  showDoctor = true,
 }: Props) {
   const q = query.trim().toLowerCase();
 
@@ -32,17 +34,23 @@ export default function AppointmentIndex({
     <Table
       items={visibleAppointments.map((a) => {
         const doctor = doctors.find((d) => d.id === a.doctorId);
+        const time = `روز: ${a.day} | ساعت: ${a.time}`;
         return {
           id: a.id,
           avatarSrc: "/images.jpg",
           title: a.patientName,
-          subtitle: `دکتر: ${doctor?.name ?? "—"} | روز: ${a.day} | ساعت: ${a.time}`,
+          subtitle: showDoctor
+            ? `دکتر: ${doctor?.name ?? "—"} | ${time}`
+            : time,
         };
       })}
       heading="نوبت ها"
       titleLabel="بیمار"
-      subtitleLabel="پزشک و زمان"
+      subtitleLabel={showDoctor ? "پزشک و زمان" : "زمان"}
       onDelete={onCancel}
+      deleteLabel="لغو نوبت"
+      confirmMessage="آیا از لغو این نوبت مطمئن هستید؟"
+      successMessage="نوبت لغو شد."
     />
   );
 }
