@@ -1,4 +1,5 @@
 import Button from "../../button";
+import { toPersianDigits } from "../../../utils/date";
 
 type Props = {
   times: string[];
@@ -22,7 +23,7 @@ export default function TimeSelector({
         {times.map((t) => (
           <Button
             key={t}
-            text={t}
+            text={toPersianDigits(t)}
             disabled={isTaken(t)}
             onClick={() => onSelectTime(t)}
             className={`disabled:opacity-40 disabled:line-through text-gray-800 ${

@@ -1,4 +1,5 @@
 import type { DaySchedule } from "../../../types";
+import { toPersianDigits } from "../../../utils/date";
 import CheckBox from "../../checkbox";
 
 const allDays = ["شنبه", "یکشنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنجشنبه"];
@@ -65,7 +66,7 @@ export default function ScheduleSelector({ schedule, onChange }: Props) {
             <CheckBox
               checked={schedule.some((s) => s.day === d)}
               onChange={() => toggleDay(d)}
-              className="accent-blue-600 `scheme-light`"
+              className="accent-blue-600 scheme-light"
             />
             {d}
           </label>
@@ -78,18 +79,18 @@ export default function ScheduleSelector({ schedule, onChange }: Props) {
           className="mb-3 rounded border border-blue-300 p-3 text-gray-800"
         >
           <p className="mb-2 font-medium">{s.day} — ساعت‌ها:</p>
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3" dir="ltr">
             {allTimes.map((t) => (
               <label
                 key={t}
-                className="flex items-center gap-2 rounded border border-blue-300 bg-white px-2 py-1"
+                className="flex items-center justify-end gap-2 rounded border border-blue-300 bg-white px-2 py-1"
               >
+                <span className="tabular-nums">{toPersianDigits(t)}</span>
                 <CheckBox
                   checked={s.times.includes(t)}
                   onChange={() => toggleTime(s.day, t)}
-                  className="accent-blue-600 `scheme-light`"
+                  className="accent-blue-600 scheme-light"
                 />
-                {t}
               </label>
             ))}
           </div>
