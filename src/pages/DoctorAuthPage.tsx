@@ -150,7 +150,7 @@ export default function DoctorAuthPage({ clinics = [], onAuthSuccess }: Props) {
             placeholder="نام و نام خانوادگی"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="input input-bordered w-full bg-white text-gray-800"
+            className="text-gray-800 w-full focus:outline-blue-200 focus:ring-0 focus:border-transparent"
             required
           />
         )}
@@ -161,7 +161,7 @@ export default function DoctorAuthPage({ clinics = [], onAuthSuccess }: Props) {
           placeholder="شماره موبایل"
           value={mobile}
           onChange={(e) => setMobile(e.target.value)}
-          className="input input-bordered w-full bg-white text-gray-800 text-right"
+          className="text-gray-800 w-full focus:outline-blue-200 focus:ring-0 focus:border-transparent text-right"
           required
         />
 
@@ -170,7 +170,7 @@ export default function DoctorAuthPage({ clinics = [], onAuthSuccess }: Props) {
           placeholder="رمز عبور"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          className="input input-bordered w-full bg-white text-gray-800"
+          className="text-gray-800 w-full focus:outline-blue-200 focus:ring-0 focus:border-transparent"
           required
         />
 
@@ -181,7 +181,7 @@ export default function DoctorAuthPage({ clinics = [], onAuthSuccess }: Props) {
               placeholder="تخصص (مثلاً قلب و عروق)"
               value={specialty}
               onChange={(e) => setSpecialty(e.target.value)}
-              className="input input-bordered w-full bg-white text-gray-800"
+              className="text-gray-800 w-full focus:outline-blue-200 focus:ring-0 focus:border-transparent"
               required
             />
 
@@ -189,7 +189,7 @@ export default function DoctorAuthPage({ clinics = [], onAuthSuccess }: Props) {
               <Select
                 value={clinicId}
                 onChange={(e) => setClinicId(e.target.value)}
-                className="select select-bordered w-full bg-white text-gray-800"
+                className="text-gray-800 w-full focus:outline-blue-200 focus:ring-0 focus:border-transparent"
               >
                 {clinics.map((c) => (
                   <option key={c.id} value={c.id}>
@@ -206,7 +206,7 @@ export default function DoctorAuthPage({ clinics = [], onAuthSuccess }: Props) {
         <Button
           type="submit"
           disabled={loading}
-          className="w-full bg-indigo-600 text-white hover:bg-indigo-700"
+          className="w-full disabled:opacity-40 bg-blue-300 text-white hover:bg-blue-400"
         >
           {loading ? "در حال پردازش..." : mode === "login" ? "ورود" : "ثبت‌نام"}
         </Button>

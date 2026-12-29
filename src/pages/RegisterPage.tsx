@@ -80,7 +80,7 @@ export default function RegisterPage({ onSuccess }: Props) {
         value={name}
         onChange={(e) => setName(e.target.value)}
         placeholder="نام و نام خانوادگی"
-        className="input input-bordered w-full bg-white text-gray-800"
+        className="text-gray-800 w-full focus:outline-blue-200 focus:ring-0 focus:border-transparent"
       />
 
       <Input
@@ -89,7 +89,7 @@ export default function RegisterPage({ onSuccess }: Props) {
         value={phone}
         onChange={(e) => setPhone(e.target.value)}
         placeholder="شماره موبایل"
-        className="input input-bordered w-full bg-white text-gray-800 text-right"
+        className="text-gray-800 w-full focus:outline-blue-200 focus:ring-0 focus:border-transparent text-right"
       />
 
       <Input
@@ -97,13 +97,13 @@ export default function RegisterPage({ onSuccess }: Props) {
         value={password}
         onChange={(e) => setPassword(e.target.value)}
         placeholder="رمز عبور"
-        className="input input-bordered w-full bg-white text-gray-800"
+        className="text-gray-800 w-full focus:outline-blue-200 focus:ring-0 focus:border-transparent"
       />
 
       <Button
         type="submit"
         disabled={submitting}
-        className="btn btn-primary w-full bg-indigo-600 border-0 hover:bg-indigo-700"
+        className="w-full disabled:opacity-40 bg-blue-300 text-white hover:bg-blue-400"
       >
         {submitting ? "در حال ثبت..." : "ثبت‌نام"}
       </Button>

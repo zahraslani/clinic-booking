@@ -10,7 +10,7 @@ type Props = {
   doctors: Doctor[];
   onAddClinic: (clinic: Clinic) => Promise<boolean>;
   onUpdateClinic: (clinic: Clinic) => Promise<boolean>;
-  onDeleteClinic: (id: number) => void;
+  onDeleteClinic: (id: number) => Promise<boolean>;
   query: string;
 };
 
