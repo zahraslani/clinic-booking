@@ -1,0 +1,71 @@
+import type { Appointment } from "../../types";
+
+const weekdays = [
+  "یکشنبه",
+  "دوشنبه",
+  "سه‌شنبه",
+  "چهارشنبه",
+  "پنجشنبه",
+  "جمعه",
+  "شنبه",
+];
+
+function weekdayName(date: string) {
+  return weekdays[new Date(date + "T00:00:00").getDay()];
+}
+
+type Props = {
+  appointments: Appointment[];
+};
+
+export default function DoctorPage({ appointments }: Props) {
+  const byDay = new Map<string, Appointment[]>();
+  for (const a of appointments) {
+    byDay.set(a.day, [...(byDay.get(a.day) ?? []), a]);
+  }
+  const days = [...byDay.keys()].sort();
+
+  return (
+    <div className="flex flex-col gap-4 text-gray-800">
+      <section className="bg-blue-50 rounded-xl shadow p-4">
+        <h2 className="p-4 text-sm opacity-60 tracking-wide">کلینیک های من</h2>
+        <p className="px-4 pb-4 text-sm opacity-60">به‌زودی...</p>
+      </section>
+
+      <section className="bg-blue-50 rounded-xl shadow p-4">
+        <h2 className="p-4 text-sm opacity-60 tracking-wide">
+          روزهای حضور در هر کلینیک
+        </h2>
+        <p className="px-4 pb-4 text-sm opacity-60">به‌زودی...</p>
+      </section>
+
+      <section className="bg-blue-50 rounded-xl shadow p-4">
+        <h2 className="p-4 text-sm opacity-60 tracking-wide">
+          برنامه ی هفتگی نوبت ها
+        </h2>
+        {days.length === 0 ? (
+          <p className="px-4 pb-4 text-sm opacity-60">نوبتی ثبت نشده.</p>
+        ) : (
+          <div className="flex flex-col gap-3">
+            {days.map((day) => (
+              <div key={day} className="bg-white rounded-xl p-4">
+                <h3 className="font-bold mb-2">
+                  {weekdayName(day)} - {day}
+                </h3>
+                <ul className="flex flex-col gap-1 text-sm">
+                  {[...byDay.get(day)!]
+                    .sort((x, y) => x.time.localeCompare(y.time))
+                    .map((a) => (
+                      <li key={a.id}>
+                        {a.time} - {a.patientName} ({a.phone})
+                      </li>
+                    ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
+    </div>
+  );
+}

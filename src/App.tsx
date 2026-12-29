@@ -22,6 +22,7 @@ import LoginPage from "./pages/LoginPage";
 import AdminPanel from "./pages/AdminPanel/AdminPage";
 import PatientBookingPage from "./pages/PatientPanel/BookingPage";
 import PatientPage from "./pages/PatientPanel/PatientPage";
+import DoctorPage from "./pages/DoctorPanel/DoctorPage";
 import SearchBar from "./components/Search/SearchBar";
 import Button from "./components/button";
 import { LogOut } from "lucide-react";
@@ -290,11 +291,7 @@ export default function App() {
           />
         )}
 
-        {role === "doctor" && (
-          <p className="bg-blue-50 rounded-xl shadow p-6 text-gray-800">
-            صفحه‌ی پزشک به‌زودی اضافه می‌شود.
-          </p>
-        )}
+        {role === "doctor" && <DoctorPage appointments={appointments} />}
       </main>
 
       <Toaster position="top-center" richColors dir="rtl" />
