@@ -11,7 +11,7 @@ const dayMap: Record<string, number> = {
   "جمعه": 5,
 };
 
-const reverseDayMap: Record<number, string> = {
+export const reverseDayMap: Record<number, string> = {
   6: "شنبه",
   0: "یکشنبه",
   1: "دوشنبه",
@@ -194,4 +194,18 @@ export type Slot = {
 export const getAvailableSlots = async (doctorId: number): Promise<Slot[]> => {
   const res = await api.get(`/doctors/${doctorId}/available-slots`);
   return res.data.data.slots;
+};
+
+export type WorkingHour = {
+  id: number;
+  clinic_id: number;
+  clinic_name: string;
+  day_of_week: number;
+  start_time: string;
+  end_time: string;
+};
+
+export const getMyWorkingHours = async (): Promise<WorkingHour[]> => {
+  const res = await api.get("/doctor/working-hours");
+  return res.data.data;
 };
