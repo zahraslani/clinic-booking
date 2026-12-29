@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Toaster, toast } from "sonner";
+import { LogOut } from "lucide-react";
 import type { Appointment, Clinic, Doctor } from "./types";
 import {
   getClinics,
@@ -19,63 +20,111 @@ import {
   cancelAppointment as cancelAppointmentApi,
 } from "./api/appointment";
 import LoginPage from "./pages/LoginPage";
-import AdminPanel from "./pages/AdminPanel/AdminPage";
-import PatientBookingPage from "./pages/PatientPanel/BookingPage";
+import DoctorAuthPage from "./pages/DoctorAuthPage";
+import HomePage from "./pages/HomePage";
+import SearchPage from "./pages/SearchPage";
 import PatientPage from "./pages/PatientPanel/PatientPage";
 import DoctorPage from "./pages/DoctorPanel/DoctorPage";
-import SearchBar from "./components/Search/SearchBar";
+import AdminPanel from "./pages/AdminPanel/AdminPage";
 import Button from "./components/button";
-import { LogOut } from "lucide-react";
 
-type Page = "booking" | "myAppointments" | "admin";
+type Page =
+  | "booking"
+  | "search"
+  | "doctorAuth"
+  | "userAuth"
+  | "myAppointments"
+  | "doctorPanel"
+  | "admin";
+
+type Session = {
+  token: string | null;
+  role: string | null;
+};
+
+function readSession(): Session {
+  return {
+    token: localStorage.getItem("token"),
+    role: localStorage.getItem("role"),
+  };
+}
 
 function tabClass(active: boolean) {
   return active
-    ? "text-blue-400 font-bold bg-blue-100 border-0"
-    : "hover:bg-blue-100 cursor-pointer border-0 bg-blue-50 text-gray-800";
+    ? "text-blue-600 font-bold bg-blue-100 border-0 whitespace-nowrap"
+    : "hover:bg-blue-100 cursor-pointer border-0 bg-blue-50 text-gray-800 whitespace-nowrap";
 }
 
 export default function App() {
-  const [page, setPage] = useState<Page>(() =>
-    localStorage.getItem("role") === "admin" ? "admin" : "booking",
-  );
+  const [session, setSession] = useState<Session>(readSession);
+  const isLoggedIn = Boolean(session.token && session.role);
 
-  const [query, setQuery] = useState("");
-
-  const [isLoggedIn, setIsLoggedIn] = useState(() => {
-    return !!localStorage.getItem("token");
+  const [page, setPage] = useState<Page>(() => {
+    const current = readSession();
+    if (current.role === "admin") return "admin";
+    if (current.role === "doctor") return "doctorPanel";
+    return "booking";
   });
 
-  const [role, setRole] = useState(() => localStorage.getItem("role"));
-
+  const [focusClinicId, setFocusClinicId] = useState<number | null>(null);
   const [clinics, setClinics] = useState<Clinic[]>([]);
-
-  useEffect(() => {
-    if (!isLoggedIn) return;
-    getClinics()
-      .then((data) => setClinics(data))
-      .catch((err) => console.error("خطا در کلینیک‌ها:", err));
-  }, [isLoggedIn]);
-
   const [doctors, setDoctors] = useState<Doctor[]>([]);
-
-  useEffect(() => {
-    if (!isLoggedIn) return;
-    getDoctors()
-      .then((data) => {
-        setDoctors(data);
-      })
-      .catch((err) => console.error("خطا در دکترها:", err));
-  }, [isLoggedIn]);
-
   const [appointments, setAppointments] = useState<Appointment[]>([]);
 
+  function navigateTo(nextPage: Page) {
+    setFocusClinicId(null);
+    setPage(nextPage);
+  }
+
+  function openClinicFromSearch(clinicId: number) {
+    setFocusClinicId(clinicId);
+    setPage("booking");
+  }
+
   useEffect(() => {
-    if (!isLoggedIn) return;
+    getClinics()
+      .then(setClinics)
+      .catch((err) => console.error("خطا در کلینیک‌ها:", err));
+  }, []);
+
+  useEffect(() => {
+    getDoctors()
+      .then(setDoctors)
+      .catch((err) => console.error("خطا در دکترها:", err));
+  }, [session.role]);
+
+  useEffect(() => {
+    if (!isLoggedIn) {
+      setAppointments([]);
+      return;
+    }
+
     getAppointments()
-      .then((data) => setAppointments(data))
+      .then(setAppointments)
       .catch((err) => console.error("خطا در نوبت‌ها:", err));
   }, [isLoggedIn]);
+
+  function handleAuthSuccess() {
+    const nextSession = readSession();
+    setSession(nextSession);
+    setFocusClinicId(null);
+
+    if (nextSession.role === "admin") {
+      setPage("admin");
+    } else if (nextSession.role === "doctor") {
+      setPage("doctorPanel");
+    } else {
+      setPage("booking");
+    }
+  }
+
+  function logout() {
+    localStorage.removeItem("token");
+    localStorage.removeItem("role");
+    setSession({ token: null, role: null });
+    setAppointments([]);
+    navigateTo("booking");
+  }
 
   async function addClinic(newClinic: Clinic): Promise<boolean> {
     try {
@@ -153,6 +202,12 @@ export default function App() {
   }
 
   async function addAppointment(newAppointment: Appointment): Promise<boolean> {
+    if (!isLoggedIn) {
+      toast.error("لطفاً اول وارد حساب کاربری شوید.");
+      navigateTo("userAuth");
+      return false;
+    }
+
     try {
       await createAppointment(newAppointment);
       const fresh = await getAppointments();
@@ -178,104 +233,140 @@ export default function App() {
     }
   }
 
-  function logout() {
-    localStorage.removeItem("token");
-    localStorage.removeItem("role");
-    setRole(null);
-    setClinics([]);
-    setDoctors([]);
-    setAppointments([]);
-    setPage("booking");
-    setIsLoggedIn(false);
-  }
-
-  if (!isLoggedIn || !role) {
-    return (
-      <LoginPage
-        onLogin={() => {
-          const newRole = localStorage.getItem("role");
-          setRole(newRole);
-          setPage(newRole === "admin" ? "admin" : "booking");
-          setIsLoggedIn(true);
-        }}
-      />
-    );
-  }
-
   return (
-    <div className="min-h-screen bg-blue-200">
-      <header className="bg-blue-200 shadow-sm mb-4 px-4 py-3 w-full text-gray-800">
-        <div className="w-full bg-blue-50 mb-3 p-5 rounded-xl max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
-          <div className="flex-1 flex justify-center sm:justify-start">
-            <h1 className="text-base sm:text-xl font-bold whitespace-nowrap">
-              سامانه نوبت دهی آنلاین
-            </h1>
-          </div>
+    <div className="min-h-screen bg-blue-200" dir="rtl">
+      <header className="bg-blue-50 shadow-sm mb-4 w-full text-gray-800">
+        <div className="max-w-6xl mx-auto px-4 py-4 flex flex-col lg:flex-row items-center justify-between gap-3">
+          <button
+            type="button"
+            onClick={() => navigateTo("booking")}
+            className="text-base sm:text-xl font-bold whitespace-nowrap cursor-pointer"
+          >
+            سامانه نوبت دهی آنلاین
+          </button>
 
-          <nav className="flex-1 flex justify-center">
-            {role === "patient" && (
-              <ul className="menu menu-horizontal px-1 gap-3">
-                <li>
-                  <Button
-                    onClick={() => setPage("booking")}
-                    className={tabClass(page === "booking")}
-                  >
-                    نوبت دهی
-                  </Button>
-                </li>
-                <li>
-                  <Button
-                    onClick={() => setPage("myAppointments")}
-                    className={tabClass(page === "myAppointments")}
-                  >
-                    نوبت های من
-                  </Button>
-                </li>
-              </ul>
+          <nav className="flex flex-wrap justify-center gap-2">
+            {!isLoggedIn && (
+              <Button
+                onClick={() => navigateTo("doctorAuth")}
+                className={tabClass(page === "doctorAuth")}
+              >
+                ورود / ثبت‌نام پزشک
+              </Button>
+            )}
+
+            <Button
+              onClick={() => navigateTo("booking")}
+              className={tabClass(page === "booking")}
+            >
+              نوبت‌دهی
+            </Button>
+
+            <Button
+              onClick={() => navigateTo("search")}
+              className={tabClass(page === "search")}
+            >
+              جستجو
+            </Button>
+
+            {isLoggedIn && session.role === "patient" && (
+              <Button
+                onClick={() => navigateTo("myAppointments")}
+                className={tabClass(page === "myAppointments")}
+              >
+                نوبت‌های من
+              </Button>
+            )}
+
+            {isLoggedIn && session.role === "doctor" && (
+              <Button
+                onClick={() => navigateTo("doctorPanel")}
+                className={tabClass(page === "doctorPanel")}
+              >
+                پنل پزشک
+              </Button>
+            )}
+
+            {isLoggedIn && session.role === "admin" && (
+              <Button
+                onClick={() => navigateTo("admin")}
+                className={tabClass(page === "admin")}
+              >
+                پنل ادمین
+              </Button>
             )}
           </nav>
 
-          <div className="w-full sm:flex-1">
-            <SearchBar
-              value={query}
-              onChange={setQuery}
-              placeholder="جستجو ..."
-            />
-          </div>
-          <div>
+          {!isLoggedIn && (
+            <Button
+              onClick={() => navigateTo("userAuth")}
+              className={tabClass(page === "userAuth")}
+            >
+              ورود / ثبت‌نام کاربر
+            </Button>
+          )}
+
+          {isLoggedIn && (
             <Button
               onClick={logout}
-              className="hover:bg-blue-100 cursor-pointer border-0 bg-blue-50 text-gray-800"
+              className="hover:bg-blue-100 cursor-pointer border-0 bg-blue-50 text-gray-800 whitespace-nowrap"
             >
               خروج
               <LogOut className="text-red-600" />
             </Button>
-          </div>
+          )}
         </div>
       </header>
 
       <main className="mx-auto max-w-5xl px-4 pb-8">
-        {role === "patient" && page === "booking" && (
-          <PatientBookingPage
+        {page === "booking" && (
+          <HomePage
+            key={focusClinicId ?? "all"}
             clinics={clinics}
             doctors={doctors}
             appointments={appointments}
             onAddAppointment={addAppointment}
-            query={query}
-            onClearQuery={() => setQuery("")}
+            focusClinicId={focusClinicId}
           />
         )}
 
-        {role === "patient" && page === "myAppointments" && (
-          <PatientPage
+        {page === "search" && (
+          <SearchPage
+            clinics={clinics}
             doctors={doctors}
             appointments={appointments}
-            onCancel={cancelAppointment}
-            query={query}
+            onAddAppointment={addAppointment}
+            onSelectClinic={openClinicFromSearch}
           />
         )}
 
-        {role === "admin" && (
+        {page === "doctorAuth" && (
+          <DoctorAuthPage clinics={clinics} onAuthSuccess={handleAuthSuccess} />
+        )}
+
+        {page === "userAuth" && <LoginPage onLogin={handleAuthSuccess} />}
+
+        {page === "myAppointments" &&
+          isLoggedIn &&
+          session.role === "patient" && (
+            <PatientPage
+              doctors={doctors}
+              appointments={appointments}
+              onCancel={cancelAppointment}
+              query=""
+            />
+          )}
+
+        {page === "doctorPanel" && isLoggedIn && session.role === "doctor" && (
+          <DoctorPage
+            clinics={clinics}
+            doctors={doctors}
+            appointments={appointments}
+            query=""
+          />
+        )}
+
+        {page === "admin" && isLoggedIn && session.role === "admin" && (
           <AdminPanel
             clinics={clinics}
             doctors={doctors}
@@ -287,16 +378,7 @@ export default function App() {
             onUpdateDoctor={updateDoctor}
             onDeleteDoctor={deleteDoctor}
             onCancel={cancelAppointment}
-            query={query}
-          />
-        )}
-
-        {role === "doctor" && (
-          <DoctorPage
-            clinics={clinics}
-            doctors={doctors}
-            appointments={appointments}
-            query={query}
+            query=""
           />
         )}
       </main>
