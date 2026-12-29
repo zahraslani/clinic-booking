@@ -7,20 +7,7 @@ import DaySelector from "./DaySelector";
 import TimeSelector from "./TimeSelector";
 import PatientForm from "./PatientForm";
 import { getAvailableSlots, type Slot } from "../../../api/doctor";
-
-function dateToPersianDay(dateStr: string): string {
-  const days = [
-    "یکشنبه",
-    "دوشنبه",
-    "سه‌شنبه",
-    "چهارشنبه",
-    "پنجشنبه",
-    "جمعه",
-    "شنبه",
-  ];
-  const d = new Date(dateStr + "T00:00:00");
-  return days[d.getDay()];
-}
+import { dateToPersianDay, toJalali } from "../../../utils/date";
 
 type Props = {
   doctor: Doctor;
@@ -56,10 +43,12 @@ export default function BookingModal({
       .finally(() => setLoadingSlots(false));
   }, [doctor.id]);
 
-  const days = [...new Set(slots.map((s) => s.slot_date))].map((date) => ({
-    value: date,
-    label: dateToPersianDay(date),
-  }));
+  const days = [...new Set(slots.map((s) => s.slot_date))]
+    .sort()
+    .map((date) => ({
+      value: date,
+      label: `${dateToPersianDay(date)} ${toJalali(date)}`,
+    }));
 
   const isDirty = Boolean(day || time || patientName.trim() || phone.trim());
 
