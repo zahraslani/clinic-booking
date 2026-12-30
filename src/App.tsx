@@ -1,3 +1,4 @@
+import DoctorProfilePage from "./pages/DoctorPanel/DoctorProfilePage";
 import { useEffect, useState, type ReactNode } from "react";
 import {
   Navigate,
@@ -8,7 +9,7 @@ import {
   useSearchParams,
 } from "react-router-dom";
 import { Toaster, toast } from "sonner";
-import { LogOut } from "lucide-react";
+import { LogOut, User } from "lucide-react";
 import type { Appointment, Clinic, Doctor } from "./types";
 import {
   getClinics,
@@ -357,15 +358,28 @@ export default function App() {
             </Button>
           )}
 
-          {isLoggedIn && (
-            <Button
-              onClick={logout}
-              className="hover:bg-blue-100 cursor-pointer border-0 bg-blue-50 text-gray-800 whitespace-nowrap"
-            >
-              خروج
-              <LogOut className="text-red-600" />
-            </Button>
-          )}
+          <div className="flex items-center gap-2 shrink-0">
+            {isDoctor && (
+              <Button
+                type="button"
+                onClick={() => navigate("/doctor/profile")}
+                aria-label="اطلاعات پزشک"
+                className={tabClass(pathname === "/doctor/profile")}
+              >
+                <User className="w-5 h-5" />
+              </Button>
+            )}
+
+            {isLoggedIn && (
+              <Button
+                onClick={logout}
+                className="hover:bg-blue-100 cursor-pointer border-0 bg-blue-50 text-gray-800 whitespace-nowrap"
+              >
+                خروج
+                <LogOut className="text-red-600" />
+              </Button>
+            )}
+          </div>
         </div>
       </header>
 
@@ -454,6 +468,18 @@ export default function App() {
                   doctors={doctors}
                   appointments={appointments}
                   query=""
+                />
+              </RequireRole>
+            }
+          />
+          <Route
+            path="/doctor/profile"
+            element={
+              <RequireRole allowed="doctor" role={session.role}>
+                <DoctorProfilePage
+                  doctors={doctors}
+                  clinics={clinics}
+                  onUpdateDoctor={updateDoctor}
                 />
               </RequireRole>
             }

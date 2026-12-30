@@ -1,5 +1,5 @@
 import api from "./client";
-import type { Doctor } from "../types";
+import type { DaySchedule, Doctor } from "../types";
 
 const dayMap: Record<string, number> = {
   "شنبه": 6,
@@ -48,6 +48,32 @@ function extractRange(times: string[]): { start: string; end: string } {
   return { start, end };
 }
 
+export type Slot = {
+  id: number;
+  slot_date: string;
+  start_time: string;
+  end_time: string;
+  status: string;
+};
+
+export type WorkingHour = {
+  id: number;
+  clinic_id: number;
+  clinic_name: string;
+  day_of_week: number;
+  start_time: string;
+  end_time: string;
+};
+
+export function mapWorkingHoursToSchedule(
+  workingHours: WorkingHour[] = [],
+): DaySchedule[] {
+  return workingHours.map((w) => ({
+    day: reverseDayMap[w.day_of_week] ?? String(w.day_of_week),
+    times: generateTimes(w.start_time, w.end_time),
+  }));
+}
+
 function mapDoctor(d: any, workingHours: any[] = []): Doctor {
   return {
     id: d.id,
@@ -55,6 +81,7 @@ function mapDoctor(d: any, workingHours: any[] = []): Doctor {
     code: d.medical_license_number,
     name: d.name,
     specialty: d.specialty,
+    mobile: d.mobile,
     schedule: workingHours.map((w) => ({
       day: reverseDayMap[w.day_of_week] ?? String(w.day_of_week),
       times: generateTimes(w.start_time, w.end_time),
@@ -62,11 +89,35 @@ function mapDoctor(d: any, workingHours: any[] = []): Doctor {
   };
 }
 
+export const getMyWorkingHours = async (): Promise<WorkingHour[]> => {
+  const res = await api.get("/doctor/working-hours");
+  return res.data.data;
+};
+
 export const getDoctors = async (): Promise<Doctor[]> => {
   const res = await api.get("/doctors");
   const doctors = res.data.data;
+  const role = localStorage.getItem("role");
 
-  if (localStorage.getItem("role") !== "admin") {
+  if (role === "doctor") {
+    let myHours: WorkingHour[] = [];
+    try {
+      myHours = await getMyWorkingHours();
+    } catch {
+      myHours = [];
+    }
+
+    return doctors.map((d: any) => {
+      const mapped = mapDoctor(d);
+      const filtered = myHours.filter((w) => w.clinic_id === d.clinic_id);
+      return {
+        ...mapped,
+        schedule: filtered.length ? mapWorkingHoursToSchedule(filtered) : [],
+      };
+    });
+  }
+
+  if (role !== "admin") {
     return doctors.map((d: any) => mapDoctor(d));
   }
 
@@ -113,8 +164,8 @@ async function generateSlotsForNextDays(doctorId: number, days = 7) {
 export const createDoctor = async (data: Doctor) => {
   const res = await api.post("/doctors", {
     name: data.name,
-    mobile: randomMobile(),
-    password: import.meta.env.VITE_DOCTOR_PASSWORD,
+    mobile: data.mobile?.trim() || randomMobile(),
+    password: data.password?.trim() || import.meta.env.VITE_DOCTOR_PASSWORD,
     clinic_id: data.clinicId,
     specialty: data.specialty,
     medical_license_number: data.code,
@@ -183,29 +234,7 @@ export const setDoctorActive = async (id: number, isActive: boolean) => {
   return res.data.data;
 };
 
-export type Slot = {
-  id: number;
-  slot_date: string;
-  start_time: string;
-  end_time: string;
-  status: string;
-};
-
 export const getAvailableSlots = async (doctorId: number): Promise<Slot[]> => {
   const res = await api.get(`/doctors/${doctorId}/available-slots`);
   return res.data.data.slots;
-};
-
-export type WorkingHour = {
-  id: number;
-  clinic_id: number;
-  clinic_name: string;
-  day_of_week: number;
-  start_time: string;
-  end_time: string;
-};
-
-export const getMyWorkingHours = async (): Promise<WorkingHour[]> => {
-  const res = await api.get("/doctor/working-hours");
-  return res.data.data;
 };
