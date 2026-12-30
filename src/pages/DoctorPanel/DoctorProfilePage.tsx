@@ -174,6 +174,7 @@ export default function DoctorProfilePage({
           doctor={doctorWithSchedule}
           clinics={clinics}
           canEditSchedule={false}
+          disabledFields={["code", "specialty", "clinicId"]}
           onSubmit={handleSave}
           onClose={() => setIsEditing(false)}
         />

@@ -1,6 +1,6 @@
-import Input from "../../input";
-import Select from "../../select";
 import type { Clinic } from "../../../types";
+
+export type DoctorFormField = "code" | "name" | "specialty" | "clinicId";
 
 type Props = {
   code: string;
@@ -8,6 +8,7 @@ type Props = {
   specialty: string;
   clinicId: number;
   clinics: Clinic[];
+  disabledFields?: DoctorFormField[];
   onChangeCode: (value: string) => void;
   onChangeName: (value: string) => void;
   onChangeSpecialty: (value: string) => void;
@@ -20,42 +21,58 @@ export default function DoctorFormFields({
   specialty,
   clinicId,
   clinics,
+  disabledFields = [],
   onChangeCode,
   onChangeName,
   onChangeSpecialty,
   onChangeClinicId,
 }: Props) {
+  const isDisabled = (field: DoctorFormField) => disabledFields.includes(field);
+
   return (
     <>
-      <Input
-        className="mb-2 w-full input focus:outline-blue-200 focus:ring-0 focus:border-transparent text-gray-800"
-        placeholder="کد نظام پزشکی"
+      <input
+        type="text"
         value={code}
+        disabled={isDisabled("code")}
         onChange={(e) => onChangeCode(e.target.value)}
+        placeholder="کد نظام پزشکی"
+        className="input input-bordered w-full bg-white disabled:bg-gray-100 disabled:text-gray-500 disabled:cursor-not-allowed"
+        required
       />
-      <Input
-        className="mb-2 w-full input focus:outline-blue-200 focus:ring-0 focus:border-transparent text-gray-800"
-        placeholder="نام"
+
+      <input
+        type="text"
         value={name}
+        disabled={isDisabled("name")}
         onChange={(e) => onChangeName(e.target.value)}
+        placeholder="نام پزشک"
+        className="input input-bordered w-full bg-white disabled:bg-gray-100 disabled:text-gray-500 disabled:cursor-not-allowed"
+        required
       />
-      <Input
-        className="mb-2 w-full input focus:outline-blue-200 focus:ring-0 focus:border-transparent text-gray-800"
-        placeholder="تخصص"
+
+      <input
+        type="text"
         value={specialty}
+        disabled={isDisabled("specialty")}
         onChange={(e) => onChangeSpecialty(e.target.value)}
+        placeholder="تخصص"
+        className="input input-bordered w-full bg-white disabled:bg-gray-100 disabled:text-gray-500 disabled:cursor-not-allowed"
+        required
       />
-      <Select
+
+      <select
         value={clinicId}
+        disabled={isDisabled("clinicId")}
         onChange={(e) => onChangeClinicId(Number(e.target.value))}
-        className=" focus:outline-0! focus:ring-0! focus:border-none! text-gray-800"
+        className="select select-bordered w-full bg-white disabled:bg-gray-100 disabled:text-gray-500 disabled:cursor-not-allowed"
       >
-        {clinics.map((c) => (
-          <option key={c.id} value={c.id}>
-            {c.name}
+        {clinics.map((clinic) => (
+          <option key={clinic.id} value={clinic.id}>
+            {clinic.name}
           </option>
         ))}
-      </Select>
+      </select>
     </>
   );
 }

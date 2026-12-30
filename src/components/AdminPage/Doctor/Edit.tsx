@@ -7,10 +7,13 @@ import ConfirmModal from "../../Modal/ConfirmModal";
 import DoctorFormFields from "./DoctorFormFields";
 import ScheduleSelector from "./ScheduleSelector";
 
+export type EditableField = "code" | "name" | "specialty" | "clinicId";
+
 type Props = {
   doctor: Doctor;
   clinics: Clinic[];
   canEditSchedule?: boolean;
+  disabledFields?: EditableField[];
   onSubmit: (doctor: Doctor) => void | Promise<void>;
   onClose: () => void;
 };
@@ -19,6 +22,7 @@ export default function DoctorEdit({
   doctor,
   clinics,
   canEditSchedule = true,
+  disabledFields = [],
   onSubmit,
   onClose,
 }: Props) {
@@ -32,15 +36,17 @@ export default function DoctorEdit({
   const [pendingDoctor, setPendingDoctor] = useState<Doctor | null>(null);
   const [showCloseConfirm, setShowCloseConfirm] = useState(false);
 
+  const isDisabled = (field: EditableField) => disabledFields.includes(field);
+
   const scheduleChanged =
     canEditSchedule &&
     JSON.stringify(schedule) !== JSON.stringify(doctor.schedule);
 
   const isDirty =
-    code !== doctor.code ||
-    name !== doctor.name ||
-    specialty !== doctor.specialty ||
-    clinicId !== doctor.clinicId ||
+    (!isDisabled("code") && code !== doctor.code) ||
+    (!isDisabled("name") && name !== doctor.name) ||
+    (!isDisabled("specialty") && specialty !== doctor.specialty) ||
+    (!isDisabled("clinicId") && clinicId !== doctor.clinicId) ||
     scheduleChanged;
 
   const isValid =
@@ -53,10 +59,10 @@ export default function DoctorEdit({
     e.preventDefault();
     setPendingDoctor({
       ...doctor,
-      clinicId,
-      code: code.trim(),
-      name: name.trim(),
-      specialty: specialty.trim(),
+      clinicId: isDisabled("clinicId") ? doctor.clinicId : clinicId,
+      code: isDisabled("code") ? doctor.code : code.trim(),
+      name: isDisabled("name") ? doctor.name : name.trim(),
+      specialty: isDisabled("specialty") ? doctor.specialty : specialty.trim(),
       schedule: canEditSchedule
         ? schedule.map((s) => ({ ...s, times: [...s.times] }))
         : doctor.schedule.map((s) => ({ ...s, times: [...s.times] })),
@@ -78,10 +84,15 @@ export default function DoctorEdit({
             specialty={specialty}
             clinicId={clinicId}
             clinics={clinics}
-            onChangeCode={setCode}
-            onChangeName={setName}
-            onChangeSpecialty={setSpecialty}
-            onChangeClinicId={setClinicId}
+            disabledFields={disabledFields}
+            onChangeCode={(val) => !isDisabled("code") && setCode(val)}
+            onChangeName={(val) => !isDisabled("name") && setName(val)}
+            onChangeSpecialty={(val) =>
+              !isDisabled("specialty") && setSpecialty(val)
+            }
+            onChangeClinicId={(val) =>
+              !isDisabled("clinicId") && setClinicId(val)
+            }
           />
 
           {canEditSchedule && (
