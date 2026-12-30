@@ -10,6 +10,7 @@ import ScheduleSelector from "./ScheduleSelector";
 type Props = {
   doctor: Doctor;
   clinics: Clinic[];
+  canEditSchedule?: boolean;
   onSubmit: (doctor: Doctor) => void | Promise<void>;
   onClose: () => void;
 };
@@ -17,6 +18,7 @@ type Props = {
 export default function DoctorEdit({
   doctor,
   clinics,
+  canEditSchedule = true,
   onSubmit,
   onClose,
 }: Props) {
@@ -30,12 +32,16 @@ export default function DoctorEdit({
   const [pendingDoctor, setPendingDoctor] = useState<Doctor | null>(null);
   const [showCloseConfirm, setShowCloseConfirm] = useState(false);
 
+  const scheduleChanged =
+    canEditSchedule &&
+    JSON.stringify(schedule) !== JSON.stringify(doctor.schedule);
+
   const isDirty =
     code !== doctor.code ||
     name !== doctor.name ||
     specialty !== doctor.specialty ||
     clinicId !== doctor.clinicId ||
-    JSON.stringify(schedule) !== JSON.stringify(doctor.schedule);
+    scheduleChanged;
 
   const isValid =
     isDirty &&
@@ -51,7 +57,9 @@ export default function DoctorEdit({
       code: code.trim(),
       name: name.trim(),
       specialty: specialty.trim(),
-      schedule: schedule.map((s) => ({ ...s, times: [...s.times] })),
+      schedule: canEditSchedule
+        ? schedule.map((s) => ({ ...s, times: [...s.times] }))
+        : doctor.schedule.map((s) => ({ ...s, times: [...s.times] })),
     });
   }
 
@@ -76,8 +84,12 @@ export default function DoctorEdit({
             onChangeClinicId={setClinicId}
           />
 
-          <p className="mt-2 text-gray-800">روزها و ساعت‌ها:</p>
-          <ScheduleSelector schedule={schedule} onChange={setSchedule} />
+          {canEditSchedule && (
+            <>
+              <p className="mt-2 text-gray-800">روزها و ساعت‌ها:</p>
+              <ScheduleSelector schedule={schedule} onChange={setSchedule} />
+            </>
+          )}
 
           <Button
             type="submit"

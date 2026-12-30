@@ -3,7 +3,7 @@ import { Calendar, Clock, Pencil } from "lucide-react";
 import { toast } from "sonner";
 import type { Clinic, DaySchedule, Doctor } from "../../types";
 import { getMyWorkingHours, mapWorkingHoursToSchedule } from "../../api/doctor";
-import { toPersianDigits } from "../../utils/date"; // مسیر فایل date را مطابق پروژه چک کن
+import { toPersianDigits } from "../../utils/date";
 import DoctorEdit from "../../components/AdminPage/Doctor/Edit";
 
 type Props = {
@@ -173,6 +173,7 @@ export default function DoctorProfilePage({
         <DoctorEdit
           doctor={doctorWithSchedule}
           clinics={clinics}
+          canEditSchedule={false}
           onSubmit={handleSave}
           onClose={() => setIsEditing(false)}
         />

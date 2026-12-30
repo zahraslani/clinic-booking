@@ -194,26 +194,23 @@ export const createDoctor = async (data: Doctor) => {
   return created;
 };
 
-export const updateDoctor = async (id: number, data: Doctor) => {
-  const res = await api.put(`/doctors/${id}`, {
-    name: data.name,
-    specialty: data.specialty,
-    medical_license_number: data.code,
-    clinic_id: data.clinicId,
-  });
-
-  const whRes = await api.get(`/doctors/${id}/working-hours`);
+async function syncWorkingHours(
+  doctorId: number,
+  schedule: DaySchedule[] | undefined,
+) {
+  const hoursUrl = `/doctors/${doctorId}/working-hours`;
+  const whRes = await api.get(hoursUrl);
   const oldHours = whRes.data.data ?? [];
   for (const wh of oldHours) {
     await api.delete(`/working-hours/${wh.id}`);
   }
 
-  if (data.schedule?.length) {
-    for (const day of data.schedule) {
+  if (schedule?.length) {
+    for (const day of schedule) {
       if (day.times.length === 0) continue;
       const { start, end } = extractRange(day.times);
       const dayOfWeek = dayMap[day.day] ?? Number(day.day);
-      await api.post(`/doctors/${id}/working-hours`, {
+      await api.post(hoursUrl, {
         day_of_week: dayOfWeek,
         start_time: start,
         end_time: end,
@@ -221,10 +218,39 @@ export const updateDoctor = async (id: number, data: Doctor) => {
       });
     }
   }
+}
 
+export const updateDoctor = async (id: number, data: Doctor) => {
+  const role = localStorage.getItem("role");
+  const isDoctorRole = role === "doctor";
+
+  const profilePayload = {
+    name: data.name,
+    specialty: data.specialty,
+    medical_license_number: data.code,
+    clinic_id: data.clinicId,
+  };
+
+  let profileData: any = profilePayload;
+
+  if (isDoctorRole) {
+    try {
+      const res = await api.put("/doctor/profile", profilePayload);
+      profileData = res.data.data ?? profileData;
+    } catch {
+      const res = await api.put(`/doctors/${id}`, profilePayload);
+      profileData = res.data.data ?? profileData;
+    }
+    return profileData;
+  }
+
+  const res = await api.put(`/doctors/${id}`, profilePayload);
+  profileData = res.data.data ?? profileData;
+
+  await syncWorkingHours(id, data.schedule);
   await generateSlotsForNextDays(id, 7);
 
-  return res.data.data;
+  return profileData;
 };
 
 export const setDoctorActive = async (id: number, isActive: boolean) => {
