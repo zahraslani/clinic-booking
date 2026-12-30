@@ -101,6 +101,7 @@ export default function App() {
   const [session, setSession] = useState<Session>(readSession);
   const isLoggedIn = Boolean(session.token && session.role);
   const isDoctor = isLoggedIn && session.role === "doctor";
+  const isAdmin = isLoggedIn && session.role === "admin";
 
   const [clinics, setClinics] = useState<Clinic[]>([]);
   const [doctors, setDoctors] = useState<Doctor[]>([]);
@@ -130,7 +131,6 @@ export default function App() {
       .catch((err) => console.error("خطا در نوبت‌ها:", err));
   }, [isLoggedIn]);
 
-  // اگر کاربر از مسیر ورود بیرون رفت، اطلاعات نوبت نیمه‌کاره پاک می‌شود
   useEffect(() => {
     if (!bookingDraft) return;
     if (pathname === "/login") return;
@@ -280,6 +280,7 @@ export default function App() {
 
   const draftAppointment = bookingDraft?.appointment ?? null;
   const clearDraft = () => setBookingDraft(null);
+  const homePath = isAdmin ? "/admin" : isDoctor ? "/doctor" : "/";
 
   return (
     <div className="min-h-screen bg-blue-200" dir="rtl">
@@ -287,14 +288,23 @@ export default function App() {
         <div className="max-w-6xl mx-auto px-4 py-4 flex flex-col lg:flex-row items-center justify-between gap-3">
           <button
             type="button"
-            onClick={() => navigate(isDoctor ? "/doctor" : "/")}
+            onClick={() => navigate(homePath)}
             className="text-base sm:text-xl font-bold whitespace-nowrap cursor-pointer"
           >
             سامانه نوبت دهی آنلاین
           </button>
 
           <nav className="flex flex-wrap justify-center gap-2">
-            {!isDoctor && (
+            {isAdmin && (
+              <Button
+                onClick={() => navigate("/admin")}
+                className={tabClass(pathname === "/admin")}
+              >
+                پنل من
+              </Button>
+            )}
+
+            {!isDoctor && !isAdmin && (
               <Button
                 onClick={() => navigate("/")}
                 className={tabClass(pathname === "/")}
@@ -321,13 +331,6 @@ export default function App() {
               </Button>
             )}
 
-            <Button
-              onClick={() => navigate("/search")}
-              className={tabClass(pathname === "/search")}
-            >
-              جستجو
-            </Button>
-
             {isLoggedIn && session.role === "patient" && (
               <Button
                 onClick={() => navigate("/my-appointments")}
@@ -337,14 +340,12 @@ export default function App() {
               </Button>
             )}
 
-            {isLoggedIn && session.role === "admin" && (
-              <Button
-                onClick={() => navigate("/admin")}
-                className={tabClass(pathname === "/admin")}
-              >
-                پنل ادمین
-              </Button>
-            )}
+            <Button
+              onClick={() => navigate("/search")}
+              className={tabClass(pathname === "/search")}
+            >
+              جستجو
+            </Button>
           </nav>
 
           {!isLoggedIn && (
@@ -373,7 +374,9 @@ export default function App() {
           <Route
             path="/"
             element={
-              isDoctor ? (
+              isAdmin ? (
+                <Navigate to="/admin" replace />
+              ) : isDoctor ? (
                 <Navigate to="/doctor" replace />
               ) : (
                 <HomeRoute
@@ -407,7 +410,7 @@ export default function App() {
             path="/login"
             element={
               isLoggedIn ? (
-                <Navigate to="/" replace />
+                <Navigate to={homePath} replace />
               ) : (
                 <LoginPage onLogin={handleAuthSuccess} />
               )
@@ -418,7 +421,7 @@ export default function App() {
             path="/doctor-auth"
             element={
               isLoggedIn ? (
-                <Navigate to="/" replace />
+                <Navigate to={homePath} replace />
               ) : (
                 <DoctorAuthPage
                   clinics={clinics}
@@ -477,7 +480,7 @@ export default function App() {
             }
           />
 
-          <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="*" element={<Navigate to={homePath} replace />} />
         </Routes>
       </main>
 
