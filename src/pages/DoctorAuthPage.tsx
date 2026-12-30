@@ -26,6 +26,11 @@ export default function DoctorAuthPage({ clinics = [], onAuthSuccess }: Props) {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
+  function switchMode(next: Mode) {
+    setMode(next);
+    setError("");
+  }
+
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     setError("");
@@ -47,20 +52,31 @@ export default function DoctorAuthPage({ clinics = [], onAuthSuccess }: Props) {
         await login(cleanMobile, password);
         toast.success("ورود پزشک با موفقیت انجام شد.");
         onAuthSuccess();
-      } else {
-        const payload: RegisterPayload = {
-          role: "doctor",
-          name: name.trim(),
-          mobile: cleanMobile,
-          password,
-          specialty: specialty.trim(),
-          clinicId: clinicId ? Number(clinicId) : undefined,
-        };
-        await register(payload);
-        toast.success("ثبت‌نام پزشک انجام شد. اکنون وارد شوید.");
+        return;
+      }
+
+      const payload: RegisterPayload = {
+        role: "doctor",
+        name: name.trim(),
+        mobile: cleanMobile,
+        password,
+        specialty: specialty.trim(),
+        clinicId: clinicId ? Number(clinicId) : undefined,
+      };
+      await register(payload);
+
+      try {
+        await login(cleanMobile, password);
+      } catch (loginErr) {
+        console.error("ورود خودکار بعد از ثبت‌نام انجام نشد:", loginErr);
+        toast.success("ثبت‌نام انجام شد. لطفاً وارد شوید.");
         setMode("login");
         setPassword("");
+        return;
       }
+
+      toast.success("ثبت‌نام پزشک انجام شد.");
+      onAuthSuccess();
     } catch (err) {
       console.error("خطا در احراز هویت پزشک:", err);
 
@@ -108,37 +124,6 @@ export default function DoctorAuthPage({ clinics = [], onAuthSuccess }: Props) {
       className="mx-auto max-w-sm rounded-xl bg-blue-50 p-8 shadow flex flex-col gap-4"
       dir="rtl"
     >
-      <div className="grid grid-cols-2 gap-2 rounded-lg bg-blue-100 p-1">
-        <Button
-          type="button"
-          onClick={() => {
-            setMode("login");
-            setError("");
-          }}
-          className={`rounded-md py-1.5 text-sm font-semibold transition cursor-pointer ${
-            mode === "login"
-              ? "bg-white text-gray-800 shadow-sm"
-              : "text-gray-600 hover:text-gray-800"
-          }`}
-        >
-          ورود پزشک
-        </Button>
-        <Button
-          type="button"
-          onClick={() => {
-            setMode("register");
-            setError("");
-          }}
-          className={`rounded-md py-1.5 text-sm font-semibold transition cursor-pointer ${
-            mode === "register"
-              ? "bg-white text-gray-800 shadow-sm"
-              : "text-gray-600 hover:text-gray-800"
-          }`}
-        >
-          ثبت‌نام پزشک
-        </Button>
-      </div>
-
       <h1 className="text-xl font-bold text-center text-gray-800">
         {mode === "login" ? "ورود پزشک" : "ثبت‌نام پزشک"}
       </h1>
@@ -203,13 +188,28 @@ export default function DoctorAuthPage({ clinics = [], onAuthSuccess }: Props) {
 
         {error && <p className="text-sm text-red-500">{error}</p>}
 
-        <Button
-          type="submit"
-          disabled={loading}
-          className="w-full disabled:opacity-40 bg-blue-300 text-white hover:bg-blue-400"
-        >
-          {loading ? "در حال پردازش..." : mode === "login" ? "ورود" : "ثبت‌نام"}
-        </Button>
+        <div className="flex gap-2">
+          <Button
+            type="submit"
+            disabled={loading}
+            className="flex-1 disabled:opacity-40 bg-blue-300 text-white hover:bg-blue-400"
+          >
+            {loading
+              ? "در حال پردازش..."
+              : mode === "login"
+                ? "ورود"
+                : "ثبت‌نام"}
+          </Button>
+
+          <Button
+            type="button"
+            disabled={loading}
+            onClick={() => switchMode(mode === "login" ? "register" : "login")}
+            className="flex-1 disabled:opacity-40 bg-white text-gray-800 hover:bg-blue-100"
+          >
+            {mode === "login" ? "ثبت‌نام" : "بازگشت به ورود"}
+          </Button>
+        </div>
       </form>
     </div>
   );
