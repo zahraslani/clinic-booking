@@ -11,6 +11,8 @@ export type Doctor = {
   name: string;
   specialty: string;
   schedule: DaySchedule[];
+  mobile?: string;
+  password?: string;
 };
 
 export type DaySchedule = {

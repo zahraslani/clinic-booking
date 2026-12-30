@@ -100,6 +100,7 @@ export default function App() {
 
   const [session, setSession] = useState<Session>(readSession);
   const isLoggedIn = Boolean(session.token && session.role);
+  const isDoctor = isLoggedIn && session.role === "doctor";
 
   const [clinics, setClinics] = useState<Clinic[]>([]);
   const [doctors, setDoctors] = useState<Doctor[]>([]);
@@ -286,28 +287,39 @@ export default function App() {
         <div className="max-w-6xl mx-auto px-4 py-4 flex flex-col lg:flex-row items-center justify-between gap-3">
           <button
             type="button"
-            onClick={() => navigate("/")}
+            onClick={() => navigate(isDoctor ? "/doctor" : "/")}
             className="text-base sm:text-xl font-bold whitespace-nowrap cursor-pointer"
           >
             سامانه نوبت دهی آنلاین
           </button>
 
           <nav className="flex flex-wrap justify-center gap-2">
+            {!isDoctor && (
+              <Button
+                onClick={() => navigate("/")}
+                className={tabClass(pathname === "/")}
+              >
+                نوبت‌دهی
+              </Button>
+            )}
+
             {!isLoggedIn && (
               <Button
                 onClick={() => navigate("/doctor-auth")}
                 className={tabClass(pathname === "/doctor-auth")}
               >
-                ورود / ثبت‌نام پزشک
+                ورود پزشک
               </Button>
             )}
 
-            <Button
-              onClick={() => navigate("/")}
-              className={tabClass(pathname === "/")}
-            >
-              نوبت‌دهی
-            </Button>
+            {isDoctor && (
+              <Button
+                onClick={() => navigate("/doctor")}
+                className={tabClass(pathname === "/doctor")}
+              >
+                پنل من
+              </Button>
+            )}
 
             <Button
               onClick={() => navigate("/search")}
@@ -322,15 +334,6 @@ export default function App() {
                 className={tabClass(pathname === "/my-appointments")}
               >
                 نوبت‌های من
-              </Button>
-            )}
-
-            {isLoggedIn && session.role === "doctor" && (
-              <Button
-                onClick={() => navigate("/doctor")}
-                className={tabClass(pathname === "/doctor")}
-              >
-                پنل پزشک
               </Button>
             )}
 
@@ -370,14 +373,18 @@ export default function App() {
           <Route
             path="/"
             element={
-              <HomeRoute
-                clinics={clinics}
-                doctors={doctors}
-                appointments={appointments}
-                onAddAppointment={addAppointment}
-                draft={draftAppointment}
-                onDraftUsed={clearDraft}
-              />
+              isDoctor ? (
+                <Navigate to="/doctor" replace />
+              ) : (
+                <HomeRoute
+                  clinics={clinics}
+                  doctors={doctors}
+                  appointments={appointments}
+                  onAddAppointment={addAppointment}
+                  draft={draftAppointment}
+                  onDraftUsed={clearDraft}
+                />
+              )
             }
           />
 
