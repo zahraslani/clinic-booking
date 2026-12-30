@@ -3,10 +3,12 @@ import { toast } from "sonner";
 import type { Appointment, Doctor } from "../../../types";
 import Modal from "../../Modal/Modal";
 import ConfirmModal from "../../Modal/ConfirmModal";
+import Button from "../../button";
 import DaySelector from "./DaySelector";
 import TimeSelector from "./TimeSelector";
 import PatientForm from "./PatientForm";
 import { getAvailableSlots, type Slot } from "../../../api/doctor";
+import { getStoredUser } from "../../../api/auth";
 import { dateToPersianDay, toJalali } from "../../../utils/date";
 
 type Props = {
@@ -24,6 +26,8 @@ export default function BookingModal({
   onClose,
   initialDraft,
 }: Props) {
+  const user = getStoredUser();
+
   const [day, setDay] = useState<string | null>(initialDraft?.day ?? null);
   const [time, setTime] = useState<string | null>(initialDraft?.time ?? null);
   const [patientName, setPatientName] = useState(
@@ -54,7 +58,9 @@ export default function BookingModal({
       label: `${dateToPersianDay(date)} ${toJalali(date)}`,
     }));
 
-  const isDirty = Boolean(day || time || patientName.trim() || phone.trim());
+  const isDirty = Boolean(
+    day || time || (!user && (patientName.trim() || phone.trim())),
+  );
 
   function isTaken(t: string) {
     return appointments.some(
@@ -78,8 +84,8 @@ export default function BookingModal({
       slotId: slot.id,
       day,
       time,
-      patientName,
-      phone,
+      patientName: user ? user.name : patientName,
+      phone: user ? user.mobile : phone,
     });
   }
 
@@ -115,7 +121,7 @@ export default function BookingModal({
           />
         )}
 
-        {day && time && (
+        {day && time && !user && (
           <PatientForm
             patientName={patientName}
             phone={phone}
@@ -123,6 +129,19 @@ export default function BookingModal({
             onChangePhone={setPhone}
             onSubmit={handleSubmit}
           />
+        )}
+
+        {day && time && user && (
+          <div className="bg-blue-50 rounded-xl shadow p-4 mb-4 flex flex-col gap-2 w-full">
+            <p className="text-sm text-gray-800">
+              نوبت برای: <span className="font-bold">{user.name}</span>
+            </p>
+            <Button
+              text="ثبت نوبت"
+              onClick={handleSubmit}
+              className="w-full bg-blue-300 text-white hover:bg-blue-400"
+            />
+          </div>
         )}
       </Modal>
 
