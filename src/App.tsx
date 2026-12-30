@@ -41,6 +41,11 @@ type Session = {
   role: string | null;
 };
 
+type BookingDraft = {
+  appointment: Appointment;
+  returnTo: string;
+};
+
 function readSession(): Session {
   return {
     token: localStorage.getItem("token"),
@@ -71,6 +76,8 @@ type HomeRouteProps = {
   doctors: Doctor[];
   appointments: Appointment[];
   onAddAppointment: (appointment: Appointment) => Promise<boolean>;
+  draft: Appointment | null;
+  onDraftUsed: () => void;
 };
 
 function HomeRoute(props: HomeRouteProps) {
@@ -89,7 +96,7 @@ function HomeRoute(props: HomeRouteProps) {
 
 export default function App() {
   const navigate = useNavigate();
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
 
   const [session, setSession] = useState<Session>(readSession);
   const isLoggedIn = Boolean(session.token && session.role);
@@ -97,6 +104,7 @@ export default function App() {
   const [clinics, setClinics] = useState<Clinic[]>([]);
   const [doctors, setDoctors] = useState<Doctor[]>([]);
   const [appointments, setAppointments] = useState<Appointment[]>([]);
+  const [bookingDraft, setBookingDraft] = useState<BookingDraft | null>(null);
 
   useEffect(() => {
     getClinics()
@@ -121,9 +129,24 @@ export default function App() {
       .catch((err) => console.error("خطا در نوبت‌ها:", err));
   }, [isLoggedIn]);
 
+  // اگر کاربر از مسیر ورود بیرون رفت، اطلاعات نوبت نیمه‌کاره پاک می‌شود
+  useEffect(() => {
+    if (!bookingDraft) return;
+    if (pathname === "/login") return;
+    if (pathname + search === bookingDraft.returnTo) return;
+    setBookingDraft(null);
+  }, [pathname, search, bookingDraft]);
+
   function handleAuthSuccess() {
     const nextSession = readSession();
     setSession(nextSession);
+
+    if (nextSession.role === "patient" && bookingDraft) {
+      navigate(bookingDraft.returnTo);
+      return;
+    }
+
+    setBookingDraft(null);
 
     if (nextSession.role === "admin") {
       navigate("/admin");
@@ -139,6 +162,7 @@ export default function App() {
     localStorage.removeItem("role");
     setSession({ token: null, role: null });
     setAppointments([]);
+    setBookingDraft(null);
     navigate("/");
   }
 
@@ -219,6 +243,10 @@ export default function App() {
 
   async function addAppointment(newAppointment: Appointment): Promise<boolean> {
     if (!isLoggedIn) {
+      setBookingDraft({
+        appointment: newAppointment,
+        returnTo: pathname + search,
+      });
       toast.error("لطفاً اول وارد حساب کاربری شوید.");
       navigate("/login");
       return false;
@@ -248,6 +276,9 @@ export default function App() {
       return false;
     }
   }
+
+  const draftAppointment = bookingDraft?.appointment ?? null;
+  const clearDraft = () => setBookingDraft(null);
 
   return (
     <div className="min-h-screen bg-blue-200" dir="rtl">
@@ -344,6 +375,8 @@ export default function App() {
                 doctors={doctors}
                 appointments={appointments}
                 onAddAppointment={addAppointment}
+                draft={draftAppointment}
+                onDraftUsed={clearDraft}
               />
             }
           />
@@ -357,6 +390,8 @@ export default function App() {
                 appointments={appointments}
                 onAddAppointment={addAppointment}
                 onSelectClinic={(id) => navigate(`/?clinic=${id}`)}
+                draft={draftAppointment}
+                onDraftUsed={clearDraft}
               />
             }
           />

@@ -14,6 +14,7 @@ type Props = {
   appointments: Appointment[];
   onAddAppointment: (appointment: Appointment) => Promise<boolean>;
   onClose: () => void;
+  initialDraft?: Appointment | null;
 };
 
 export default function BookingModal({
@@ -21,11 +22,14 @@ export default function BookingModal({
   appointments,
   onAddAppointment,
   onClose,
+  initialDraft,
 }: Props) {
-  const [day, setDay] = useState<string | null>(null);
-  const [time, setTime] = useState<string | null>(null);
-  const [patientName, setPatientName] = useState("");
-  const [phone, setPhone] = useState("");
+  const [day, setDay] = useState<string | null>(initialDraft?.day ?? null);
+  const [time, setTime] = useState<string | null>(initialDraft?.time ?? null);
+  const [patientName, setPatientName] = useState(
+    initialDraft?.patientName ?? "",
+  );
+  const [phone, setPhone] = useState(initialDraft?.phone ?? "");
   const [pendingAppointment, setPendingAppointment] =
     useState<Appointment | null>(null);
   const [showCloseConfirm, setShowCloseConfirm] = useState(false);

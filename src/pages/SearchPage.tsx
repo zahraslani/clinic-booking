@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Appointment, Clinic, Doctor } from "../types";
 import SearchBar from "../components/Search/SearchBar";
 import SearchResults from "../components/Search/SearchResults";
@@ -10,6 +10,8 @@ type Props = {
   appointments: Appointment[];
   onAddAppointment: (appointment: Appointment) => Promise<boolean>;
   onSelectClinic: (clinicId: number) => void;
+  draft: Appointment | null;
+  onDraftUsed: () => void;
 };
 
 export default function SearchPage({
@@ -18,9 +20,21 @@ export default function SearchPage({
   appointments,
   onAddAppointment,
   onSelectClinic,
+  draft,
+  onDraftUsed,
 }: Props) {
+  const draftOnMount = useRef(draft);
+
   const [query, setQuery] = useState("");
-  const [bookingDoctorId, setBookingDoctorId] = useState<number | null>(null);
+  const [bookingDoctorId, setBookingDoctorId] = useState<number | null>(
+    draft?.doctorId ?? null,
+  );
+
+  useEffect(() => {
+    if (draftOnMount.current) onDraftUsed();
+    // فقط یک بار، موقع باز شدن صفحه
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const bookingDoctor = doctors.find((d) => d.id === bookingDoctorId);
   const isSearching = query.trim() !== "";
@@ -56,6 +70,7 @@ export default function SearchPage({
           appointments={appointments}
           onAddAppointment={onAddAppointment}
           onClose={() => setBookingDoctorId(null)}
+          initialDraft={draftOnMount.current}
         />
       )}
     </>

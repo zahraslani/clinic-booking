@@ -1,9 +1,8 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import type { Clinic, Doctor, Appointment } from "../types";
 import ClinicCard from "../components/BookingPage/Clinic/Index";
 import DoctorCard from "../components/BookingPage/Doctor/Index";
 import BookingModal from "../components/BookingPage/Appointment/Create";
-import Button from "../components/button";
 
 type Props = {
   clinics: Clinic[];
@@ -11,6 +10,8 @@ type Props = {
   appointments: Appointment[];
   onAddAppointment: (appointment: Appointment) => Promise<boolean>;
   focusClinicId: number | null;
+  draft: Appointment | null;
+  onDraftUsed: () => void;
 };
 
 export default function HomePage({
@@ -19,16 +20,32 @@ export default function HomePage({
   appointments,
   onAddAppointment,
   focusClinicId,
+  draft,
+  onDraftUsed,
 }: Props) {
+  const draftOnMount = useRef(draft);
+
+  const draftDoctor = draft
+    ? doctors.find((d) => d.id === draft.doctorId)
+    : undefined;
+
   const [clinicId, setClinicId] = useState<number | null>(
-    focusClinicId ?? clinics[0]?.id ?? null,
+    focusClinicId ?? draftDoctor?.clinicId ?? clinics[0]?.id ?? null,
   );
 
   const [onlySelectedClinic, setOnlySelectedClinic] = useState(
     focusClinicId !== null,
   );
 
-  const [bookingDoctorId, setBookingDoctorId] = useState<number | null>(null);
+  const [bookingDoctorId, setBookingDoctorId] = useState<number | null>(
+    draft?.doctorId ?? null,
+  );
+
+  useEffect(() => {
+    if (draftOnMount.current) onDraftUsed();
+    // فقط یک بار، موقع باز شدن صفحه
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     if (clinics.length === 0) {
@@ -63,12 +80,12 @@ export default function HomePage({
                 onSelect={() => {}}
                 className="w-full"
               />
-              <Button
+              <button
                 onClick={() => setOnlySelectedClinic(false)}
                 className="btn btn-sm btn-ghost self-start text-gray-800"
               >
                 نمایش همه کلینیک‌ها
-              </Button>
+              </button>
             </div>
           ) : (
             <p className="px-4 pb-4 text-sm opacity-60 text-gray-800">
@@ -120,6 +137,7 @@ export default function HomePage({
           appointments={appointments}
           onAddAppointment={onAddAppointment}
           onClose={() => setBookingDoctorId(null)}
+          initialDraft={draftOnMount.current}
         />
       )}
     </>
