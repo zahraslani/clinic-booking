@@ -74,7 +74,7 @@ export function mapWorkingHoursToSchedule(
   }));
 }
 
-function mapDoctor(d: any, workingHours: any[] = []): Doctor {
+function mapDoctor(d: any, workingHours: WorkingHour[] = []): Doctor {
   return {
     id: d.id,
     clinicId: d.clinic_id,
@@ -82,10 +82,7 @@ function mapDoctor(d: any, workingHours: any[] = []): Doctor {
     name: d.name,
     specialty: d.specialty,
     mobile: d.mobile,
-    schedule: workingHours.map((w) => ({
-      day: reverseDayMap[w.day_of_week] ?? String(w.day_of_week),
-      times: generateTimes(w.start_time, w.end_time),
-    })),
+    schedule: mapWorkingHoursToSchedule(workingHours),
   };
 }
 
@@ -108,12 +105,8 @@ export const getDoctors = async (): Promise<Doctor[]> => {
     }
 
     return doctors.map((d: any) => {
-      const mapped = mapDoctor(d);
-      const filtered = myHours.filter((w) => w.clinic_id === d.clinic_id);
-      return {
-        ...mapped,
-        schedule: filtered.length ? mapWorkingHoursToSchedule(filtered) : [],
-      };
+      const mine = myHours.filter((w) => w.clinic_id === d.clinic_id);
+      return mapDoctor(d, mine);
     });
   }
 
@@ -138,9 +131,6 @@ export const getDoctor = async (id: number) => {
   return res.data.data;
 };
 
-const randomMobile = () =>
-  "0912" + Math.floor(1000000 + Math.random() * 9000000);
-
 function localDateStr(d: Date) {
   const y = d.getFullYear();
   const m = String(d.getMonth() + 1).padStart(2, "0");
@@ -161,11 +151,35 @@ async function generateSlotsForNextDays(doctorId: number, days = 7) {
   }
 }
 
+async function createWorkingHours(
+  doctorId: number,
+  schedule: DaySchedule[] | undefined,
+) {
+  if (!schedule?.length) return;
+
+  for (const day of schedule) {
+    if (day.times.length === 0) continue;
+    const { start, end } = extractRange(day.times);
+    await api.post(`/doctors/${doctorId}/working-hours`, {
+      day_of_week: dayMap[day.day] ?? Number(day.day),
+      start_time: start,
+      end_time: end,
+      slot_duration_minutes: 30,
+    });
+  }
+}
+
 export const createDoctor = async (data: Doctor) => {
+  const mobile = data.mobile?.trim();
+  const password = data.password?.trim();
+  if (!mobile || !password) {
+    throw new Error("نام کاربری و رمز عبور پزشک الزامی است.");
+  }
+
   const res = await api.post("/doctors", {
     name: data.name,
-    mobile: data.mobile?.trim() || randomMobile(),
-    password: data.password?.trim() || import.meta.env.VITE_DOCTOR_PASSWORD,
+    mobile,
+    password,
     clinic_id: data.clinicId,
     specialty: data.specialty,
     medical_license_number: data.code,
@@ -175,20 +189,7 @@ export const createDoctor = async (data: Doctor) => {
 
   const created = res.data.data;
 
-  if (data.schedule?.length) {
-    for (const day of data.schedule) {
-      if (day.times.length === 0) continue;
-      const { start, end } = extractRange(day.times);
-      const dayOfWeek = dayMap[day.day] ?? Number(day.day);
-      await api.post(`/doctors/${created.id}/working-hours`, {
-        day_of_week: dayOfWeek,
-        start_time: start,
-        end_time: end,
-        slot_duration_minutes: 30,
-      });
-    }
-  }
-
+  await createWorkingHours(created.id, data.schedule);
   await generateSlotsForNextDays(created.id, 7);
 
   return created;
@@ -198,31 +199,17 @@ async function syncWorkingHours(
   doctorId: number,
   schedule: DaySchedule[] | undefined,
 ) {
-  const hoursUrl = `/doctors/${doctorId}/working-hours`;
-  const whRes = await api.get(hoursUrl);
+  const whRes = await api.get(`/doctors/${doctorId}/working-hours`);
   const oldHours = whRes.data.data ?? [];
   for (const wh of oldHours) {
     await api.delete(`/working-hours/${wh.id}`);
   }
 
-  if (schedule?.length) {
-    for (const day of schedule) {
-      if (day.times.length === 0) continue;
-      const { start, end } = extractRange(day.times);
-      const dayOfWeek = dayMap[day.day] ?? Number(day.day);
-      await api.post(hoursUrl, {
-        day_of_week: dayOfWeek,
-        start_time: start,
-        end_time: end,
-        slot_duration_minutes: 30,
-      });
-    }
-  }
+  await createWorkingHours(doctorId, schedule);
 }
 
 export const updateDoctor = async (id: number, data: Doctor) => {
   const role = localStorage.getItem("role");
-  const isDoctorRole = role === "doctor";
 
   const profilePayload = {
     name: data.name,
@@ -231,26 +218,22 @@ export const updateDoctor = async (id: number, data: Doctor) => {
     clinic_id: data.clinicId,
   };
 
-  let profileData: any = profilePayload;
-
-  if (isDoctorRole) {
+  if (role === "doctor") {
     try {
       const res = await api.put("/doctor/profile", profilePayload);
-      profileData = res.data.data ?? profileData;
+      return res.data.data ?? profilePayload;
     } catch {
       const res = await api.put(`/doctors/${id}`, profilePayload);
-      profileData = res.data.data ?? profileData;
+      return res.data.data ?? profilePayload;
     }
-    return profileData;
   }
 
   const res = await api.put(`/doctors/${id}`, profilePayload);
-  profileData = res.data.data ?? profileData;
 
   await syncWorkingHours(id, data.schedule);
   await generateSlotsForNextDays(id, 7);
 
-  return profileData;
+  return res.data.data ?? profilePayload;
 };
 
 export const setDoctorActive = async (id: number, isActive: boolean) => {

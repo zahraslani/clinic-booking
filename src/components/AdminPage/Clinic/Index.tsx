@@ -11,7 +11,6 @@ type Props = {
   onAddClinic: (clinic: Clinic) => Promise<boolean>;
   onUpdateClinic: (clinic: Clinic) => Promise<boolean>;
   onDeleteClinic: (id: number) => Promise<boolean>;
-  query: string;
 };
 
 export default function ClinicIndex({
@@ -20,46 +19,34 @@ export default function ClinicIndex({
   onAddClinic,
   onUpdateClinic,
   onDeleteClinic,
-  query,
 }: Props) {
   const [showCreate, setShowCreate] = useState(false);
-
   const [editId, setEditId] = useState<number | null>(null);
 
   const editingClinic = clinics.find((c) => c.id === editId);
 
-  const q = query.trim().toLowerCase();
-
-  const visibleClinics = clinics.filter(
-    (c) =>
-      c.name.toLowerCase().includes(q) || c.address.toLowerCase().includes(q),
-  );
-
-  const hideTable = q !== "" && visibleClinics.length === 0;
-
   return (
     <>
-      {!hideTable && (
-        <Table
-          items={visibleClinics.map((c) => ({
-            id: c.id,
-            avatarSrc: "/clinic.jpg",
-            title: c.name,
-            subtitle: c.address,
-          }))}
-          heading="کلینیک ها"
-          titleLabel="نام"
-          subtitleLabel="آدرس"
-          onCreate={() => setShowCreate(true)}
-          onEdit={(id) => setEditId(id)}
-          onDelete={onDeleteClinic}
-          getDeleteBlockReason={(id) =>
-            doctors.some((d) => d.clinicId === id)
-              ? "این کلینیک پزشک دارد؛ ابتدا پزشک‌های آن را حذف کنید."
-              : null
-          }
-        />
-      )}
+      <Table
+        items={clinics.map((c) => ({
+          id: c.id,
+          avatarSrc: "/clinic.jpg",
+          title: c.name,
+          subtitle: c.address,
+        }))}
+        heading="کلینیک ها"
+        titleLabel="نام"
+        subtitleLabel="آدرس"
+        onCreate={() => setShowCreate(true)}
+        onEdit={(id) => setEditId(id)}
+        onDelete={onDeleteClinic}
+        getDeleteBlockReason={(id) =>
+          doctors.some((d) => d.clinicId === id)
+            ? "این کلینیک پزشک دارد؛ ابتدا پزشک‌های آن را حذف کنید."
+            : null
+        }
+      />
+
       {showCreate && (
         <ClinicCreate
           onSubmit={async (clinic) => {

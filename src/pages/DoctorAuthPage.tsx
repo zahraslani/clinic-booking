@@ -2,12 +2,10 @@ import { useState, type FormEvent } from "react";
 import { isAxiosError } from "axios";
 import { toast } from "sonner";
 import { login } from "../api/auth";
-import type { Clinic } from "../types";
 import Input from "../components/input";
 import Button from "../components/button";
 
 type Props = {
-  clinics?: Clinic[];
   onAuthSuccess: () => void;
 };
 
@@ -78,7 +76,7 @@ export default function DoctorAuthPage({ onAuthSuccess }: Props) {
       <h1 className="text-xl font-bold text-center text-gray-800">ورود پزشک</h1>
 
       <p className="text-sm text-center text-gray-600">
-        نام کاربری و رمز عبور را وارد کنید.
+        نام کاربری و رمز عبور را مدیر سامانه به شما می‌دهد.
       </p>
 
       <form onSubmit={handleSubmit} className="flex flex-col gap-3">

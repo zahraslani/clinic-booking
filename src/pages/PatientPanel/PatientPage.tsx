@@ -5,14 +5,12 @@ type Props = {
   doctors: Doctor[];
   appointments: Appointment[];
   onCancel: (id: number) => Promise<boolean>;
-  query: string;
 };
 
 export default function PatientPage({
   doctors,
   appointments,
   onCancel,
-  query,
 }: Props) {
   return (
     <div className="bg-blue-50 rounded-xl shadow p-4 mb-4">
@@ -21,7 +19,6 @@ export default function PatientPage({
           appointments={appointments}
           doctors={doctors}
           onCancel={onCancel}
-          query={query}
           headingClassName="p-4 text-sm opacity-60 tracking-wide"
         />
       </div>

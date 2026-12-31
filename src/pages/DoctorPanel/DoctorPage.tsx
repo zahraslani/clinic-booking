@@ -14,15 +14,9 @@ type Props = {
   clinics: Clinic[];
   doctors: Doctor[];
   appointments: Appointment[];
-  query: string;
 };
 
-export default function DoctorPage({
-  clinics,
-  doctors,
-  appointments,
-  query,
-}: Props) {
+export default function DoctorPage({ clinics, doctors, appointments }: Props) {
   const [hours, setHours] = useState<WorkingHour[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -104,7 +98,6 @@ export default function DoctorPage({
       <AppointmentIndex
         appointments={appointments}
         doctors={doctors}
-        query={query}
         showDoctor={false}
         headingClassName="p-4 text-sm opacity-60 tracking-wide"
       />

@@ -452,10 +452,7 @@ export default function App() {
               isLoggedIn ? (
                 <Navigate to={homePath} replace />
               ) : (
-                <DoctorAuthPage
-                  clinics={clinics}
-                  onAuthSuccess={handleAuthSuccess}
-                />
+                <DoctorAuthPage onAuthSuccess={handleAuthSuccess} />
               )
             }
           />
@@ -468,7 +465,6 @@ export default function App() {
                   doctors={doctors}
                   appointments={appointments}
                   onCancel={cancelAppointment}
-                  query=""
                 />
               </RequireRole>
             }
@@ -491,7 +487,6 @@ export default function App() {
                   clinics={clinics}
                   doctors={doctors}
                   appointments={appointments}
-                  query=""
                 />
               </RequireRole>
             }
@@ -525,7 +520,6 @@ export default function App() {
                   onUpdateDoctor={updateDoctor}
                   onDeleteDoctor={deleteDoctor}
                   onCancel={cancelAppointment}
-                  query=""
                 />
               </RequireRole>
             }
