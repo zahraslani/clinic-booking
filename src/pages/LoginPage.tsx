@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
-import { isAxiosError } from "axios";
 import { toast } from "sonner";
 import { login, register, type RegisterPayload } from "../api/auth";
+import { getErrorMessage, isDuplicateError } from "../api/errors";
 import Input from "../components/input";
 import Button from "../components/button";
 
@@ -70,39 +70,18 @@ export default function LoginPage({ onLogin }: Props) {
     } catch (err) {
       console.error("خطا در احراز هویت:", err);
 
-      if (isAxiosError(err)) {
-        const status = err.response?.status;
-        const rawMsg = String(err.response?.data?.message ?? "").toLowerCase();
-
-        if (mode === "register" && status === 409) {
-          setError("این شماره موبایل قبلاً ثبت‌نام شده است.");
-          return;
-        }
-
-        if (
-          mode === "register" &&
-          (rawMsg.includes("already") ||
-            rawMsg.includes("exists") ||
-            rawMsg.includes("duplicate") ||
-            rawMsg.includes("تکراری"))
-        ) {
-          setError("این شماره موبایل قبلاً ثبت‌نام شده است.");
-          return;
-        }
-
-        if (
-          typeof err.response?.data?.message === "string" &&
-          err.response.data.message.trim()
-        ) {
-          setError(err.response.data.message);
-          return;
-        }
+      if (mode === "register" && isDuplicateError(err)) {
+        setError("این شماره موبایل قبلاً ثبت‌نام شده است.");
+        return;
       }
 
       setError(
-        mode === "login"
-          ? "شماره موبایل یا رمز عبور اشتباه است."
-          : "ثبت‌نام انجام نشد. اطلاعات را بررسی کنید.",
+        getErrorMessage(
+          err,
+          mode === "login"
+            ? "شماره موبایل یا رمز عبور اشتباه است."
+            : "ثبت‌نام انجام نشد. اطلاعات را بررسی کنید.",
+        ),
       );
     } finally {
       setLoading(false);

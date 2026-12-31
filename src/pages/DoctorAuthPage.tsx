@@ -1,20 +1,13 @@
 import { useState, type FormEvent } from "react";
-import { isAxiosError } from "axios";
 import { toast } from "sonner";
-import { login } from "../api/auth";
+import { clearStoredSession, login } from "../api/auth";
+import { getErrorMessage } from "../api/errors";
 import Input from "../components/input";
 import Button from "../components/button";
 
 type Props = {
   onAuthSuccess: () => void;
 };
-
-function clearSession() {
-  localStorage.removeItem("token");
-  localStorage.removeItem("role");
-  localStorage.removeItem("userName");
-  localStorage.removeItem("userMobile");
-}
 
 export default function DoctorAuthPage({ onAuthSuccess }: Props) {
   const [mobile, setMobile] = useState("");
@@ -37,7 +30,7 @@ export default function DoctorAuthPage({ onAuthSuccess }: Props) {
       const data = await login(cleanMobile, password);
 
       if (data.user.role !== "doctor") {
-        clearSession();
+        clearStoredSession();
         setError("این حساب پزشک نیست. از «ورود / ثبت‌نام کاربر» وارد شوید.");
         return;
       }
@@ -46,23 +39,7 @@ export default function DoctorAuthPage({ onAuthSuccess }: Props) {
       onAuthSuccess();
     } catch (err) {
       console.error("خطا در ورود پزشک:", err);
-
-      if (isAxiosError(err)) {
-        if (!err.response) {
-          setError(
-            "ارتباط با سرور برقرار نشد. اینترنت یا آدرس سرور را بررسی کنید.",
-          );
-          return;
-        }
-
-        const message = err.response.data?.message;
-        if (typeof message === "string" && message.trim()) {
-          setError(message);
-          return;
-        }
-      }
-
-      setError("نام کاربری یا رمز عبور اشتباه است.");
+      setError(getErrorMessage(err, "نام کاربری یا رمز عبور اشتباه است."));
     } finally {
       setLoading(false);
     }

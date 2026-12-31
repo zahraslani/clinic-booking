@@ -14,3 +14,13 @@ export function getErrorMessage(err: unknown, fallback: string): string {
 
   return fallback;
 }
+
+export function isDuplicateError(err: unknown): boolean {
+  if (!isAxiosError(err) || !err.response) return false;
+  if (err.response.status === 409) return true;
+
+  const message = String(err.response.data?.message ?? "").toLowerCase();
+  return ["already", "exists", "duplicate", "تکراری"].some((word) =>
+    message.includes(word),
+  );
+}

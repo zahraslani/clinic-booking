@@ -13,6 +13,7 @@ import { Toaster, toast } from "sonner";
 import type { Appointment, Clinic, Doctor } from "./types";
 import { AUTH_EXPIRED_EVENT } from "./api/client";
 import { getErrorMessage } from "./api/errors";
+import { clearStoredSession, readSession, type Session } from "./api/auth";
 import {
   getClinics,
   createClinic,
@@ -39,29 +40,10 @@ import PatientPage from "./pages/PatientPanel/PatientPage";
 import DoctorPage from "./pages/DoctorPanel/DoctorPage";
 import AdminPanel from "./pages/AdminPanel/AdminPage";
 
-type Session = {
-  token: string | null;
-  role: string | null;
-};
-
 type BookingDraft = {
   appointment: Appointment;
   returnTo: string;
 };
-
-function readSession(): Session {
-  return {
-    token: localStorage.getItem("token"),
-    role: localStorage.getItem("role"),
-  };
-}
-
-function clearStoredSession() {
-  localStorage.removeItem("token");
-  localStorage.removeItem("role");
-  localStorage.removeItem("userName");
-  localStorage.removeItem("userMobile");
-}
 
 function RequireRole({
   allowed,
