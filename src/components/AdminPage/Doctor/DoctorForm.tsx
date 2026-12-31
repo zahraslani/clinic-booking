@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { FormEvent } from "react";
+import type { FormEvent, ReactNode } from "react";
 import type { Clinic, DaySchedule, Doctor } from "../../../types";
 import Button from "../../button";
 import Modal from "../../Modal/Modal";
@@ -13,6 +13,7 @@ type Props = {
   clinics: Clinic[];
   canEditSchedule?: boolean;
   disabledFields?: DoctorFormField[];
+  extra?: ReactNode;
   onSubmit: (doctor: Doctor) => void | Promise<void>;
   onClose: () => void;
 };
@@ -27,6 +28,7 @@ export default function DoctorForm({
   clinics,
   canEditSchedule = true,
   disabledFields = [],
+  extra,
   onSubmit,
   onClose,
 }: Props) {
@@ -103,7 +105,7 @@ export default function DoctorForm({
   return (
     <>
       <Modal
-        title={isCreate ? "ساخت پزشک" : "ویرایش اطلاعات "}
+        title={isCreate ? "ساخت پزشک" : "ویرایش اطلاعات"}
         onClose={requestClose}
       >
         <form onSubmit={handleSubmit} className="flex flex-col gap-3">
@@ -138,6 +140,13 @@ export default function DoctorForm({
             className="w-full bg-blue-300 text-white hover:bg-blue-400 disabled:opacity-40"
           />
         </form>
+
+        {extra && (
+          <>
+            <hr className="my-5 border-gray-200" />
+            {extra}
+          </>
+        )}
       </Modal>
 
       {pendingDoctor !== null && (

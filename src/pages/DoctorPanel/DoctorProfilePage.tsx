@@ -5,6 +5,7 @@ import type { Clinic, Doctor } from "../../types";
 import { getMyProfile } from "../../api/doctor";
 import { toPersianDigits } from "../../utils/date";
 import DoctorEdit from "../../components/AdminPage/Doctor/Edit";
+import { AccountSettingsForm } from "../../components/AccountSettingsModal";
 
 type Props = {
   clinics: Clinic[];
@@ -44,6 +45,15 @@ export default function DoctorProfilePage({ clinics, onUpdateDoctor }: Props) {
 
   const clinicName = clinics.find((c) => c.id === doctor.clinicId)?.name ?? "—";
   const activeDays = doctor.schedule.filter((item) => item.times.length > 0);
+  const mobile = doctor.mobile ?? localStorage.getItem("userMobile") ?? "";
+
+  async function reloadProfile() {
+    try {
+      setDoctor(await getMyProfile());
+    } catch (err) {
+      console.error(err);
+    }
+  }
 
   async function handleSave(updated: Doctor) {
     const ok = await onUpdateDoctor(updated);
@@ -52,11 +62,7 @@ export default function DoctorProfilePage({ clinics, onUpdateDoctor }: Props) {
       return;
     }
 
-    try {
-      setDoctor(await getMyProfile());
-    } catch (err) {
-      console.error(err);
-    }
+    await reloadProfile();
     toast.success("اطلاعات با موفقیت ذخیره شد.");
     setIsEditing(false);
   }
@@ -69,10 +75,11 @@ export default function DoctorProfilePage({ clinics, onUpdateDoctor }: Props) {
           onClick={() => setIsEditing(true)}
           title="ویرایش اطلاعات"
           aria-label="ویرایش اطلاعات"
-          className=" z-10 absolute top-5 left-5 flex h-10 w-10 items-center justify-center rounded-full bg-white text-indigo-600 shadow hover:bg-indigo-50 cursor-pointer"
+          className="absolute top-5 left-5 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white text-indigo-600 shadow hover:bg-indigo-50 cursor-pointer"
         >
           <Pencil className="h-4 w-4" />
         </button>
+
         <div className="flex items-center gap-2 font-bold text-gray-800 p-4 text-sm opacity-60 tracking-wide">
           <Info className="h-4 w-4 text-indigo-600" />
           <span>اطلاعات من</span>
@@ -101,6 +108,15 @@ export default function DoctorProfilePage({ clinics, onUpdateDoctor }: Props) {
           <div className="rounded-xl bg-white p-4">
             <span className="text-xs text-gray-500 block mb-1">کلینیک</span>
             <span className="font-semibold">{clinicName}</span>
+          </div>
+
+          <div className="rounded-xl bg-white p-4">
+            <span className="text-xs text-gray-500 block mb-1">
+              نام کاربری (شماره موبایل)
+            </span>
+            <span dir="ltr" className="font-semibold block text-right">
+              {mobile ? toPersianDigits(mobile) : "—"}
+            </span>
           </div>
         </div>
 
@@ -161,6 +177,13 @@ export default function DoctorProfilePage({ clinics, onUpdateDoctor }: Props) {
           clinics={clinics}
           canEditSchedule={false}
           disabledFields={["code", "specialty", "clinicId"]}
+          extra={
+            <AccountSettingsForm
+              name={doctor.name}
+              mobile={mobile}
+              onUpdated={reloadProfile}
+            />
+          }
           onSubmit={handleSave}
           onClose={() => setIsEditing(false)}
         />

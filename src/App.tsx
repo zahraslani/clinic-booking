@@ -281,7 +281,7 @@ export default function App() {
         </Routes>
       </main>
 
-      <Toaster position="top-center" richColors dir="rtl" />
+            <Toaster position="top-right" richColors dir="rtl" />
     </div>
   );
 }

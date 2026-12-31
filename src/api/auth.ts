@@ -36,6 +36,28 @@ export const register = async (payload: RegisterPayload) => {
   return res.data.data;
 };
 
+export async function updateMyAccount(payload: {
+  name: string;
+  mobile: string;
+}) {
+  const res = await api.put("/auth/me", payload);
+  localStorage.setItem("userName", payload.name);
+  localStorage.setItem("userMobile", payload.mobile);
+  return res.data?.data;
+}
+
+export async function changePassword(payload: {
+  currentPassword: string;
+  newPassword: string;
+}) {
+  const res = await api.put("/auth/password", {
+    current_password: payload.currentPassword,
+    new_password: payload.newPassword,
+    new_password_confirmation: payload.newPassword,
+  });
+  return res.data?.data;
+}
+
 export function readSession(): Session {
   return {
     token: localStorage.getItem("token"),
