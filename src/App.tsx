@@ -12,6 +12,8 @@ import {
 import { Toaster, toast } from "sonner";
 import { LogOut, User } from "lucide-react";
 import type { Appointment, Clinic, Doctor } from "./types";
+import { AUTH_EXPIRED_EVENT } from "./api/client";
+import { getErrorMessage } from "./api/errors";
 import {
   getClinics,
   createClinic,
@@ -53,6 +55,13 @@ function readSession(): Session {
     token: localStorage.getItem("token"),
     role: localStorage.getItem("role"),
   };
+}
+
+function clearStoredSession() {
+  localStorage.removeItem("token");
+  localStorage.removeItem("role");
+  localStorage.removeItem("userName");
+  localStorage.removeItem("userMobile");
 }
 
 function tabClass(active: boolean) {
@@ -141,6 +150,22 @@ export default function App() {
     setBookingDraft(null);
   }, [pathname, search, bookingDraft]);
 
+  useEffect(() => {
+    function handleExpired() {
+      clearStoredSession();
+      setSession({ token: null, role: null });
+      setAppointments([]);
+      setBookingDraft(null);
+      toast.error("نشست شما تمام شده است. دوباره وارد شوید.", {
+        id: "session-expired",
+      });
+      navigate("/login");
+    }
+
+    window.addEventListener(AUTH_EXPIRED_EVENT, handleExpired);
+    return () => window.removeEventListener(AUTH_EXPIRED_EVENT, handleExpired);
+  }, [navigate]);
+
   function handleAuthSuccess() {
     const nextSession = readSession();
     setSession(nextSession);
@@ -162,10 +187,7 @@ export default function App() {
   }
 
   function logout() {
-    localStorage.removeItem("token");
-    localStorage.removeItem("role");
-    localStorage.removeItem("userName");
-    localStorage.removeItem("userMobile");
+    clearStoredSession();
     setSession({ token: null, role: null });
     setAppointments([]);
     setBookingDraft(null);
@@ -206,7 +228,7 @@ export default function App() {
       return true;
     } catch (err) {
       console.error("خطا در غیرفعال کردن کلینیک:", err);
-      toast.error("خطا در غیرفعال کردن کلینیک");
+      toast.error(getErrorMessage(err, "خطا در غیرفعال کردن کلینیک"));
       return false;
     }
   }
@@ -242,7 +264,7 @@ export default function App() {
       return true;
     } catch (err) {
       console.error("خطا در غیرفعال کردن پزشک:", err);
-      toast.error("خطا در غیرفعال کردن پزشک");
+      toast.error(getErrorMessage(err, "خطا در غیرفعال کردن پزشک"));
       return false;
     }
   }
@@ -265,7 +287,7 @@ export default function App() {
       return true;
     } catch (err) {
       console.error("خطا در ایجاد نوبت:", err);
-      toast.error("خطا در ایجاد نوبت");
+      toast.error(getErrorMessage(err, "خطا در ایجاد نوبت"));
       return false;
     }
   }
@@ -278,7 +300,7 @@ export default function App() {
       return true;
     } catch (err) {
       console.error("خطا در لغو نوبت:", err);
-      toast.error("خطا در لغو نوبت");
+      toast.error(getErrorMessage(err, "خطا در لغو نوبت"));
       return false;
     }
   }
