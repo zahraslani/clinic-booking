@@ -7,24 +7,30 @@ import Modal from "../../Modal/Modal";
 import ConfirmModal from "../../Modal/ConfirmModal";
 
 type Props = {
-  clinic: Clinic;
+  clinic?: Clinic;
   onSubmit: (clinic: Clinic) => void | Promise<void>;
   onClose: () => void;
 };
 
-export default function ClinicEdit({ clinic, onSubmit, onClose }: Props) {
-  const [name, setName] = useState(clinic.name);
-  const [address, setAddress] = useState(clinic.address);
+export default function ClinicForm({ clinic, onSubmit, onClose }: Props) {
+  const isEdit = clinic !== undefined;
+  const initialName = clinic?.name ?? "";
+  const initialAddress = clinic?.address ?? "";
+
+  const [name, setName] = useState(initialName);
+  const [address, setAddress] = useState(initialAddress);
   const [pendingClinic, setPendingClinic] = useState<Clinic | null>(null);
   const [showCloseConfirm, setShowCloseConfirm] = useState(false);
 
-  const isDirty = name !== clinic.name || address !== clinic.address;
+  const isDirty =
+    name.trim() !== initialName.trim() ||
+    address.trim() !== initialAddress.trim();
   const isValid = isDirty && name.trim() !== "" && address.trim() !== "";
 
   function handleSubmit(e: FormEvent) {
     e.preventDefault();
     setPendingClinic({
-      ...clinic,
+      ...(clinic ?? { id: Date.now() }),
       name: name.trim(),
       address: address.trim(),
     });
@@ -37,7 +43,10 @@ export default function ClinicEdit({ clinic, onSubmit, onClose }: Props) {
 
   return (
     <>
-      <Modal title="ویرایش کلینیک" onClose={requestClose}>
+      <Modal
+        title={isEdit ? "ویرایش کلینیک" : "ساخت کلینیک"}
+        onClose={requestClose}
+      >
         <form onSubmit={handleSubmit} className="flex flex-col gap-3">
           <Input
             value={name}
@@ -53,7 +62,7 @@ export default function ClinicEdit({ clinic, onSubmit, onClose }: Props) {
           />
           <Button
             type="submit"
-            text="ذخیره تغییرات"
+            text={isEdit ? "ذخیره تغییرات" : "ثبت کلینیک"}
             disabled={!isValid}
             className="w-full bg-blue-300 text-white hover:bg-blue-400 disabled:opacity-40"
           />
@@ -62,7 +71,11 @@ export default function ClinicEdit({ clinic, onSubmit, onClose }: Props) {
 
       {pendingClinic !== null && (
         <ConfirmModal
-          message="آیا از ذخیره تغییرات مطمئن هستید؟"
+          message={
+            isEdit
+              ? "آیا از ذخیره تغییرات مطمئن هستید؟"
+              : "آیا از ثبت این کلینیک مطمئن هستید؟"
+          }
           onConfirm={async () => {
             await onSubmit(pendingClinic);
             setPendingClinic(null);
@@ -73,7 +86,11 @@ export default function ClinicEdit({ clinic, onSubmit, onClose }: Props) {
 
       {showCloseConfirm && (
         <ConfirmModal
-          message="تغییرات ذخیره نشده است. آیا از بستن مطمئن هستید؟"
+          message={
+            isEdit
+              ? "تغییرات ذخیره نشده است. آیا از بستن مطمئن هستید؟"
+              : "اطلاعات وارد شده ذخیره نشده است. آیا از بستن مطمئن هستید؟"
+          }
           onConfirm={onClose}
           onClose={() => setShowCloseConfirm(false)}
         />

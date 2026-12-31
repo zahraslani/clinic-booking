@@ -2,8 +2,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import type { Clinic, Doctor } from "../../../types";
 import Table from "../Table";
-import ClinicCreate from "./Create";
-import ClinicEdit from "./Edit";
+import ClinicForm from "./ClinicForm";
 
 type Props = {
   clinics: Clinic[];
@@ -48,7 +47,7 @@ export default function ClinicIndex({
       />
 
       {showCreate && (
-        <ClinicCreate
+        <ClinicForm
           onSubmit={async (clinic) => {
             const ok = await onAddClinic(clinic);
             if (ok) {
@@ -63,7 +62,7 @@ export default function ClinicIndex({
       )}
 
       {editingClinic && (
-        <ClinicEdit
+        <ClinicForm
           clinic={editingClinic}
           onSubmit={async (clinic) => {
             const ok = await onUpdateClinic(clinic);
