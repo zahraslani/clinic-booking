@@ -69,7 +69,7 @@ export default function DoctorProfilePage({ clinics, onUpdateDoctor }: Props) {
           onClick={() => setIsEditing(true)}
           title="ویرایش اطلاعات"
           aria-label="ویرایش اطلاعات"
-          className="absolute top-5 left-5 flex h-10 w-10 items-center justify-center rounded-full bg-white text-indigo-600 shadow hover:bg-indigo-50 cursor-pointer"
+          className=" z-10 absolute top-5 left-5 flex h-10 w-10 items-center justify-center rounded-full bg-white text-indigo-600 shadow hover:bg-indigo-50 cursor-pointer"
         >
           <Pencil className="h-4 w-4" />
         </button>
