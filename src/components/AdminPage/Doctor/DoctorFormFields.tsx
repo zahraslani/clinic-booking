@@ -13,7 +13,14 @@ type Props = {
   onChangeName: (value: string) => void;
   onChangeSpecialty: (value: string) => void;
   onChangeClinicId: (value: number) => void;
+  mobile?: string;
+  password?: string;
+  onChangeMobile?: (value: string) => void;
+  onChangePassword?: (value: string) => void;
 };
+
+const inputClass =
+  "input input-bordered w-full bg-white disabled:bg-gray-100 disabled:text-gray-500 disabled:cursor-not-allowed";
 
 export default function DoctorFormFields({
   code,
@@ -26,8 +33,18 @@ export default function DoctorFormFields({
   onChangeName,
   onChangeSpecialty,
   onChangeClinicId,
+  mobile,
+  password,
+  onChangeMobile,
+  onChangePassword,
 }: Props) {
   const isDisabled = (field: DoctorFormField) => disabledFields.includes(field);
+
+  const showCredentials = Boolean(onChangeMobile && onChangePassword);
+  const mobileValue = mobile ?? "";
+  const passwordValue = password ?? "";
+  const mobileInvalid = mobileValue !== "" && !/^09\d{9}$/.test(mobileValue);
+  const passwordInvalid = passwordValue !== "" && passwordValue.length < 6;
 
   return (
     <>
@@ -37,7 +54,7 @@ export default function DoctorFormFields({
         disabled={isDisabled("code")}
         onChange={(e) => onChangeCode(e.target.value)}
         placeholder="کد نظام پزشکی"
-        className="input input-bordered w-full bg-white disabled:bg-gray-100 disabled:text-gray-500 disabled:cursor-not-allowed"
+        className={inputClass}
         required
       />
 
@@ -47,7 +64,7 @@ export default function DoctorFormFields({
         disabled={isDisabled("name")}
         onChange={(e) => onChangeName(e.target.value)}
         placeholder="نام پزشک"
-        className="input input-bordered w-full bg-white disabled:bg-gray-100 disabled:text-gray-500 disabled:cursor-not-allowed"
+        className={inputClass}
         required
       />
 
@@ -57,9 +74,43 @@ export default function DoctorFormFields({
         disabled={isDisabled("specialty")}
         onChange={(e) => onChangeSpecialty(e.target.value)}
         placeholder="تخصص"
-        className="input input-bordered w-full bg-white disabled:bg-gray-100 disabled:text-gray-500 disabled:cursor-not-allowed"
+        className={inputClass}
         required
       />
+
+      {showCredentials && (
+        <>
+          <input
+            type="text"
+            dir="ltr"
+            value={mobileValue}
+            onChange={(e) => onChangeMobile?.(e.target.value)}
+            placeholder="نام کاربری پزشک (شماره موبایل)"
+            className={`${inputClass} text-right`}
+            required
+          />
+          {mobileInvalid && (
+            <p className="text-sm text-red-500">
+              شماره باید با 09 شروع شود و 11 رقم باشد.
+            </p>
+          )}
+
+          <input
+            type="text"
+            dir="ltr"
+            value={passwordValue}
+            onChange={(e) => onChangePassword?.(e.target.value)}
+            placeholder="رمز عبور (حداقل ۶ کاراکتر)"
+            className={`${inputClass} text-right`}
+            required
+          />
+          {passwordInvalid && (
+            <p className="text-sm text-red-500">
+              رمز عبور باید حداقل ۶ کاراکتر باشد.
+            </p>
+          )}
+        </>
+      )}
 
       <select
         value={clinicId}
