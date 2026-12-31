@@ -91,26 +91,22 @@ export const getMyWorkingHours = async (): Promise<WorkingHour[]> => {
   return res.data.data;
 };
 
+export const getMyProfile = async (): Promise<Doctor> => {
+  const [profileRes, hours] = await Promise.all([
+    api.get("/doctor/profile"),
+    getMyWorkingHours().catch(() => [] as WorkingHour[]),
+  ]);
+
+  const profile = profileRes.data.data;
+  const mine = hours.filter((w) => w.clinic_id === profile.clinic_id);
+  return mapDoctor(profile, mine);
+};
+
 export const getDoctors = async (): Promise<Doctor[]> => {
   const res = await api.get("/doctors");
   const doctors = res.data.data;
-  const role = localStorage.getItem("role");
 
-  if (role === "doctor") {
-    let myHours: WorkingHour[] = [];
-    try {
-      myHours = await getMyWorkingHours();
-    } catch {
-      myHours = [];
-    }
-
-    return doctors.map((d: any) => {
-      const mine = myHours.filter((w) => w.clinic_id === d.clinic_id);
-      return mapDoctor(d, mine);
-    });
-  }
-
-  if (role !== "admin") {
+  if (localStorage.getItem("role") !== "admin") {
     return doctors.map((d: any) => mapDoctor(d));
   }
 
@@ -124,11 +120,6 @@ export const getDoctors = async (): Promise<Doctor[]> => {
       }
     }),
   );
-};
-
-export const getDoctor = async (id: number) => {
-  const res = await api.get(`/doctors/${id}`);
-  return res.data.data;
 };
 
 function localDateStr(d: Date) {
@@ -209,8 +200,6 @@ async function syncWorkingHours(
 }
 
 export const updateDoctor = async (id: number, data: Doctor) => {
-  const role = localStorage.getItem("role");
-
   const profilePayload = {
     name: data.name,
     specialty: data.specialty,
@@ -218,14 +207,9 @@ export const updateDoctor = async (id: number, data: Doctor) => {
     clinic_id: data.clinicId,
   };
 
-  if (role === "doctor") {
-    try {
-      const res = await api.put("/doctor/profile", profilePayload);
-      return res.data.data ?? profilePayload;
-    } catch {
-      const res = await api.put(`/doctors/${id}`, profilePayload);
-      return res.data.data ?? profilePayload;
-    }
+  if (localStorage.getItem("role") === "doctor") {
+    const res = await api.put("/doctor/profile", profilePayload);
+    return res.data.data ?? profilePayload;
   }
 
   const res = await api.put(`/doctors/${id}`, profilePayload);

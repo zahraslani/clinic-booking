@@ -3,6 +3,7 @@ import type { Clinic, Doctor, Appointment } from "../types";
 import ClinicCard from "../components/BookingPage/Clinic/Index";
 import DoctorCard from "../components/BookingPage/Doctor/Index";
 import BookingModal from "../components/BookingPage/Appointment/Create";
+import Button from "../components/button";
 
 type Props = {
   clinics: Clinic[];
@@ -80,12 +81,12 @@ export default function HomePage({
                 onSelect={() => {}}
                 className="w-full"
               />
-              <button
+              <Button
                 onClick={() => setOnlySelectedClinic(false)}
                 className="btn btn-sm btn-ghost self-start text-gray-800"
               >
                 نمایش همه کلینیک‌ها
-              </button>
+              </Button>
             </div>
           ) : (
             <p className="px-4 pb-4 text-sm opacity-60 text-gray-800">

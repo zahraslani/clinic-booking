@@ -1,53 +1,38 @@
 import { useEffect, useState } from "react";
-import { Calendar, Clock, Pencil } from "lucide-react";
+import { Calendar, Clock, Info, Pencil } from "lucide-react";
 import { toast } from "sonner";
-import type { Clinic, DaySchedule, Doctor } from "../../types";
-import { getMyWorkingHours, mapWorkingHoursToSchedule } from "../../api/doctor";
+import type { Clinic, Doctor } from "../../types";
+import { getMyProfile } from "../../api/doctor";
 import { toPersianDigits } from "../../utils/date";
 import DoctorEdit from "../../components/AdminPage/Doctor/Edit";
 
 type Props = {
-  doctors: Doctor[];
   clinics: Clinic[];
   onUpdateDoctor: (updated: Doctor) => Promise<boolean>;
 };
 
-export default function DoctorProfilePage({
-  doctors,
-  clinics,
-  onUpdateDoctor,
-}: Props) {
-  const doctor =
-    doctors.find((d) => String(d.id) === localStorage.getItem("userId")) ??
-    doctors[0] ??
-    null;
-
+export default function DoctorProfilePage({ clinics, onUpdateDoctor }: Props) {
+  const [doctor, setDoctor] = useState<Doctor | null>(null);
+  const [loading, setLoading] = useState(true);
   const [isEditing, setIsEditing] = useState(false);
-  const [schedule, setSchedule] = useState<DaySchedule[]>(
-    doctor?.schedule ?? [],
-  );
 
   useEffect(() => {
-    if (!doctor) return;
-
-    if (doctor.schedule.length > 0) {
-      setSchedule(doctor.schedule);
-      return;
-    }
-
-    let cancelled = false;
-    getMyWorkingHours()
-      .then((hours) => {
-        if (cancelled) return;
-        const mine = hours.filter((w) => w.clinic_id === doctor.clinicId);
-        setSchedule(mapWorkingHoursToSchedule(mine));
+    getMyProfile()
+      .then(setDoctor)
+      .catch((err) => {
+        console.error(err);
+        toast.error("خطا در دریافت اطلاعات.");
       })
-      .catch(() => {});
+      .finally(() => setLoading(false));
+  }, []);
 
-    return () => {
-      cancelled = true;
-    };
-  }, [doctor]);
+  if (loading) {
+    return (
+      <div className="rounded-2xl bg-blue-50 p-8 text-center text-gray-700 shadow-sm">
+        در حال دریافت...
+      </div>
+    );
+  }
 
   if (!doctor) {
     return (
@@ -57,24 +42,23 @@ export default function DoctorProfilePage({
     );
   }
 
-  const doctorWithSchedule: Doctor = {
-    ...doctor,
-    schedule,
-  };
-
   const clinicName = clinics.find((c) => c.id === doctor.clinicId)?.name ?? "—";
-
-  const activeDays = schedule.filter((item) => item.times.length > 0);
+  const activeDays = doctor.schedule.filter((item) => item.times.length > 0);
 
   async function handleSave(updated: Doctor) {
     const ok = await onUpdateDoctor(updated);
-    if (ok) {
-      setSchedule(updated.schedule);
-      toast.success("اطلاعات با موفقیت ذخیره شد.");
-      setIsEditing(false);
-    } else {
+    if (!ok) {
       toast.error("خطا در ذخیره اطلاعات.");
+      return;
     }
+
+    try {
+      setDoctor(await getMyProfile());
+    } catch (err) {
+      console.error(err);
+    }
+    toast.success("اطلاعات با موفقیت ذخیره شد.");
+    setIsEditing(false);
   }
 
   return (
@@ -83,14 +67,16 @@ export default function DoctorProfilePage({
         <button
           type="button"
           onClick={() => setIsEditing(true)}
-          aria-label="ویرایش اطلاعات"
           title="ویرایش اطلاعات"
+          aria-label="ویرایش اطلاعات"
           className="absolute top-5 left-5 flex h-10 w-10 items-center justify-center rounded-full bg-white text-indigo-600 shadow hover:bg-indigo-50 cursor-pointer"
         >
           <Pencil className="h-4 w-4" />
         </button>
-
-        <h1 className="text-xl font-bold">اطلاعات پزشک</h1>
+        <div className="flex items-center gap-2 font-bold text-gray-800 p-4 text-sm opacity-60 tracking-wide">
+          <Info className="h-4 w-4 text-indigo-600" />
+          <span>اطلاعات من</span>
+        </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="rounded-xl bg-white p-4">
@@ -119,7 +105,7 @@ export default function DoctorProfilePage({
         </div>
 
         <div className="space-y-3 pt-2">
-          <div className="flex items-center gap-2 text-base font-bold text-gray-800">
+          <div className="flex items-center gap-2 font-bold text-gray-800 p-4 text-sm opacity-60 tracking-wide">
             <Calendar className="h-4 w-4 text-indigo-600" />
             <span>روزها و ساعت‌های حضور</span>
           </div>
@@ -171,7 +157,7 @@ export default function DoctorProfilePage({
 
       {isEditing && (
         <DoctorEdit
-          doctor={doctorWithSchedule}
+          doctor={doctor}
           clinics={clinics}
           canEditSchedule={false}
           disabledFields={["code", "specialty", "clinicId"]}

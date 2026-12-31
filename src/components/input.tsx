@@ -4,10 +4,11 @@ type Props = {
   type?: string;
   dir?: "ltr" | "rtl" | "auto";
   value: string;
-  onChange: (e: ChangeEvent<HTMLInputElement>) => void;
+  onChange?: (e: ChangeEvent<HTMLInputElement>) => void;
   className?: string;
   placeholder?: string;
   required?: boolean;
+  disabled?: boolean;
 };
 
 export default function Input({
@@ -18,6 +19,7 @@ export default function Input({
   className,
   placeholder,
   required,
+  disabled,
 }: Props) {
   return (
     <input
@@ -28,6 +30,7 @@ export default function Input({
       className={`input dark:bg-white ${className ?? ""}`}
       placeholder={placeholder}
       required={required}
+      disabled={disabled}
     />
   );
 }

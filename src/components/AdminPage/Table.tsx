@@ -4,7 +4,7 @@ import ConfirmModal from "../Modal/ConfirmModal";
 import { useState } from "react";
 import { toast } from "sonner";
 
-export type TableItem = {
+type TableItem = {
   id: number;
   avatarSrc?: string;
   title: string;

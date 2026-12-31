@@ -16,7 +16,7 @@ import { clearStoredSession, readSession, type Session } from "./api/auth";
 import { useAppData } from "./hooks/useAppData";
 import Header from "./components/Header";
 import LoginPage from "./pages/LoginPage";
-import DoctorAuthPage from "./pages/DoctorAuthPage";
+import DoctorAuthPage from "./pages/DoctorPanel/DoctorAuthPage";
 import HomePage from "./pages/HomePage";
 import SearchPage from "./pages/SearchPage";
 import PatientPage from "./pages/PatientPanel/PatientPage";
@@ -250,7 +250,6 @@ export default function App() {
             element={
               <RequireRole allowed="doctor" role={session.role}>
                 <DoctorProfilePage
-                  doctors={data.doctors}
                   clinics={data.clinics}
                   onUpdateDoctor={data.updateDoctor}
                 />

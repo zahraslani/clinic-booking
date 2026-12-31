@@ -133,9 +133,6 @@ export default function BookingModal({
 
         {day && time && user && (
           <div className="bg-blue-50 rounded-xl shadow p-4 mb-4 flex flex-col gap-2 w-full">
-            <p className="text-sm text-gray-800">
-              نوبت برای: <span className="font-bold">{user.name}</span>
-            </p>
             <Button
               text="ثبت نوبت"
               onClick={handleSubmit}

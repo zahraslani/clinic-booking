@@ -32,8 +32,6 @@ export default function SearchPage({
 
   useEffect(() => {
     if (draftOnMount.current) onDraftUsed();
-    // فقط یک بار، موقع باز شدن صفحه
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const bookingDoctor = doctors.find((d) => d.id === bookingDoctorId);

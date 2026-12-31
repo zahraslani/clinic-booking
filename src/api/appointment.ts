@@ -23,11 +23,6 @@ export const getAppointments = async (): Promise<Appointment[]> => {
     .map(mapAppointment);
 };
 
-export const getAppointment = async (id: number) => {
-  const res = await api.get(`/appointments/${id}`);
-  return res.data.data;
-};
-
 export const createAppointment = async (data: Appointment) => {
   const res = await api.post("/appointments", {
     slot_id: data.slotId,

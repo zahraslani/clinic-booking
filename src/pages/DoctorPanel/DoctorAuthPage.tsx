@@ -1,9 +1,9 @@
 import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
-import { clearStoredSession, login } from "../api/auth";
-import { getErrorMessage } from "../api/errors";
-import Input from "../components/input";
-import Button from "../components/button";
+import { clearStoredSession, login } from "../../api/auth";
+import { getErrorMessage } from "../../api/errors";
+import Input from "../../components/input";
+import Button from "../../components/button";
 
 type Props = {
   onAuthSuccess: () => void;

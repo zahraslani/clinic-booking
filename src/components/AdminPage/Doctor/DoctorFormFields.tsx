@@ -1,4 +1,6 @@
 import type { Clinic } from "../../../types";
+import Input from "../../input";
+import Select from "../../select";
 
 export type DoctorFormField = "code" | "name" | "specialty" | "clinicId";
 
@@ -48,7 +50,7 @@ export default function DoctorFormFields({
 
   return (
     <>
-      <input
+      <Input
         type="text"
         value={code}
         disabled={isDisabled("code")}
@@ -58,17 +60,17 @@ export default function DoctorFormFields({
         required
       />
 
-      <input
+      <Input
         type="text"
         value={name}
         disabled={isDisabled("name")}
         onChange={(e) => onChangeName(e.target.value)}
         placeholder="نام پزشک"
-        className={inputClass}
+        className="text-gray-800 w-full focus:outline-blue-200 focus:ring-0 focus:border-transparent"
         required
       />
 
-      <input
+      <Input
         type="text"
         value={specialty}
         disabled={isDisabled("specialty")}
@@ -80,7 +82,7 @@ export default function DoctorFormFields({
 
       {showCredentials && (
         <>
-          <input
+          <Input
             type="text"
             dir="ltr"
             value={mobileValue}
@@ -95,7 +97,7 @@ export default function DoctorFormFields({
             </p>
           )}
 
-          <input
+          <Input
             type="text"
             dir="ltr"
             value={passwordValue}
@@ -112,7 +114,7 @@ export default function DoctorFormFields({
         </>
       )}
 
-      <select
+      <Select
         value={clinicId}
         disabled={isDisabled("clinicId")}
         onChange={(e) => onChangeClinicId(Number(e.target.value))}
@@ -123,7 +125,7 @@ export default function DoctorFormFields({
             {clinic.name}
           </option>
         ))}
-      </select>
+      </Select>
     </>
   );
 }

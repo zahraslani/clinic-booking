@@ -103,7 +103,7 @@ export default function DoctorForm({
   return (
     <>
       <Modal
-        title={isCreate ? "ساخت پزشک" : "ویرایش پزشک"}
+        title={isCreate ? "ساخت پزشک" : "ویرایش اطلاعات "}
         onClose={requestClose}
       >
         <form onSubmit={handleSubmit} className="flex flex-col gap-3">

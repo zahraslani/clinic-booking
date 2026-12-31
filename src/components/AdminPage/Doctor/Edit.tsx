@@ -2,13 +2,11 @@ import type { Clinic, Doctor } from "../../../types";
 import DoctorForm from "./DoctorForm";
 import type { DoctorFormField } from "./DoctorFormFields";
 
-export type EditableField = DoctorFormField;
-
 type Props = {
   doctor: Doctor;
   clinics: Clinic[];
   canEditSchedule?: boolean;
-  disabledFields?: EditableField[];
+  disabledFields?: DoctorFormField[];
   onSubmit: (doctor: Doctor) => void | Promise<void>;
   onClose: () => void;
 };
