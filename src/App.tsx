@@ -1,4 +1,5 @@
 import DoctorProfilePage from "./pages/DoctorPanel/DoctorProfilePage";
+import PatientProfilePage from "./pages/PatientPanel/PatientProfilePage";
 import { useEffect, useState, type ReactNode } from "react";
 import {
   Navigate,
@@ -103,6 +104,7 @@ export default function App() {
   const isLoggedIn = Boolean(session.token && session.role);
   const isDoctor = isLoggedIn && session.role === "doctor";
   const isAdmin = isLoggedIn && session.role === "admin";
+  const isPatient = isLoggedIn && session.role === "patient";
 
   const [clinics, setClinics] = useState<Clinic[]>([]);
   const [doctors, setDoctors] = useState<Doctor[]>([]);
@@ -162,6 +164,8 @@ export default function App() {
   function logout() {
     localStorage.removeItem("token");
     localStorage.removeItem("role");
+    localStorage.removeItem("userName");
+    localStorage.removeItem("userMobile");
     setSession({ token: null, role: null });
     setAppointments([]);
     setBookingDraft(null);
@@ -332,7 +336,7 @@ export default function App() {
               </Button>
             )}
 
-            {isLoggedIn && session.role === "patient" && (
+            {isPatient && (
               <Button
                 onClick={() => navigate("/my-appointments")}
                 className={tabClass(pathname === "/my-appointments")}
@@ -365,6 +369,17 @@ export default function App() {
                 onClick={() => navigate("/doctor/profile")}
                 aria-label="اطلاعات پزشک"
                 className={tabClass(pathname === "/doctor/profile")}
+              >
+                <User className="w-5 h-5" />
+              </Button>
+            )}
+
+            {isPatient && (
+              <Button
+                type="button"
+                onClick={() => navigate("/my-profile")}
+                aria-label="اطلاعات من"
+                className={tabClass(pathname === "/my-profile")}
               >
                 <User className="w-5 h-5" />
               </Button>
@@ -460,6 +475,15 @@ export default function App() {
           />
 
           <Route
+            path="/my-profile"
+            element={
+              <RequireRole allowed="patient" role={session.role}>
+                <PatientProfilePage />
+              </RequireRole>
+            }
+          />
+
+          <Route
             path="/doctor"
             element={
               <RequireRole allowed="doctor" role={session.role}>
@@ -472,6 +496,7 @@ export default function App() {
               </RequireRole>
             }
           />
+
           <Route
             path="/doctor/profile"
             element={

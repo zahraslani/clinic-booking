@@ -29,3 +29,12 @@ export type Appointment = {
   phone: string;
   slotId?: number;
 };
+
+export type PatientProfile = {
+  id: number;
+  name: string;
+  mobile: string;
+  username?: string;
+  nationalCode?: string;
+  email?: string;
+};
